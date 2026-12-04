@@ -1,5 +1,11 @@
 # 更新与升级公告
 
+## 2026-12-04 — Profile 1 高功率驱动拉高占空比与 5 s 自动循环
+
+**已实现。** 升级 [SetUpP9_4TSICE_All64_HighPower_P1.m](verasonics/curing_mode/SetUpP9_4TSICE_All64_HighPower_P1.m) 与单元测试 [test_all64_high_power_p1.m](tests/test_all64_high_power_p1.m)，在维持 TPC Profile 1（`<25 cycles`，`sysExtendBL = 0`）与 `simulateMode = 1` / `1.6 V` 启动前提下将占空比与连续照射时长拉高：`P.txCycles` 升至 `24`（`TW.Parameters = [6, 1.0, 48, 1]`）；`P.priUs` 调至 `590 μs`（在假设 `50 Ω + 5 Ω` 负载和 `35 V` 下对应 `0.6780%` 包络 / `0.6976%` 量化含均衡占空比、约 `9.66–9.94 W` 平均供电功率，逼近 D00107 Rev. L §4.4.1 p. 29 所述 ~10 W Profile 1 上限）；并用 Verasonics `loopCnt(84)` + `loopTst(2)` × `100` 发序列替代单次 `500` 发列表，实现 `P.totalDurationS = 5`（实算 `8500` 发 = `5.015 s`）连续运行后自动 `stop`。同步在 [驱动分析与对照报告](docs/verasonics/all64_high_power_driver_2026-11-23.md) 补充决定 PRI 间隔的四层约束及台架下探/23 周期回退说明。
+
+**已验证与未执行项。** 已核对 `VantageNXT-2.3.2-p2/` 四基线 SHA-256 未变、修改后两脚本括号/安全标志静态检查与 `git diff --check` 通过。本机无头 `matlab.exe -batch` 启动失败（`failed to load settings errors_warnings plugin`，退出码 `1`），因此**本次改版尚未在 MATLAB 中运行 `test_all64_high_power_p1.m`**；待用户在已开启的 MATLAB GUI 与已激活 `com.vsv.hal.Vantage` 的实验主机补跑验证（并确认 24 周期含均衡脉冲在 `computeTWWaveform` 中的实际 `sysExtendBL` 结果）。`VSX`、实机 `TXEventCheck`、假负载/探头测温与固化效果仍未执行，功率与能耗数字均属基于假设 `50 Ω` 模型的估算，探头安全额定仍为 `unknown`。
+
 ## 2026-11-23 — 全 64 元高功率发射最小改动驱动（Profile 1）
 
 **已实现。** 基于 `VantageNXT-2.3.2-p2/XJD/SetUpP9_4TSICE_FlashAngles.m` 新增最小改动版 [SetUpP9_4TSICE_All64_HighPower_P1.m](verasonics/curing_mode/SetUpP9_4TSICE_All64_HighPower_P1.m) 与测试 [test_all64_high_power_p1.m](tests/test_all64_high_power_p1.m)。依据 `systemInfo.txt` 实际许可（不含 `Extended Transmit` / `HIFU`）及随包手册（D00108 Rev. L、D00107 Rev. L、D00112 Rev. D、D00297 Rev. C），保持 TPC Profile 1（`<25 cycles`，`sysExtendBL=0`），将波形由 `[6, 0.67, 2, 1]` 增至 `[6, 1.0, 40, 1]`，采用 `PRI = 600 μs`、有限 `500` 发后 `stop`、`20 mm` 单焦点（支持 `P.steerDeg`）、`TPC(1).maxHighVoltage = 35 V` 及 `1.6 V` 安全起步；保留 VSX 加载所需的最小占位对象并禁用 `VSX` 自动运行。详见 [驱动分析与对照报告](docs/verasonics/all64_high_power_driver_2026-11-23.md)。

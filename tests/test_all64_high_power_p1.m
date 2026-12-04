@@ -47,8 +47,14 @@ verifyEqual(t, s.Trans.impedance, 50);
 verifyEqual(t, s.TPC(1).maxHighVoltage, 35);
 verifyEqual(t, s.TPC(1).hv, 1.6, 'AbsTol', 1e-12);
 
+verifyEqual(t, s.P.txCycles, 24);
+verifyEqual(t, s.P.priUs, 590);
+verifyEqual(t, s.P.totalDurationS, 5);
+verifyEqual(t, s.P.batchPulses, 100);
+verifyEqual(t, s.P.numPulses, 8500);
+
 verifyEqual(t, s.TW.type, 'parametric');
-verifyEqual(t, s.TW.Parameters, [6, 1.0, 40, 1]);
+verifyEqual(t, s.TW.Parameters, [6, 1.0, 48, 1]);
 verifyLessThan(t, s.TW.Parameters(3), 50);
 
 if exist('computeTWWaveform', 'file') && exist('com.vsv.hal.Vantage', 'class') == 8
@@ -71,13 +77,27 @@ verifyEqual(t, numel(s.Receive), 1);
 verifyEqual(t, s.Receive.callMediaFunc, 0);
 verifyFalse(t, any(isfield(s, {'Recon', 'ReconInfo', 'Process', 'Media', 'UI'})));
 
-verifyEqual(t, numel(s.Event), 501);
-verifyEqual(t, sum([s.Event.tx] == 1), 500);
+verifyEqual(t, numel(s.Event), 103);
 verifyTrue(t, all([s.Event.rcv] == 0 & [s.Event.recon] == 0 & [s.Event.process] == 0));
-verifyEqual(t, s.Event(500).seqControl, 0);
-verifyEqual(t, s.SeqControl(s.Event(501).seqControl).command, 'stop');
+verifyEqual(t, s.Event(1).tx, 0);
+verifyEqual(t, s.Event(1).seqControl, 2);
+verifyTrue(t, all([s.Event(2:101).tx] == 1));
+verifyTrue(t, all([s.Event(2:101).seqControl] == 1));
+verifyEqual(t, s.Event(102).tx, 0);
+verifyEqual(t, s.Event(102).seqControl, 3);
+verifyEqual(t, s.Event(103).tx, 0);
+verifyEqual(t, s.Event(103).seqControl, 4);
 verifyEqual(t, s.SeqControl(1).command, 'timeToNextAcq');
-verifyEqual(t, s.SeqControl(1).argument, 600);
+verifyEqual(t, s.SeqControl(1).argument, 590);
+verifyEqual(t, s.SeqControl(2).command, 'loopCnt');
+verifyEqual(t, s.SeqControl(2).argument, 84);
+verifyLessThanOrEqual(t, s.SeqControl(2).argument, 65536);
+verifyEqual(t, s.SeqControl(3).command, 'loopTst');
+verifyEqual(t, s.SeqControl(3).argument, 2);
+verifyEqual(t, s.SeqControl(4).command, 'stop');
+totalImpliedPulses = (s.SeqControl(2).argument + 1) * sum([s.Event.tx] == 1);
+verifyEqual(t, totalImpliedPulses, 8500);
+verifyEqual(t, totalImpliedPulses * s.SeqControl(1).argument * 1e-6, 5.015, 'AbsTol', 1e-12);
 verifyFalse(t, any(ismember({s.SeqControl.command}, {'jump', 'transferToHost'})));
 end
 
