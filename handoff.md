@@ -1,3 +1,11 @@
+# 2026-12-07：新增 7 套 Profile 1 台架备用驱动与阻抗口径核清
+
+- 已完成：围绕 `verasonics/curing_mode/SetUpP9_4TSICE_All64_HighPower_P1.m` 核清 `Trans.impedance` 单通道定义与 `P9-4ULts` 模板复制来源，并在 `verasonics/curing_mode/bench_presets/` 新增 7 套独立备用离线驱动及对照表 [README.md](verasonics/curing_mode/bench_presets/README.md)：
+  - 方案 A2（保守低频/短脉对比，均在 `50 Ω/阵元` 占位 `10 W` 内，默认 `5 s`）：`3.5 MHz / 8 周期 / 1000 PRF`、`6.5 MHz / 8 周期 / 1000 PRF`、`3.5 MHz / 24 周期 / 320 PRF`、`4.5 MHz / 24 周期 / 1000 PRF`；
+  - 方案 B（高占空比阶梯上探，`6.0 MHz / 24 周期`，默认 `1 s` 短时首测）：`B1`（`PRI = 200 μs`，~2% 占空比）、`B2`（`PRI = 82 μs`，~5% 占空比）、`B3`（`PRI = 41 μs`，~10% 占空比）。
+- 关键核查结论：依据随包手册（`D00108 Rev. L` §3.1.6–§3.1.8 p. 17、§3.2 p. 18；`D00163 Rev. L` §12.2 p. 97、§12.2.3 pp. 101–102、Appendix p. A159）与 `VantageNXT-2.3.2-p2/Utilities/computeTrans.m`（L1832–L1878），`Trans.impedance` 为单阵元/单通道阻抗，64 通道并联须按 64 路累加；`P9-4ULts` 中 `50 Ω` 及被 `%` 注释的 `1.7–6.0 MHz` 阻抗谱系从上方 `P7-4` 模板复制遗留（非 `P9-4ULts` 实测，故 `3.5 MHz` 不可直接认定为本探头谐振频率）。微型 ICE 阵元真实单通道阻抗与微同轴电缆容性负载均为 `unknown`，须在工作频率下实测单通道复阻抗并用水听器标定声压。
+- 实际核验与未执行项：7 套脚本静态参数与安全检查全部通过（`simulateMode = 1`、`TPC(1).hv = 1.6`、`VSX` 注释关闭、`txCycles < 25`、`priUs >= 10`、`loopCnt <= 65536`、各自独立 `MatFiles/<ScriptName>` 输出）；4 份厂商基线文件 SHA-256 与 `results/curing_only_2026-11-03/vendor_hashes_before.json` 全匹配；`git diff --check` 通过。本轮未运行 MATLAB/VSX 或实机发射，`B1–B3` 超出保守 `50 Ω/阵元` 预算，上机须从方案 A 起步并低压短时监测 `TPC error` 与探头温升。本机 `F:/xwechat_files/.../2026-10/` 不可访问，随包 `VantageNXT-2.3.2-p2/` 与 MATLAB 跨电脑可能不可用。
+
 # 2026-12-04：Profile 1 全 64 元驱动拉高宏观占空比与 5 s 硬件循环升级
 
 - 已完成：应用户“周期调至 24、尽量压低休息时间、默认照射拉长至 5 s 自动停止”要求，更新 [SetUpP9_4TSICE_All64_HighPower_P1.m](verasonics/curing_mode/SetUpP9_4TSICE_All64_HighPower_P1.m)、[test_all64_high_power_p1.m](tests/test_all64_high_power_p1.m) 与说明报告 [all64_high_power_driver_2026-11-23.md](docs/verasonics/all64_high_power_driver_2026-11-23.md)。
