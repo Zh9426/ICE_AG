@@ -1,9 +1,9 @@
-% Standby bench preset (B2): 6.0 MHz, 24 cycles, ~5% duty (PRI = 82 us, PRF ~ 12.2 kHz).
-% High-duty step-up preset #2 assuming real per-element impedance is >= ~400 ohm
-% equivalent per channel to stay under ~10 W Profile 1 supply at 35 V.
-% WARNING: Exceeds the conservative 50 ohm/channel budget! Run only after B1
-% passes without TPC error or excess probe heating; start at low voltage in water.
-% Default exposure is 1 s (edit P.totalDurationS to 5 only after thermal check).
+% Standby Profile 1 preset: In-band freq compare A22 (6.5 MHz, 8 cyc, PRI=1000 us / 1000 Hz, ~0.13% duty) | Duration: 60 s (60000 pulses -> 60 s).
+% Minimal-diff all-64-element high-power TX adaptation of
+% VantageNXT-2.3.2-p2/XJD/SetUpP9_4TSICE_FlashAngles.m.
+% Uses TPC Profile 1 (<25 cycles, sysExtendBL=0) because systemInfo.txt
+% (TMWS0204) lists no Extended Transmit or HIFU license.
+% Probe ratings, actual acoustic output, thermal rise, and curing remain unknown.
 % Offline construction only: simulateMode=1 and VSX is disabled.
 
 clear all
@@ -12,16 +12,16 @@ P.startDepth = 0;
 P.endDepth = 400;     % Acquisition depth in wavelengths
 P.focusMm = 20;       % assumed target distance [mm]; 20 mm research target
 P.steerDeg = 0;       % assumed azimuth steer [deg] in x-z plane
-P.txFreqMHz = 6;      % existing_code_unverified transmit frequency [MHz]
+P.txFreqMHz = 6.5;      % existing_code_unverified transmit frequency [MHz]
 P.halfCycleDuty = 1.0;% assumed B=1.0 max fundamental output (vs 0.67 imaging)
-P.txCycles = 24;      % assumed max <25 cycles on Profile 1 (sysExtendBL=0; fallback 23 if equalize trips check)
-P.priUs = 82;         % assumed PRI [us] (PRF ~ 12.2 kHz; ~4.9% duty, ~5.0% incl. equalize)
-P.totalDurationS = 1; % assumed short initial check duration [s]; increase to 5 only after thermal/TPC check
+P.txCycles = 8;      % assumed max <25 cycles on Profile 1 (sysExtendBL=0; fallback 23 if equalize trips check)
+P.priUs = 1000;        % assumed PRI [us] (~9.66-9.94 W avg supply into assumed 50+5 ohm at 35 V, near ~10 W Profile 1 limit)
+P.totalDurationS = 60; % assumed finite exposure duration [s] before automatic stop
 P.batchPulses = 100;  % assumed TX pulses per hardware loop pass
 numBatches = max(1, round((P.totalDurationS * 1e6) / (P.batchPulses * P.priUs)));
-assert(numBatches - 1 <= 65536, 'SetUpP9_4TSICE_All64_P1_6MHz_24cyc_Duty5pct_B2:LoopCntOverflow', ...
+assert(numBatches - 1 <= 65536, 'SetUpP9_4TSICE_A22_6p5MHz_8cyc_1000us_60s:LoopCntOverflow', ...
     'loopCnt argument (%d) exceeds 65536; increase P.batchPulses or P.priUs.', numBatches - 1);
-P.numPulses = numBatches * P.batchPulses; % derived total TX pulses across all passes (12200 -> 1.0004 s)
+P.numPulses = numBatches * P.batchPulses; % derived total TX pulses (60000 -> 60 s)
 
 % Specify system parameters.
 Resource.Parameters.numTransmit = 128;  % number of transmit channels.
@@ -111,7 +111,7 @@ SeqControl(3).argument = 2;              % jump back to Event(2), the first TX e
 SeqControl(4).command = 'stop';
 SeqControl(4).argument = [];
 
-Event = repmat(struct('info', 'All-64 P1 TX 6MHz 24cyc B2', ...
+Event = repmat(struct('info', 'All-64 high-power TX', ...
                       'tx', 1, ...
                       'rcv', 0, ...
                       'recon', 0, ...
@@ -137,7 +137,7 @@ Event(P.batchPulses + 3) = struct('info', 'stop', ...
                                   'seqControl', 4);
 
 % Save all the structures to a .mat file.
-filename = 'MatFiles/SetUpP9_4TSICE_All64_P1_6MHz_24cyc_Duty5pct_B2';
+filename = 'MatFiles/SetUpP9_4TSICE_A22_6p5MHz_8cyc_1000us_60s';
 save(filename);
 % VSX; % Intentionally disabled; run VSX manually after parameter review.
 return
