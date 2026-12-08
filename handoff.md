@@ -1,3 +1,12 @@
+# 2026-12-08：精简 Profile 1 备用驱动，移除超通带 3.5 MHz 档位
+
+- 已完成：按用户确认的实验主线，删除 `verasonics/curing_mode/bench_presets/` 下 2 套低于 `P9-4ULts` 标称通带（`4–9 MHz`，`existing_code_unverified`）的 `3.5 MHz` 备用脚本（`SetUpP9_4TSICE_All64_P1_3p5MHz_8cyc_1000PRF.m` 与 `SetUpP9_4TSICE_All64_P1_3p5MHz_24cyc_320PRF.m`），并更新 [README.md](verasonics/curing_mode/bench_presets/README.md)。
+- 当前保留结构（原基线 1 套 + 备用驱动 5 套）：
+  - **基线 A1（未改动）**：`verasonics/curing_mode/SetUpP9_4TSICE_All64_HighPower_P1.m`（`6.0 MHz, 24 周期, PRI = 590 μs`，默认 `35 V` 高电压探索基准）；
+  - **通带内频段对比（A2-2 / A2-4）**：`SetUpP9_4TSICE_All64_P1_6p5MHz_8cyc_1000PRF.m`（`6.5 MHz`）、`SetUpP9_4TSICE_All64_P1_4p5MHz_24cyc_1000PRF.m`（`4.5 MHz`）；
+  - **高占空比阶梯方案（B1 / B2 / B3）**：`6.0 MHz / 24 周期`，`PRI = 200 / 82 / 41 μs`（~2% / 5% / 10% 占空比，默认 `1 s` 短时首测）。
+- 实际核验与未执行项：保留的 5 套脚本静态参数与安全标志检查全部通过；4 份厂商基线文件 SHA-256 与 `results/curing_only_2026-11-03/vendor_hashes_before.json` 全匹配；`git diff --check` 通过。仍未运行 MATLAB/VSX 或实机发射，`B1–B3` 超出保守 `50 Ω/阵元` 预算，上机仍须从基线 A1 与通带内 A2 起步，随后按 `B1 → B2 → B3` 低压短时监测 `TPC error` 与探头温升。本机 `F:/xwechat_files/.../2026-10/` 不可访问，随包 `VantageNXT-2.3.2-p2/` 与 MATLAB 跨电脑可能不可用。
+
 # 2026-12-07：新增 7 套 Profile 1 台架备用驱动与阻抗口径核清
 
 - 已完成：围绕 `verasonics/curing_mode/SetUpP9_4TSICE_All64_HighPower_P1.m` 核清 `Trans.impedance` 单通道定义与 `P9-4ULts` 模板复制来源，并在 `verasonics/curing_mode/bench_presets/` 新增 7 套独立备用离线驱动及对照表 [README.md](verasonics/curing_mode/bench_presets/README.md)：
