@@ -1,5 +1,14 @@
 # 更新与升级公告
 
+## 2026-12-09 — 12 套台架预设兼容性修复与 D1–D5 Simulator 序列控制诊断驱动
+
+**已实现。** 依据 2026-12-09 首轮实验室 Vantage NXT Simulator 台架测试记录及随包 `VantageNXT-2.3.2-p2/` 官方文档与源码核查（`VSX.m`、`vsx_gui.m`、`EventAnalysisTool.m`、`computeTrans.m` 及 `HelpText/SeqControl/command/KW/*.pdf`）：
+1. 统一修复 `verasonics/curing_mode/bench_presets/{short_check,expose_60s}/` 全部 12 套预设脚本（不改动任何预设频率、周期数、PRI、焦距与照射时长）：增加 Verasonics `activate` 依赖检查（解决 BUG-01/02）、将 `Resource.RcvBuffer(1).rowsPerFrame` 由 `4096` 调至 `8192`（解决 BUG-04，`endDepth = 400` / `6.5 MHz` / `NS200BW` 需约 `6144` 点）、改用 `fileparts(which('VSX'))` + `fullfile` 保存 `.mat`（解决 BUG-05 且不硬编码盘符）、补充启动模式与防误切提示。
+2. 新增 5 套控制变量 Simulator 诊断驱动 `verasonics/curing_mode/diagnostics/SetUpP9_4TSICE_Diag_D1..D5*.m` 及说明 [diagnostics/README.md](verasonics/curing_mode/diagnostics/README.md)，按硬件循环（`loopCnt`/`loopTst`）、`returnToMatlab` 与独立 `sync` 对照拆解 BUG-07（`Freeze` 异常）、BUG-08（`stop` 自动停机未确认）与 BUG-09（`EventAnalysisTool` 同步警告），并集成官方 `Process('External', 'srcbuffer','none')` + `EF` 真实事件驱动日志与 `iceDiagState` 轨迹记录（解决 BUG-10 并实时告警 BUG-11）。
+3. 归档首轮测试与源码分析报告 [bench_simulator_test_2026-12-09.md](docs/verasonics/bench_simulator_test_2026-12-09.md)。
+
+**已验证与未执行项。** 12 套预设与 5 套诊断脚本静态参数/控制变量/安全标志校验全通过（`ALL_12_PRESETS_OK=True`、`ALL_5_DIAGS_OK=True`）；4 份厂商基线文件 SHA-256 全匹配；`git diff --check` 通过。尚未在实验室 Vantage NXT 主机运行修改后的 12 套预设与 D1–D5 诊断脚本；在可靠 `Freeze` 与 `stop` 经 Simulator 实证前，不进入真实硬件发射或探头带载照射。
+
 ## 2026-12-04 — Profile 1 高功率驱动拉高占空比与 5 s 自动循环
 
 **已实现。** 升级 [SetUpP9_4TSICE_All64_HighPower_P1.m](verasonics/curing_mode/SetUpP9_4TSICE_All64_HighPower_P1.m) 与单元测试 [test_all64_high_power_p1.m](tests/test_all64_high_power_p1.m)，在维持 TPC Profile 1（`<25 cycles`，`sysExtendBL = 0`）与 `simulateMode = 1` / `1.6 V` 启动前提下将占空比与连续照射时长拉高：`P.txCycles` 升至 `24`（`TW.Parameters = [6, 1.0, 48, 1]`）；`P.priUs` 调至 `590 μs`（在假设 `50 Ω + 5 Ω` 负载和 `35 V` 下对应 `0.6780%` 包络 / `0.6976%` 量化含均衡占空比、约 `9.66–9.94 W` 平均供电功率，逼近 D00107 Rev. L §4.4.1 p. 29 所述 ~10 W Profile 1 上限）；并用 Verasonics `loopCnt(84)` + `loopTst(2)` × `100` 发序列替代单次 `500` 发列表，实现 `P.totalDurationS = 5`（实算 `8500` 发 = `5.015 s`）连续运行后自动 `stop`。同步在 [驱动分析与对照报告](docs/verasonics/all64_high_power_driver_2026-11-23.md) 补充决定 PRI 间隔的四层约束及台架下探/23 周期回退说明。

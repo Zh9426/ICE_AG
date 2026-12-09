@@ -1,3 +1,17 @@
+# 2026-12-09：首轮台架 Simulator 测试归档、12 套预设兼容性修复与 D1–D5 诊断驱动
+
+- 已完成：
+  1. 依据 2026-12-09 实验室 Vantage NXT（`VantageNXT-2.3.2-p2` / MATLAB R2024a）首轮 Simulator 测试结果，核查随包 `VantageNXT-2.3.2-p2/System/+vsv/+vsx/VSX.m`、`Utilities/vsx_gui.m`、`Tools/EventAnalysis_Tool/EventAnalysisTool.m`、`Utilities/computeTrans.m` 及 `Documentation/HelpText/SeqControl/command/KW/{sync,stop,returnToMatlab,loopCnt,loopTst,timeToNextAcq}.pdf` 与 `External.pdf` / `EF.pdf`，确认：
+     - `VSX.m`（L2603–L3105）仅在 `runAcq` 返回 MATLAB 时处理 `freeze` 与 GUI 动作；`stop` 置位 `freeze = 1` 并触发 `VSX` 将 `Freeze` 按钮设为 `1`；无 `returnToMatlab` 且无 `sync` 的纯 TX 序列在 Simulator 中可能导致软件序列器异步跑完命中 `stop` 或阻塞 `Freeze` 响应；
+     - `VSX.m`（L2907–L2930）确认主机上电（`VDAS == 1`）时点击关闭 `Simulate` 按钮会切回 `simulateMode = 0` 真实硬件模式（BUG-11 实证）；
+     - `EventAnalysisTool.m`（L584–L586）要求 `sync` 与 `timeToNextAcq` 不可位于同一 Event；
+     - `P9-4ULts`（`6.5 MHz`）在 `endDepth = 400` / `NS200BW` / `12 MHz` 解调下未调度 `Receive(1)` 仍需 ~6144 点，故 `rowsPerFrame = 4096` 越界（BUG-04）。
+  2. 完成 Task 01：统一修复 `verasonics/curing_mode/bench_presets/{short_check,expose_60s}/` 全部 12 套脚本（保持全部实验参数与 `simulateMode = 1` / `1.6 V` / `VSX` 注释关闭不变），新增 `activate` 环境依赖检查、`rowsPerFrame = 8192`、基于 `fileparts(which('VSX'))` 的 `MatFiles` 路径保存与启动模式打印；同步更新 [bench_presets/README.md](verasonics/curing_mode/bench_presets/README.md)。
+  3. 完成 Task 03 & Task 04：新增 5 套控制变量 Simulator 诊断驱动 `verasonics/curing_mode/diagnostics/SetUpP9_4TSICE_Diag_D1..D5*.m` 及 [diagnostics/README.md](verasonics/curing_mode/diagnostics/README.md)（`D1` 展开无 RTM、`D2` 展开有 RTM、`D3` 硬件循环无 RTM 复现现状、`D4` 硬件循环+RTM、`D5` 硬件循环+RTM+独立 `sync` 对照），全部挂接 `Process('External','srcbuffer','none')` + `EF` 真实事件驱动日志与 `iceDiagState` 工作区记录。
+  4. 归档首轮测试与源码核查报告 [bench_simulator_test_2026-12-09.md](docs/verasonics/bench_simulator_test_2026-12-09.md) 并更新 `CHANGELOG.md`。
+- 实际核验与未执行项：12 套预设与 5 套诊断脚本静态参数、控制变量与安全检查全通过（`ALL_12_PRESETS_OK=True`、`ALL_5_DIAGS_OK=True`）；4 份厂商基线文件 SHA-256 全匹配；`git diff --check` 通过。尚未在实验室 Vantage NXT 控制电脑实跑修改后的 12 套预设与 `D1–D5`。本机 `F:/xwechat_files/.../2026-10/` 不可访问，随包 `VantageNXT-2.3.2-p2/`、实验室 `D:\VantageNXT-2.3.2-p2` 与 MATLAB 跨电脑可能不可用。
+- 下一步：在实验室控制电脑拉取 `main`，执行 `cd('D:\VantageNXT-2.3.2-p2'); activate;` 后按 `D1 → D2 → D3 → D4 → D5` 顺序运行 Simulator 诊断（全程禁点关闭 `Simulate`），记录 `wall` vs `nominal`、`Freeze` 响应与 `stop` 状态，待定位根因并验证可靠停止后再决定是否将 `returnToMatlab`/`sync` 回合至 12 套台架预设；在此之前不进入真实硬件发射或探头带载照射。
+
 # 2026-12-08：精简并分组整理 Profile 1 备用驱动（短时首测 + 60 s 照射）及原版驱动副本
 
 - 已完成：

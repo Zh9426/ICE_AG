@@ -8,6 +8,15 @@
 
 clear all
 
+% Verify Verasonics Vantage NXT environment (must run `activate` first).
+if isempty(which('computeTrans')) || isempty(which('computeTXDelays')) || ...
+        isempty(which('computeRegions')) || isempty(which('computeTGCWaveform')) || ...
+        isempty(which('vsv.seq.getBaseComp')) || isempty(which('VSX'))
+    error('ICE_AG:VantageNotActivated', ...
+        ['Verasonics Vantage NXT environment is not initialized. ' ...
+         'Run cd(''<VantageNXT_root>''); activate; before executing this preset script.']);
+end
+
 P.startDepth = 0;
 P.endDepth = 400;     % Acquisition depth in wavelengths
 P.focusMm = 20;       % assumed target distance [mm]; 20 mm research target
@@ -63,9 +72,9 @@ PData(1).Region = struct(...
             'steer',0));
 PData(1).Region = computeRegions(PData(1));
 
-% Minimal 1-frame RcvBuffer retained for VSX loader compatibility (4096 = 32*128).
+% Minimal 1-frame RcvBuffer retained for VSX loader compatibility (8192 = 64*128; endDepth=400 at 6.5 MHz / NS200BW needs ~6144 samples).
 Resource.RcvBuffer(1).datatype = 'int16';
-Resource.RcvBuffer(1).rowsPerFrame = 4096;
+Resource.RcvBuffer(1).rowsPerFrame = 8192;
 Resource.RcvBuffer(1).colsPerFrame = Resource.Parameters.numRcvChannels;
 Resource.RcvBuffer(1).numFrames = 1;
 
@@ -136,8 +145,20 @@ Event(P.batchPulses + 3) = struct('info', 'stop', ...
                                   'process', 0, ...
                                   'seqControl', 4);
 
-% Save all the structures to a .mat file.
-filename = 'MatFiles/SetUpP9_4TSICE_A24_4p5MHz_24cyc_1000us_5s';
+% Save all the structures to a .mat file under <VantageNXT_root>/MatFiles
+% (resolved from active VSX location so saving does not depend on current pwd).
+vantageRoot = fileparts(which('VSX'));
+matDir = fullfile(vantageRoot, 'MatFiles');
+if ~exist(matDir, 'dir')
+    mkdir(matDir);
+end
+filename = fullfile(matDir, 'SetUpP9_4TSICE_A24_4p5MHz_24cyc_1000us_5s');
 save(filename);
+
+fprintf('[INIT] Verasonics environment ready (%s)\n', vantageRoot);
+fprintf('[MODE] Preset saved with simulateMode = %d, TPC(1).hv = %.1f V (max %.1f V)\n', ...
+    Resource.Parameters.simulateMode, TPC(1).hv, TPC(1).maxHighVoltage);
+fprintf('[SAVE] %s.mat\n', filename);
+fprintf('[NEXT] Run VSX to load this preset in Simulator (do NOT toggle Simulate off unless authorized for hardware).\n');
 % VSX; % Intentionally disabled; run VSX manually after parameter review.
 return
