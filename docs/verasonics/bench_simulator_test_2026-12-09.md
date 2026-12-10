@@ -98,4 +98,23 @@
 基于 `D7` 实机通过结果，统一更新 `verasonics/curing_mode/bench_presets/{short_check,expose_60s}/` 全部 12 套脚本（详见 [bench_presets/README.md](../../verasonics/curing_mode/bench_presets/README.md)）：
 - 保持每套预设原有 `txFreqMHz`、`txCycles`、`priUs`、`totalDurationS`、`focusMm = 20`、`steerDeg = 0`、`simulateMode = 1`、`TPC(1).hv = 1.6 V`、`TPC(1).maxHighVoltage = 35 V`（不加 `fakeScanhead`，允许后续带载手动升压）；
 - 统一接入 `批末 seqControl = 0` + 独立 `sync` + `returnToMatlab` + `Process('External','srcbuffer','none')` / `EF(1..3)` 实时脉冲数/秒数进度打印（写入 `icePresetState`），解决纯发射无图像时的进程盲区并保证 `expose_60s` 运行中途随时可在 `<0.5 s` 内一键 `Freeze` 急停。
-- 尚未在实验室电脑实跑更新后的 12 套预设（尤其是高频 `B1–B3` 的 `41–200 μs` PRI 批间同步与空载/水耦合带载表现），后续按 [bench_presets/README.md](../../verasonics/curing_mode/bench_presets/README.md) §3 顺序逐步实测。
+- 尚未在实验室电脑实跑更新后的 `expose_60s/` 60 s 预设，亦尚未执行水耦合带载升压（`> 1.6 V`）与测温/声压验证；更新后的 `short_check/` 空载实机结果见下方 §9。
+
+---
+
+## 9. 2026-12-10 升级后 AB 组 `short_check/` 空载实机（`simulateMode = 0`, `1.60 V`）实测通过记录
+
+实验室控制电脑（`D:\VantageNXT-2.3.2-p2`，`VDAS = 1`，**确认空载未接探头**，脚本仅将 `simulateMode` 改为 `0`；因 AB 组未设 `fakeScanhead`，UTA/转接板返回 `InvalidProbeID` 并由 `Trans.id = -1` 忽略，`TPC(1).maxHighVoltage = 35.0 V` 保持未钳位，而实际运行全程保持初始安全电压 `TPC(1).hv = 1.60 V`）完成了升级后 `short_check/` 全 6 套预设的验证。`A1_5s` 在本次先以默认 `simulateMode = 1` 跑通（其真实硬件 `simulateMode = 0` 时序已由等效 `D7` 在 §7 验证通过），随后 `A22_5s`、`A24_5s`、`B1_1s`、`B2_1s`、`B3_1s` 均在 `simulateMode = 0` 下完成自动跑满与中途 `Freeze` 急停验证。完整日志从原始记录切分归档于 [ab_short_check_dryrun_log_2026-12-10.txt](../../results/bench_diagnostics_2026-12-10/ab_short_check_dryrun_log_2026-12-10.txt)：
+
+| 预设 | 模式与电压 | 自动跑满实测 `wall` vs 名义时长 | 中途手动 `Freeze` 表现 | 报错 / 丢时告警 |
+| --- | --- | --- | --- | --- |
+| **`A1_5s`** (`6.0 MHz / 24 cyc / PRI 590 μs`) | `simulateMode = 1`, `1.60 V` | `0.072 s` / `0.046 s`（Simulator，`8500/8500`）后 `[END]`/`[STOP]` | 真实硬件 `simulateMode = 0` 已由 `D7` 验证（§7：`5.018 s` / `5.0156 s`、`Batch 9` 急停） | `0` 错误、`0` 丢时、`0` 超时 |
+| **`A22_5s`** (`6.5 MHz / 8 cyc / PRI 1000 μs`) | `simulateMode = 0`, `1.60 V` | 第 2 轮 `5000/5000`，`wall = 5.001 s`（名义 `5.000 s`，`+1 ms`）后 `[STOP]` | 第 1 轮在 `3500/5000`（`70.0%`, `3.493 s`）点按 `Freeze` 立即停住；解冻从头跑满 | `0` 错误、`0` 丢时、`0` 超时 |
+| **`A24_5s`** (`4.5 MHz / 24 cyc / PRI 1000 μs`) | `simulateMode = 0`, `1.60 V` | 第 2 轮 `5000/5000`，`wall = 5.005 s`（名义 `5.000 s`，`+5 ms`）后 `[STOP]` | 第 1 轮在 `4750/5000`（`95.0%`, `4.738 s`）点按 `Freeze` 立即停住；解冻从头跑满 | `0` 错误、`0` 丢时、`0` 超时；`4.5 MHz / 24 cyc` 含均衡未触 `< 25` 限制 |
+| **`B1_1s`** (`6.0 MHz / 24 cyc / PRI 200 μs`, `2%`) | `simulateMode = 0`, `1.60 V` | 第 1 轮 `1.024 s`、第 3 轮 `1.009 s`（名义 `1.000 s`，`5000/5000`） | 第 2 轮在 `4000/5000`（`80.0%`, `0.801 s`）点按 `Freeze` 立即停住；解冻从头跑满 | `0` 错误、`0` 丢时、`0` 超时 |
+| **`B2_1s`** (`6.0 MHz / 24 cyc / PRI 82 μs`, `5%`) | `simulateMode = 0`, `1.60 V` | 第 1/2/4 轮 `1.011 s` / `1.018 s` / `1.023 s`（名义 `1.000 s`，`12200/12200`） | 第 3 轮在 `9760/12200`（`80.0%`, `0.800 s`）点按 `Freeze` 立即停住；解冻从头跑满 | `0` 错误、`0` 丢时、`0` 超时 |
+| **`B3_1s`** (`6.0 MHz / 24 cyc / PRI 41 μs`, `10%`, `24.4 kHz`) | `simulateMode = 0`, `1.60 V` | 第 2 轮 `24400/24400`，`wall = 1.027 s`（名义 `1.000 s`，20 批累计 `+27 ms`） | 第 1 轮在 `14640/24400`（`60.0%`, `0.601 s`）点按 `Freeze` 立即停住；解冻从头跑满 | `0` 错误、`0` 丢时、`0` 超时；极限高频批间 `sync` 稳定 |
+
+**阶段结论与适用边界**：
+1. 全部 6 组发射参数（`4.5–6.5 MHz`、`8–24` 周期、`PRI 41–1000 μs`）的空载 `1.60 V` 真实硬件控制流、批间 `sync`、进度打印、运行中途 `Freeze` 急停与到期自动 `stop` 现已全部实证通过。
+2. 以上结果均为**未接探头空载、`1.60 V`** 条件；尚未在真实探头水耦合带载下升压至 `> 1.6 V` 乃至 `35 V`，亦未跑 `expose_60s/` 60 s 实机照射。实际 `TPC error` 阈值、单通道复阻抗、水听器声压、探头温升与材料固化效果仍为 `unknown`；实验室后续水耦合升压应先跑 `short_check/` 从 `1.6 V` 起步监测掉压、`TPC error` 与温升，且不得假设 `35 V` 对探头或电源无过载风险。

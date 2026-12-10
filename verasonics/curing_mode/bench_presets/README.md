@@ -31,11 +31,12 @@
 
 > **2026-12-10 同步升级（来自 D7 空载实机验证）**：全部 12 套脚本已回合 `D7` 验证通过的 **`sync + returnToMatlab + EF` 实时脉冲数进度报告**架构（批末 TX 设 `seqControl = 0`、独立 `sync`、`returnToMatlab` 与 `Process('External','srcbuffer','none')` 回调），在无 B 超画面时于 MATLAB 命令行实时输出 `[START]` / `[PROGRESS] pulses=.../% (wall=... s | nominal=... s | hv=...)` / `[END]` / `[STOP]`（轨迹存入 `icePresetState`），并保证运行中途点击 `Freeze` 可在 1 批内（`<0.5 s`）立即急停。所有物理发射参数与安全默认值（`simulateMode = 1`、`1.6 V` 起步、`35 V` 软上限）保持不变。
 
-## 3. 上机操作顺序与当前状态（2026-12-09 更新）
+## 3. 上机操作顺序与当前状态（2026-12-10 更新）
 
-> **当前阶段提示**：2026-12-09 首轮台架 Simulator 测试已完成平台兼容性修复（12 套脚本已统一加入 `activate` 环境检查、`RcvBuffer.rowsPerFrame = 8192` 与基于 `which('VSX')` 的 `MatFiles` 路径解析），但纯发射序列的 `Freeze` 响应与 `stop` 自动停机尚未验证可靠。请先运行同级诊断目录 [../diagnostics/README.md](../diagnostics/README.md) 中的 `D1–D5` 定位根因；**在可靠停止机制验证通过前，禁止进入实机发射或探头带载步骤（第 2–4 步）**。主机开机（`VDAS == 1`）时切勿在 VSX 中关闭 `Simulate` 按钮（会切回 `simulateMode = 0` 真实硬件模式）。
+> **当前阶段提示**：`D1–D5`（Simulator）、`D6–D7`（`1.60 V` 空载实机）以及已回合进度架构的 `short_check/` 6 组波形（`A1` 等效 `D7`；`A22 / A24 / B1 / B2 / B3` 在 `simulateMode = 0`、`1.60 V` 空载实机实测，含 `41 μs` PRI 极限 `B3`）均已通过验证：`0` 错误、`0` `missed timeToNextAcq`、`0` `sync` 超时，且中途 `Freeze` 急停与到期自动 `stop` 均响应可靠（归档见 [../../docs/verasonics/bench_simulator_test_2026-12-09.md](../../docs/verasonics/bench_simulator_test_2026-12-09.md) §9）。
+>
+> **跨电脑安全说明**：仓库内全部 12 套 `.m` 脚本默认仍保持 `simulateMode = 1`、`TPC(1).hv = 1.6 V`、`VSX` 注释关闭，且**刻意未写入 `fakeScanhead`**（`D6`/`D7` 才有 `fakeScanhead = 1` 并锁定 `1.6 V` 上限），以便后续带载实验可在 VSX 中逐步升压。若在实验室本机副本直接把 `simulateMode` 改为 `0`，运行后会立刻进入真实硬件发射（`1.60 V` 起步、`35 V` 软上限），请确保探头已规范水耦合或确认空载安全后再解冻。
 
-1. **先走 `diagnostics/`（`D1–D5`）与 `short_check/` 离线 Simulator（`simulateMode = 1`）**：在激活的 Vantage NXT MATLAB 中运行脚本生成 `.mat` 并用 `VSX` 加载，验证 `Freeze`、`stop` 与 `24` 周期加均衡脉冲校验（若触发 `< 25` 周期限制，将 `P.txCycles` 改为 `23`）。
-2. **再走 `short_check/` 空载实机（`simulateMode = 0`、不插探头）**：仅在 Simulator 停止控制验证通过后执行，确认硬件无 `missed timeToNextAcq` 警告且按时自动 `stop`。
-3. **接水耦合探头走 `short_check/` 升压**：从 `A22 → A1 → A24 → B1 → B2 → B3` 顺序，每档从 `1.6 V`（或 B 组 `10–15 V`）起步，观察是否报 `TPC error` 并监测探头头端温升。
-4. **启用 `expose_60s/` 正式照射**：仅对已在 `short_check/` 验证稳定的档位与电压，切换至对应 `60s` 脚本执行。发射过程中严禁直接按主机前面板电源键硬关机（`D00107 Rev. L` §2.7 p. 11）。
+1. **离线 / 空载复核（已完成首轮）**：在激活的 Vantage NXT MATLAB 中运行 `short_check/`（Simulator 默认 `simulateMode = 1`；空载实机须确认未接探头并由脚本/命令行双锁 `fakeScanhead = 1` 与 `TPC(1).hv = maxHighVoltage = 1.6 V`），确认 `[END]`/`[STOP]` 与中途 `Freeze` 响应正常。
+2. **接水耦合探头走 `short_check/` 升压（下一阶段）**：务必保证探头完整浸入脱气水并持续测温、**不要设 `fakeScanhead = 1`**，按 `A22 → A1 → A24 → B1 → B2 → B3` 顺序，每档从 `1.6 V` 起步手动逐档推高 `TPC(1).hv`；紧盯命令行 `hv=` 是否掉压、是否报 `TPC error` 及探头头端温升（`B1–B3` 超出 `50 Ω/阵元` 假设下 Profile 1 预算，尤须保守升压）。
+3. **启用 `expose_60s/` 正式照射**：仅对已在 `short_check/` 目标电压验证稳定、无 `TPC error` 且温升可控的档位，切换至对应 `60s` 脚本执行（约每 `1.0 s` 刷新一次进度）。发射过程中严禁直接按主机前面板电源键硬关机（`D00107 Rev. L` §2.7 p. 11），急停请点击 VSX `Freeze`（`< 0.5 s` 内停发）。

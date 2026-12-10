@@ -1,5 +1,11 @@
 # 更新与升级公告
 
+## 2026-12-10（续 2）— 升级后 AB 组 `short_check/` 空载实机通过验证
+
+**已验证与归档。** 实验室 Vantage NXT 主机（`VDAS = 1`，空载未接探头、`simulateMode = 0`、`1.60 V`）实测通过升级 `D7` 架构后的 `short_check/` 其余 5 套预设（`A1_5s` 同组先测 Simulator `0.072/0.046 s`，硬件已由 `D7` 验证）：`A22_5s`（`5.001 s`、`3500/5000` 急停）、`A24_5s`（`5.005 s`、`4750/5000` 急停，确认 `4.5 MHz / 24 cyc` 含均衡合规）、`B1_1s`（`1.024/1.009 s`、`4000/5000` 急停）、`B2_1s`（`1.011–1.023 s`、`9760/12200` 急停）以及 `41 μs` PRI 极限档 `B3_1s`（`1.027 s`、`14640/24400` 急停），全程 `0` 错误、`0` `missed timeToNextAcq`、`0` `sync` 超时。日志归档于 [ab_short_check_dryrun_log_2026-12-10.txt](results/bench_diagnostics_2026-12-10/ab_short_check_dryrun_log_2026-12-10.txt)，更新见 [台架测试报告](docs/verasonics/bench_simulator_test_2026-12-09.md) §9 与 [bench_presets/README.md](verasonics/curing_mode/bench_presets/README.md) §3。
+
+**未执行项与口径说明。** 仓库内全部 12 套预设默认配置（`simulateMode = 1`、`1.6 V` 起步、`35 V` 软上限、刻意不设 `fakeScanhead`）保持未改；本轮验证仅覆盖未接探头空载 `1.60 V`，`expose_60s/` 60 s 实机运行、水耦合带载升压（`> 1.6 V`）、`TPC error` 阈值、探头复阻抗、声压、温升与固化阈值仍待后续带载实验验证（`unknown`）。
+
 ## 2026-12-10（续）— D6 / D7 空载实机通过与 12 套 AB 组预设实时进度升级
 
 **已验证与归档。** 实验室 Vantage NXT 主机（`VDAS = 1`, `simulateMode = 0`, `fakeScanhead = 1`, `1.60 V`）实测通过 `D6`（`PRI = 5000 μs`, `4.924 / 4.9157 s`, `Batch 12` 中途 `Freeze` 刹停）与 `D7`（`A1 PRI = 590 μs`, `5.018 / 5.0156 s`, `Batch 9` 中途 `Freeze` 刹停），全程零错误、零 `missed timeToNextAcq`、零 `sync` 超时，证实 `24` 周期波形合规且硬件实时定时与中途急停可靠。日志归档于 [hw_dryrun_log_2026-12-10.txt](results/bench_diagnostics_2026-12-10/hw_dryrun_log_2026-12-10.txt)，报告见 [台架测试报告](docs/verasonics/bench_simulator_test_2026-12-09.md) §7。

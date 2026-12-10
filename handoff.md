@@ -1,3 +1,13 @@
+# 2026-12-10（续 2）：升级后 AB 组 short_check 空载实机通过验证
+
+- 已完成：
+  1. 归档实验室控制电脑（`D:\VantageNXT-2.3.2-p2`，`VDAS = 1`，空载未接探头、`1.60 V`）对同步 `D7` 架构后的 `short_check/` 全 6 套预设实测日志至 [ab_short_check_dryrun_log_2026-12-10.txt](results/bench_diagnostics_2026-12-10/ab_short_check_dryrun_log_2026-12-10.txt)（切分自桌面 `diag_log3` L609–L892，284 行），并更新 [bench_simulator_test_2026-12-09.md](docs/verasonics/bench_simulator_test_2026-12-09.md) §8–§9 与 [bench_presets/README.md](verasonics/curing_mode/bench_presets/README.md) §3：
+     - `A1_5s`（`590 μs`）：本次先以 `simulateMode = 1`（`0.072 s` / `0.046 s`, `8500/8500`）跑通；真实硬件 `simulateMode = 0` 时序此前已由等效 `D7` 验证（`5.018 s` / `5.0156 s`、`Batch 9` 中途 `Freeze` 急停）。
+     - `A22_5s`（`6.5 MHz / 8 cyc / 1000 μs`）、`A24_5s`（`4.5 MHz / 24 cyc / 1000 μs`）、`B1_1s`（`200 μs`, `2%`）、`B2_1s`（`82 μs`, `5%`）、`B3_1s`（`41 μs`, `10%`, `24.4 kHz`）：全部在 `simulateMode = 0`、`1.60 V` 下跑通自动跑满与中途手动 `Freeze` 急停+解冻重跑，`wall` 分别为 `5.001 s`、`5.005 s`、`1.024/1.009 s`、`1.011/1.018/1.023 s`、`1.027 s`（极限 `B3` 20 批累计仅 `+27 ms`），全程 `0` 错误、`0` 条 `missed timeToNextAcq`、`0` 条 `sync` 超时、`4.5 MHz / 24 cyc` 含均衡亦未触 `< 25` 周期限制。
+  2. 核清架构差异：AB 组 12 套预设仓库版仍保留 `simulateMode = 1`、`1.60 V` 与未设 `fakeScanhead`（仅 `D6`/`D7` 设 `fakeScanhead = 1` 并锁定 `1.6 V` 上限），以便后续带载手动升压；本次空载因实验室本地临时改 `simulateMode = 0`，UTA 返回 `InvalidProbeID` 并由 `Trans.id = -1` 忽略。
+- 实际核验与未执行项：已归档日志并核对 `bench_simulator_test_2026-12-09.md`、`bench_presets/README.md`、`handoff.md`、`CHANGELOG.md` 一致性及 `git diff --check`。未修改 `.m` 脚本；本机无 MathWorks 授权且无实验室 Vantage 硬件，尚未实测 `expose_60s/` 60 s 实机运行、水耦合带载升压（`> 1.6 V` 至 `35 V`）、`TPC error` 阈值、单通道复阻抗、声压、探头温升与固化阈值（仍为 `unknown`）。实验室 `D:\VantageNXT-2.3.2-p2` 与桌面日志路径跨电脑不可用。
+- 下一步：接上水耦合与测温的 `P9-4ULts` 探头，确认**未设 `fakeScanhead = 1`**（若实验室本地已改 `simulateMode = 0` 须确保水耦合后再解冻），按 `A22 → A1 → A24 → B1 → B2 → B3` 顺序跑 `short_check/` 从 `1.6 V` 起步逐档升压，记录各档不掉压/`TPC error` 实测上限电压与探头温升后再进 `expose_60s/`。
+
 # 2026-12-10（续）：D6 / D7 空载实机通过与 12 套 AB 组预设实时进度升级
 
 - 已完成：
