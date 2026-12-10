@@ -1,5 +1,11 @@
 # 更新与升级公告
 
+## 2026-12-10（续 3）— `B3_1s` `TPC(1).highVoltageLimit = 35 V` 实测结论与带载安全边界
+
+**已核实。** 实验室实跑 `B3_1s`（`10%` 占空比、`41 μs` PRI、`Trans.impedance = 50`）后实测 `disp(TPC(1))` 显示 `highVoltageLimit = 35`（`maxHighVoltage = 35`、`hv = 1.6000`、`inUse = 1`）。核对 `VSX.m`（L2449–L2454）与 `TW/fluxHVlimit.pdf`、`Trans/impedance.pdf`：在 TPC Profile 1（`sysExtendBL = 0`）下 `TXEventCheck` 未按约 `10 W` 总功率提前压低 `highVoltageLimit`；因此软件不会因占位 `50 Ω` 锁死高阻探头，但带载测试期间亦无软件预限压拦截，必须完全依赖人工低电压起步（`1.6 V`）、`hv` 掉压 / `TPC error` 监测（只护主机不护探头）及探头温升控制。另记录 `VSX.m:3117` 关闭窗口同步报错，补充关闭 VSX 前先确认 `[STOP]` / `Freeze` 停稳的操作要求。详见 [台架测试报告](docs/verasonics/bench_simulator_test_2026-12-09.md) §9 与 [bench_presets/README.md](verasonics/curing_mode/bench_presets/README.md) §3。
+
+**未执行项与口径说明。** 未修改 `.m` 脚本；探头浸水实测复阻抗 $Z(f)$、带载升压（`> 1.6 V`）、`expose_60s/` 实机运行、声压、温升与固化阈值仍为 `unknown`。
+
 ## 2026-12-10（续 2）— 升级后 AB 组 `short_check/` 空载实机通过验证
 
 **已验证与归档。** 实验室 Vantage NXT 主机（`VDAS = 1`，空载未接探头、`simulateMode = 0`、`1.60 V`）实测通过升级 `D7` 架构后的 `short_check/` 其余 5 套预设（`A1_5s` 同组先测 Simulator `0.072/0.046 s`，硬件已由 `D7` 验证）：`A22_5s`（`5.001 s`、`3500/5000` 急停）、`A24_5s`（`5.005 s`、`4750/5000` 急停，确认 `4.5 MHz / 24 cyc` 含均衡合规）、`B1_1s`（`1.024/1.009 s`、`4000/5000` 急停）、`B2_1s`（`1.011–1.023 s`、`9760/12200` 急停）以及 `41 μs` PRI 极限档 `B3_1s`（`1.027 s`、`14640/24400` 急停），全程 `0` 错误、`0` `missed timeToNextAcq`、`0` `sync` 超时。日志归档于 [ab_short_check_dryrun_log_2026-12-10.txt](results/bench_diagnostics_2026-12-10/ab_short_check_dryrun_log_2026-12-10.txt)，更新见 [台架测试报告](docs/verasonics/bench_simulator_test_2026-12-09.md) §9 与 [bench_presets/README.md](verasonics/curing_mode/bench_presets/README.md) §3。

@@ -1,3 +1,11 @@
+# 2026-12-10（续 3）：实测 B3_1s `TPC(1).highVoltageLimit = 35 V` 与 Profile 1 限压机理核清
+
+- 已完成：
+  1. 实验室实跑 `B3_1s`（`10%` 占空比、`41 μs` PRI、`Trans.impedance = 50`）后现场执行 `disp(TPC(1))`，实测返回 `maxHighVoltage = 35`、`hv = 1.6000`、`inUse = 1`、`highVoltageLimit = 35`。对照 `VSX.m`（L2449–L2454）、`HelpText/TW/fluxHVlimit.pdf`、`HelpText/Trans/impedance.pdf` 与 `D00108 Rev. L` 明确：**Profile 1（`sysExtendBL = 0`）下 `TXEventCheck` 未因 `50 Ω` 占位值与 `10%` 占空比而提前钳低 `highVoltageLimit`**（单通道器件限值在 `35 V / 55 Ω` 与 `10%` 下均未超标）。既打消“软件按假定 50 Ω 误锁真实高阻探头”的顾虑，也明确了**带载超功率无软件预拦截**的约束，更新至 [bench_simulator_test_2026-12-09.md](docs/verasonics/bench_simulator_test_2026-12-09.md) §9 与 [bench_presets/README.md](verasonics/curing_mode/bench_presets/README.md) §3。
+  2. 记录 `B3_1s` 退出阶段观测到的 `VSX.m` 第 `3117` 行（`Closing VSX: copyBuffers`）序列同步报错，补充“关闭 VSX 前务必先确认 `[STOP]` 或手动 `Freeze` 停稳”的台架操作规范。
+- 实际核验与未执行项：本次为基于实验室现场 `disp(TPC(1))` 与报错截图及随包 `VSX.m`/`HelpText` PDF 的核对更新，未改动 `.m` 脚本，未运行本地 MATLAB；真实探头单通道复阻抗 $Z(f)$、带载 `> 1.6 V` 升压与 `TPC error` 阈值、声压、温升与固化阈值仍为 `unknown`。跨电脑 `VantageNXT-2.3.2-p2/` 路径依赖同前。
+- 下一步：优先在探头浸水状态下实测 `4.5 / 6.0 / 6.5 MHz` 单通道复阻抗 $Z(f)$（若有阻抗仪/VNA）并填入 `Trans.impedance`，同时在 Vantage 主机按 `short_check/` 从 `1.6 V` 起步做水耦合带载逐档升压，监测掉压/`TPC error` 与探头温升。
+
 # 2026-12-10（续 2）：升级后 AB 组 short_check 空载实机通过验证
 
 - 已完成：
