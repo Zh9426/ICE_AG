@@ -45,3 +45,32 @@
 
 - **已验证**：12 套预设静态参数与安全检查全通过（`ALL_12_PRESETS_OK=True`）；5 套诊断脚本控制变量与 `EF`/`Process`/`SeqControl` 静态核查全通过（`ALL_5_DIAGS_OK=True`）；4 份厂商基线文件 SHA-256 与 `results/curing_only_2026-11-03/vendor_hashes_before.json` 全匹配；`git diff --check` 通过。
 - **尚未执行**：尚未在实验室 Vantage NXT 电脑上运行修改后的 12 套预设与 D1–D5 诊断脚本。**在 D1–D5 完成 Simulator 下的稳定 `Freeze` 与可靠 `stop` 验证前，不进入真实硬件发射或探头带载照射。**
+
+---
+
+## 5. 2026-12-10 D1–D5 实验室 Simulator 实测结果与 BUG-07/08 结案
+
+实验室控制电脑（`D:\VantageNXT-2.3.2-p2` / MATLAB R2024a，`simulateMode = 1`，`VDAS = 1`，`TPC(1).hv = 1.6 V`）已顺序运行 `D1 → D5` 并记录完整日志与现场按钮观察，原始日志归档于 [diag_log_2026-12-10.txt](../../results/bench_diagnostics_2026-12-10/diag_log_2026-12-10.txt)：
+
+| 编号 | 实测轮数 | 单轮 `[END]` `wall`（名义 `5.000 s`） | `batchCount` / `endReached` | `simModeChanged` | `runAcq` 速率 | 现象与结论 |
+| --- | :---: | :---: | :---: | :---: | :---: | --- |
+| **D1** | 5 轮 | `0.008–0.018 s` | `20/20` / `1` | `0` | `1.34 Hz` | 全速跑完后自动冻结；手动点击 `Freeze` 即触发下一轮并瞬间弹回凹陷 |
+| **D2** | 2 轮 | `0.043–0.056 s` | `20/20` / `1` | `0` | `13.10 Hz` | 20 次 `returnToMatlab` 带来 ~`35 ms` 额外耗时，其余同 D1 |
+| **D3** | 3 轮 | `0.006–0.009 s` | `20/20` / `1` | `0` | `1.20 Hz` | `loopCnt=19` 精确循环 20 批后 `stop` |
+| **D4** | 3 轮 | `0.044–0.056 s` | `20/20` / `1` | `0` | `44.88 Hz` | 硬件循环 + `returnToMatlab` 精确跑满 20 批并回 MATLAB |
+| **D5** | 5 轮 | `0.036–0.056 s` | `20/20` / `1` | `0` | `297.87 Hz` | 加独立 `sync` 在 Simulator 下同样毫秒级放行，20 批计数与 `stop` 正常 |
+
+**结案判断**：
+1. **`BUG-07` 与 `BUG-08` 实证闭环**：在 `simulateMode = 1` 下，纯 TX 序列不执行硬件微秒倒计时，`VSX` 启动后 `6–56 ms` 内即跑完全部 `1000` 发并触发 `stop` 自动置位 `freeze = 1`（按钮凹陷）；操作者点按 `Freeze` 将 `Value` 设为 `0` 时，`VSX.m`（L2625–2720、L3098–3104）立即从 `Event(1)` 重跑并在几十毫秒内再次撞到 `stop` 把 `Freeze` 弹回凹陷态。因此序列计数、`stop` 停机与 `returnToMatlab` 均属正常，昨天的异常为 Simulator 无实时定时引起的视觉假象。
+2. **修复验证通过**：`activate` 校验、`rowsPerFrame = 8192`（`BUG-04` 消除，仅见正常的 `VsUpdate status: Setting Receive(1).startDepth to 1`）、自动 `MatFiles` 路径保存与 `EF` 日志均无错通过。
+3. **遗留待真机确认项**：Simulator 无法测试硬件实时走时（`wall ≈ 5.0 s`）及运行中途按 `Freeze` 急停，亦未覆盖 `A1`（`590 μs` PRI）批间无 `missed timeToNextAcq` 校验。
+
+---
+
+## 6. 2026-12-10 新增 D6 / D7 空载实机验证脚本（待实验室执行）
+
+基于 `D5` 新增两套不插探头空载真机定时验证脚本（见 [diagnostics/README.md](../../verasonics/curing_mode/diagnostics/README.md)）：
+- [SetUpP9_4TSICE_Diag_D6_HwDryRun_5s_PRI5000us.m](../../verasonics/curing_mode/diagnostics/SetUpP9_4TSICE_Diag_D6_HwDryRun_5s_PRI5000us.m)：`PRI = 5000 μs`、`20 × 50 = 1000` 发（`5.000 s` 名义）；
+- [SetUpP9_4TSICE_Diag_D7_HwDryRun_5s_A1_PRI590us.m](../../verasonics/curing_mode/diagnostics/SetUpP9_4TSICE_Diag_D7_HwDryRun_5s_A1_PRI590us.m)：`PRI = 590 μs`、`20 × 425 = 8500` 发（`5.015 s` 名义，对齐 `A1`）；
+- 两套脚本均锁定 `simulateMode = 0`、`fakeScanhead = 1`（依据 `VSX.m` L1961–2040 及 `HelpText/Resource/Parameters/fakeScanhead.pdf`，须在**确认无探头连接**下运行，且系统与脚本双保险锁定 `TPC(1).hv = maxHighVoltage = 1.6 V`），并将每批末位 TX 设 `seqControl = 0` 以避免跨批 `sync + returnToMatlab` 触发误报 `missed timeToNextAcq`。
+- **当前状态**：`D6` / `D7` 已编写并计划在本机做静态/语法核查，**尚未在实验室授权 Vantage 主机上实跑**；待 `D6 → D7` 实证 `wall ≈ 5.0 s`、中途 `Freeze` 即时停机及零错误后，再将验证架构回合至 12 套 `bench_presets/`。

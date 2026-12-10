@@ -1,0 +1,608 @@
+SetUpP9_4TSICE_Diag_D1_Unrolled_NoRTM
+[INIT] Verasonics environment ready (D:\VantageNXT-2.3.2-p2)
+[MODE] D1_Unrolled_NoRTM saved: simulateMode=1, TPC(1).hv=1.6 V, Events=1023, nominal=5.000 s
+[SAVE] D:\VantageNXT-2.3.2-p2\MatFiles\SetUpP9_4TSICE_Diag_D1_Unrolled_NoRTM.mat
+[NEXT] Run VSX to execute D1 in Simulator (do NOT toggle Simulate off).
+VSX
+VSX status: ID of probe specified by script doesn't match ID of connected probe (InvalidProbeID),
+but Trans.name in script is set to 'custom' or Trans.id is set to minus one so ID mismatch is being ignored.
+VsUpdate status: Setting Receive(1).startDepth to 1 to achieve TX-Rcv timing alignment.
+[MODE] simulateMode=1, VDAS=1, TPC(1).hv=1.6 V
+[START] D1_Unrolled_NoRTM started | targetBatches=20 x 50 pulses | nominal=5.000 s
+[PROGRESS] D1_Unrolled_NoRTM Batch 1/20 | cumPulses=50 | wall=0.002 s | nominal=0.250 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 2/20 | cumPulses=100 | wall=0.003 s | nominal=0.500 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 3/20 | cumPulses=150 | wall=0.007 s | nominal=0.750 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 4/20 | cumPulses=200 | wall=0.008 s | nominal=1.000 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 5/20 | cumPulses=250 | wall=0.010 s | nominal=1.250 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 6/20 | cumPulses=300 | wall=0.011 s | nominal=1.500 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 7/20 | cumPulses=350 | wall=0.011 s | nominal=1.750 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 8/20 | cumPulses=400 | wall=0.012 s | nominal=2.000 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 9/20 | cumPulses=450 | wall=0.013 s | nominal=2.250 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 10/20 | cumPulses=500 | wall=0.013 s | nominal=2.500 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 11/20 | cumPulses=550 | wall=0.014 s | nominal=2.750 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 12/20 | cumPulses=600 | wall=0.014 s | nominal=3.000 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 13/20 | cumPulses=650 | wall=0.015 s | nominal=3.250 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 14/20 | cumPulses=700 | wall=0.015 s | nominal=3.500 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 15/20 | cumPulses=750 | wall=0.016 s | nominal=3.750 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 16/20 | cumPulses=800 | wall=0.016 s | nominal=4.000 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 17/20 | cumPulses=850 | wall=0.016 s | nominal=4.250 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 18/20 | cumPulses=900 | wall=0.016 s | nominal=4.500 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 19/20 | cumPulses=950 | wall=0.016 s | nominal=4.750 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 20/20 | cumPulses=1000 | wall=0.017 s | nominal=5.000 s | freeze=0 | simMode=1
+[END] D1_Unrolled_NoRTM reached end event | batches=20/20 | cumPulses=1000 | wall=0.018 s | nominal=5.000 s
+[STOP] Executing SeqControl 'stop' next (expected to freeze VSX).
+[MODE] simulateMode=1, VDAS=1, TPC(1).hv=1.6 V
+[START] D1_Unrolled_NoRTM started | targetBatches=20 x 50 pulses | nominal=5.000 s
+[PROGRESS] D1_Unrolled_NoRTM Batch 1/20 | cumPulses=50 | wall=0.001 s | nominal=0.250 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 2/20 | cumPulses=100 | wall=0.001 s | nominal=0.500 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 3/20 | cumPulses=150 | wall=0.002 s | nominal=0.750 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 4/20 | cumPulses=200 | wall=0.002 s | nominal=1.000 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 5/20 | cumPulses=250 | wall=0.002 s | nominal=1.250 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 6/20 | cumPulses=300 | wall=0.003 s | nominal=1.500 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 7/20 | cumPulses=350 | wall=0.003 s | nominal=1.750 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 8/20 | cumPulses=400 | wall=0.003 s | nominal=2.000 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 9/20 | cumPulses=450 | wall=0.003 s | nominal=2.250 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 10/20 | cumPulses=500 | wall=0.004 s | nominal=2.500 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 11/20 | cumPulses=550 | wall=0.004 s | nominal=2.750 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 12/20 | cumPulses=600 | wall=0.004 s | nominal=3.000 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 13/20 | cumPulses=650 | wall=0.004 s | nominal=3.250 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 14/20 | cumPulses=700 | wall=0.004 s | nominal=3.500 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 15/20 | cumPulses=750 | wall=0.005 s | nominal=3.750 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 16/20 | cumPulses=800 | wall=0.005 s | nominal=4.000 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 17/20 | cumPulses=850 | wall=0.005 s | nominal=4.250 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 18/20 | cumPulses=900 | wall=0.006 s | nominal=4.500 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 19/20 | cumPulses=950 | wall=0.006 s | nominal=4.750 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 20/20 | cumPulses=1000 | wall=0.007 s | nominal=5.000 s | freeze=0 | simMode=1
+[END] D1_Unrolled_NoRTM reached end event | batches=20/20 | cumPulses=1000 | wall=0.008 s | nominal=5.000 s
+[STOP] Executing SeqControl 'stop' next (expected to freeze VSX).
+[MODE] simulateMode=1, VDAS=1, TPC(1).hv=1.6 V
+[START] D1_Unrolled_NoRTM started | targetBatches=20 x 50 pulses | nominal=5.000 s
+[PROGRESS] D1_Unrolled_NoRTM Batch 1/20 | cumPulses=50 | wall=0.001 s | nominal=0.250 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 2/20 | cumPulses=100 | wall=0.002 s | nominal=0.500 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 3/20 | cumPulses=150 | wall=0.002 s | nominal=0.750 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 4/20 | cumPulses=200 | wall=0.003 s | nominal=1.000 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 5/20 | cumPulses=250 | wall=0.003 s | nominal=1.250 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 6/20 | cumPulses=300 | wall=0.004 s | nominal=1.500 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 7/20 | cumPulses=350 | wall=0.004 s | nominal=1.750 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 8/20 | cumPulses=400 | wall=0.005 s | nominal=2.000 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 9/20 | cumPulses=450 | wall=0.005 s | nominal=2.250 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 10/20 | cumPulses=500 | wall=0.006 s | nominal=2.500 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 11/20 | cumPulses=550 | wall=0.006 s | nominal=2.750 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 12/20 | cumPulses=600 | wall=0.007 s | nominal=3.000 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 13/20 | cumPulses=650 | wall=0.007 s | nominal=3.250 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 14/20 | cumPulses=700 | wall=0.008 s | nominal=3.500 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 15/20 | cumPulses=750 | wall=0.008 s | nominal=3.750 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 16/20 | cumPulses=800 | wall=0.009 s | nominal=4.000 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 17/20 | cumPulses=850 | wall=0.009 s | nominal=4.250 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 18/20 | cumPulses=900 | wall=0.010 s | nominal=4.500 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 19/20 | cumPulses=950 | wall=0.010 s | nominal=4.750 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 20/20 | cumPulses=1000 | wall=0.011 s | nominal=5.000 s | freeze=0 | simMode=1
+[END] D1_Unrolled_NoRTM reached end event | batches=20/20 | cumPulses=1000 | wall=0.012 s | nominal=5.000 s
+[STOP] Executing SeqControl 'stop' next (expected to freeze VSX).
+[MODE] simulateMode=1, VDAS=1, TPC(1).hv=1.6 V
+[START] D1_Unrolled_NoRTM started | targetBatches=20 x 50 pulses | nominal=5.000 s
+[PROGRESS] D1_Unrolled_NoRTM Batch 1/20 | cumPulses=50 | wall=0.001 s | nominal=0.250 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 2/20 | cumPulses=100 | wall=0.002 s | nominal=0.500 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 3/20 | cumPulses=150 | wall=0.002 s | nominal=0.750 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 4/20 | cumPulses=200 | wall=0.003 s | nominal=1.000 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 5/20 | cumPulses=250 | wall=0.003 s | nominal=1.250 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 6/20 | cumPulses=300 | wall=0.004 s | nominal=1.500 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 7/20 | cumPulses=350 | wall=0.004 s | nominal=1.750 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 8/20 | cumPulses=400 | wall=0.005 s | nominal=2.000 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 9/20 | cumPulses=450 | wall=0.006 s | nominal=2.250 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 10/20 | cumPulses=500 | wall=0.006 s | nominal=2.500 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 11/20 | cumPulses=550 | wall=0.007 s | nominal=2.750 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 12/20 | cumPulses=600 | wall=0.007 s | nominal=3.000 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 13/20 | cumPulses=650 | wall=0.008 s | nominal=3.250 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 14/20 | cumPulses=700 | wall=0.008 s | nominal=3.500 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 15/20 | cumPulses=750 | wall=0.009 s | nominal=3.750 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 16/20 | cumPulses=800 | wall=0.009 s | nominal=4.000 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 17/20 | cumPulses=850 | wall=0.010 s | nominal=4.250 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 18/20 | cumPulses=900 | wall=0.010 s | nominal=4.500 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 19/20 | cumPulses=950 | wall=0.011 s | nominal=4.750 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 20/20 | cumPulses=1000 | wall=0.011 s | nominal=5.000 s | freeze=0 | simMode=1
+[END] D1_Unrolled_NoRTM reached end event | batches=20/20 | cumPulses=1000 | wall=0.012 s | nominal=5.000 s
+[STOP] Executing SeqControl 'stop' next (expected to freeze VSX).
+[MODE] simulateMode=1, VDAS=1, TPC(1).hv=1.6 V
+[START] D1_Unrolled_NoRTM started | targetBatches=20 x 50 pulses | nominal=5.000 s
+[PROGRESS] D1_Unrolled_NoRTM Batch 1/20 | cumPulses=50 | wall=0.002 s | nominal=0.250 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 2/20 | cumPulses=100 | wall=0.002 s | nominal=0.500 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 3/20 | cumPulses=150 | wall=0.003 s | nominal=0.750 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 4/20 | cumPulses=200 | wall=0.003 s | nominal=1.000 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 5/20 | cumPulses=250 | wall=0.004 s | nominal=1.250 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 6/20 | cumPulses=300 | wall=0.004 s | nominal=1.500 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 7/20 | cumPulses=350 | wall=0.005 s | nominal=1.750 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 8/20 | cumPulses=400 | wall=0.005 s | nominal=2.000 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 9/20 | cumPulses=450 | wall=0.006 s | nominal=2.250 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 10/20 | cumPulses=500 | wall=0.006 s | nominal=2.500 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 11/20 | cumPulses=550 | wall=0.007 s | nominal=2.750 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 12/20 | cumPulses=600 | wall=0.007 s | nominal=3.000 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 13/20 | cumPulses=650 | wall=0.008 s | nominal=3.250 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 14/20 | cumPulses=700 | wall=0.008 s | nominal=3.500 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 15/20 | cumPulses=750 | wall=0.008 s | nominal=3.750 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 16/20 | cumPulses=800 | wall=0.009 s | nominal=4.000 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 17/20 | cumPulses=850 | wall=0.009 s | nominal=4.250 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 18/20 | cumPulses=900 | wall=0.010 s | nominal=4.500 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 19/20 | cumPulses=950 | wall=0.010 s | nominal=4.750 s | freeze=0 | simMode=1
+[PROGRESS] D1_Unrolled_NoRTM Batch 20/20 | cumPulses=1000 | wall=0.011 s | nominal=5.000 s | freeze=0 | simMode=1
+[END] D1_Unrolled_NoRTM reached end event | batches=20/20 | cumPulses=1000 | wall=0.012 s | nominal=5.000 s
+[STOP] Executing SeqControl 'stop' next (expected to freeze VSX).
+runAcq sequence rate Hz = 1.34
+Overall software sequence rate Hz = 0.17
+Cleaning up memory allocated.
+if exist('iceDiagState','var'), disp(iceDiagState);disp(iceDiagState.batchWalls); else, disp('NO iceDiagState');end
+            diagId: 'D1_Unrolled_NoRTM'
+          startTic: 3293591840
+        batchCount: 20
+        batchWallS: [0.0017 0.0022 0.0027 0.0032 0.0037 0.0042 0.0047 0.0051 0.0056 0.0061 0.0066 0.0070 … ] (1×20 double)
+    freezeObserved: 0
+    simModeInitial: 1
+    simModeChanged: 0
+        endReached: 1
+          endWallS: 0.0122
+
+{无法识别的字段名称 "batchWalls"。
+} 
+if exist('iceDiagState','var'), disp(iceDiagState);disp(iceDiagState.batchWallS); else, disp('NO iceDiagState');end
+            diagId: 'D1_Unrolled_NoRTM'
+          startTic: 3293591840
+        batchCount: 20
+        batchWallS: [0.0017 0.0022 0.0027 0.0032 0.0037 0.0042 0.0047 0.0051 0.0056 0.0061 0.0066 0.0070 … ] (1×20 double)
+    freezeObserved: 0
+    simModeInitial: 1
+    simModeChanged: 0
+        endReached: 1
+          endWallS: 0.0122
+
+  列 1 至 12
+
+    0.0017    0.0022    0.0027    0.0032    0.0037    0.0042    0.0047    0.0051    0.0056    0.0061    0.0066    0.0070
+
+  列 13 至 20
+
+    0.0075    0.0080    0.0085    0.0089    0.0094    0.0099    0.0103    0.0108
+
+uiopen('D:\VantageNXT-2.3.2-p2\XJD\diagnostics\SetUpP9_4TSICE_Diag_D2_Unrolled_WithRTM.m',1)
+SetUpP9_4TSICE_Diag_D2_Unrolled_WithRTM
+[INIT] Verasonics environment ready (D:\VantageNXT-2.3.2-p2)
+[MODE] D2_Unrolled_WithRTM saved: simulateMode=1, TPC(1).hv=1.6 V, Events=1023, nominal=5.000 s
+[SAVE] D:\VantageNXT-2.3.2-p2\MatFiles\SetUpP9_4TSICE_Diag_D2_Unrolled_WithRTM.mat
+[NEXT] Run VSX to execute D2 in Simulator (do NOT toggle Simulate off).
+VSX
+VSX status: ID of probe specified by script doesn't match ID of connected probe (InvalidProbeID),
+but Trans.name in script is set to 'custom' or Trans.id is set to minus one so ID mismatch is being ignored.
+VsUpdate status: Setting Receive(1).startDepth to 1 to achieve TX-Rcv timing alignment.
+[MODE] simulateMode=1, VDAS=1, TPC(1).hv=1.6 V
+[START] D2_Unrolled_WithRTM started | targetBatches=20 x 50 pulses | nominal=5.000 s
+[PROGRESS] D2_Unrolled_WithRTM Batch 1/20 | cumPulses=50 | wall=0.002 s | nominal=0.250 s | freeze=0 | simMode=1
+[PROGRESS] D2_Unrolled_WithRTM Batch 2/20 | cumPulses=100 | wall=0.008 s | nominal=0.500 s | freeze=0 | simMode=1
+[PROGRESS] D2_Unrolled_WithRTM Batch 3/20 | cumPulses=150 | wall=0.012 s | nominal=0.750 s | freeze=0 | simMode=1
+[PROGRESS] D2_Unrolled_WithRTM Batch 4/20 | cumPulses=200 | wall=0.017 s | nominal=1.000 s | freeze=0 | simMode=1
+[PROGRESS] D2_Unrolled_WithRTM Batch 5/20 | cumPulses=250 | wall=0.028 s | nominal=1.250 s | freeze=0 | simMode=1
+[PROGRESS] D2_Unrolled_WithRTM Batch 6/20 | cumPulses=300 | wall=0.033 s | nominal=1.500 s | freeze=0 | simMode=1
+[PROGRESS] D2_Unrolled_WithRTM Batch 7/20 | cumPulses=350 | wall=0.034 s | nominal=1.750 s | freeze=0 | simMode=1
+[PROGRESS] D2_Unrolled_WithRTM Batch 8/20 | cumPulses=400 | wall=0.036 s | nominal=2.000 s | freeze=0 | simMode=1
+[PROGRESS] D2_Unrolled_WithRTM Batch 9/20 | cumPulses=450 | wall=0.037 s | nominal=2.250 s | freeze=0 | simMode=1
+[PROGRESS] D2_Unrolled_WithRTM Batch 10/20 | cumPulses=500 | wall=0.039 s | nominal=2.500 s | freeze=0 | simMode=1
+[PROGRESS] D2_Unrolled_WithRTM Batch 11/20 | cumPulses=550 | wall=0.041 s | nominal=2.750 s | freeze=0 | simMode=1
+[PROGRESS] D2_Unrolled_WithRTM Batch 12/20 | cumPulses=600 | wall=0.042 s | nominal=3.000 s | freeze=0 | simMode=1
+[PROGRESS] D2_Unrolled_WithRTM Batch 13/20 | cumPulses=650 | wall=0.044 s | nominal=3.250 s | freeze=0 | simMode=1
+[PROGRESS] D2_Unrolled_WithRTM Batch 14/20 | cumPulses=700 | wall=0.046 s | nominal=3.500 s | freeze=0 | simMode=1
+[PROGRESS] D2_Unrolled_WithRTM Batch 15/20 | cumPulses=750 | wall=0.048 s | nominal=3.750 s | freeze=0 | simMode=1
+[PROGRESS] D2_Unrolled_WithRTM Batch 16/20 | cumPulses=800 | wall=0.049 s | nominal=4.000 s | freeze=0 | simMode=1
+[PROGRESS] D2_Unrolled_WithRTM Batch 17/20 | cumPulses=850 | wall=0.050 s | nominal=4.250 s | freeze=0 | simMode=1
+[PROGRESS] D2_Unrolled_WithRTM Batch 18/20 | cumPulses=900 | wall=0.051 s | nominal=4.500 s | freeze=0 | simMode=1
+[PROGRESS] D2_Unrolled_WithRTM Batch 19/20 | cumPulses=950 | wall=0.052 s | nominal=4.750 s | freeze=0 | simMode=1
+[PROGRESS] D2_Unrolled_WithRTM Batch 20/20 | cumPulses=1000 | wall=0.054 s | nominal=5.000 s | freeze=0 | simMode=1
+[END] D2_Unrolled_WithRTM reached end event | batches=20/20 | cumPulses=1000 | wall=0.056 s | nominal=5.000 s
+[STOP] Executing SeqControl 'stop' next (expected to freeze VSX).
+[MODE] simulateMode=1, VDAS=1, TPC(1).hv=1.6 V
+[START] D2_Unrolled_WithRTM started | targetBatches=20 x 50 pulses | nominal=5.000 s
+[PROGRESS] D2_Unrolled_WithRTM Batch 1/20 | cumPulses=50 | wall=0.001 s | nominal=0.250 s | freeze=0 | simMode=1
+[PROGRESS] D2_Unrolled_WithRTM Batch 2/20 | cumPulses=100 | wall=0.004 s | nominal=0.500 s | freeze=0 | simMode=1
+[PROGRESS] D2_Unrolled_WithRTM Batch 3/20 | cumPulses=150 | wall=0.007 s | nominal=0.750 s | freeze=0 | simMode=1
+[PROGRESS] D2_Unrolled_WithRTM Batch 4/20 | cumPulses=200 | wall=0.010 s | nominal=1.000 s | freeze=0 | simMode=1
+[PROGRESS] D2_Unrolled_WithRTM Batch 5/20 | cumPulses=250 | wall=0.013 s | nominal=1.250 s | freeze=0 | simMode=1
+[PROGRESS] D2_Unrolled_WithRTM Batch 6/20 | cumPulses=300 | wall=0.017 s | nominal=1.500 s | freeze=0 | simMode=1
+[PROGRESS] D2_Unrolled_WithRTM Batch 7/20 | cumPulses=350 | wall=0.019 s | nominal=1.750 s | freeze=0 | simMode=1
+[PROGRESS] D2_Unrolled_WithRTM Batch 8/20 | cumPulses=400 | wall=0.021 s | nominal=2.000 s | freeze=0 | simMode=1
+[PROGRESS] D2_Unrolled_WithRTM Batch 9/20 | cumPulses=450 | wall=0.024 s | nominal=2.250 s | freeze=0 | simMode=1
+[PROGRESS] D2_Unrolled_WithRTM Batch 10/20 | cumPulses=500 | wall=0.026 s | nominal=2.500 s | freeze=0 | simMode=1
+[PROGRESS] D2_Unrolled_WithRTM Batch 11/20 | cumPulses=550 | wall=0.028 s | nominal=2.750 s | freeze=0 | simMode=1
+[PROGRESS] D2_Unrolled_WithRTM Batch 12/20 | cumPulses=600 | wall=0.030 s | nominal=3.000 s | freeze=0 | simMode=1
+[PROGRESS] D2_Unrolled_WithRTM Batch 13/20 | cumPulses=650 | wall=0.032 s | nominal=3.250 s | freeze=0 | simMode=1
+[PROGRESS] D2_Unrolled_WithRTM Batch 14/20 | cumPulses=700 | wall=0.033 s | nominal=3.500 s | freeze=0 | simMode=1
+[PROGRESS] D2_Unrolled_WithRTM Batch 15/20 | cumPulses=750 | wall=0.034 s | nominal=3.750 s | freeze=0 | simMode=1
+[PROGRESS] D2_Unrolled_WithRTM Batch 16/20 | cumPulses=800 | wall=0.036 s | nominal=4.000 s | freeze=0 | simMode=1
+[PROGRESS] D2_Unrolled_WithRTM Batch 17/20 | cumPulses=850 | wall=0.037 s | nominal=4.250 s | freeze=0 | simMode=1
+[PROGRESS] D2_Unrolled_WithRTM Batch 18/20 | cumPulses=900 | wall=0.038 s | nominal=4.500 s | freeze=0 | simMode=1
+[PROGRESS] D2_Unrolled_WithRTM Batch 19/20 | cumPulses=950 | wall=0.040 s | nominal=4.750 s | freeze=0 | simMode=1
+[PROGRESS] D2_Unrolled_WithRTM Batch 20/20 | cumPulses=1000 | wall=0.041 s | nominal=5.000 s | freeze=0 | simMode=1
+[END] D2_Unrolled_WithRTM reached end event | batches=20/20 | cumPulses=1000 | wall=0.043 s | nominal=5.000 s
+[STOP] Executing SeqControl 'stop' next (expected to freeze VSX).
+runAcq sequence rate Hz = 13.10
+Overall software sequence rate Hz = 5.54
+Cleaning up memory allocated.
+if exist('iceDiagState','var'), disp(iceDiagState);disp(iceDiagState.batchWallS); else, disp('NO iceDiagState');end
+            diagId: 'D2_Unrolled_WithRTM'
+          startTic: 6864485255
+        batchCount: 20
+        batchWallS: [0.0010 0.0040 0.0073 0.0104 0.0134 0.0166 0.0193 0.0212 0.0237 0.0261 0.0279 0.0298 … ] (1×20 double)
+    freezeObserved: 0
+    simModeInitial: 1
+    simModeChanged: 0
+        endReached: 1
+          endWallS: 0.0434
+
+  列 1 至 12
+
+    0.0010    0.0040    0.0073    0.0104    0.0134    0.0166    0.0193    0.0212    0.0237    0.0261    0.0279    0.0298
+
+  列 13 至 20
+
+    0.0318    0.0333    0.0344    0.0355    0.0368    0.0382    0.0395    0.0409
+
+uiopen('D:\VantageNXT-2.3.2-p2\XJD\diagnostics\SetUpP9_4TSICE_Diag_D3_HwLoop_NoRTM.m',1)
+SetUpP9_4TSICE_Diag_D3_HwLoop_NoRTM
+[INIT] Verasonics environment ready (D:\VantageNXT-2.3.2-p2)
+[MODE] D3_HwLoop_NoRTM saved: simulateMode=1, TPC(1).hv=1.6 V, Events=56, loopCnt=19, nominal=5.000 s
+[SAVE] D:\VantageNXT-2.3.2-p2\MatFiles\SetUpP9_4TSICE_Diag_D3_HwLoop_NoRTM.mat
+[NEXT] Run VSX to execute D3 in Simulator (do NOT toggle Simulate off).
+vsx
+{函数或变量 'vsx' 无法识别。
+} 
+VSX
+VSX status: ID of probe specified by script doesn't match ID of connected probe (InvalidProbeID),
+but Trans.name in script is set to 'custom' or Trans.id is set to minus one so ID mismatch is being ignored.
+VsUpdate status: Setting Receive(1).startDepth to 1 to achieve TX-Rcv timing alignment.
+[MODE] simulateMode=1, VDAS=1, TPC(1).hv=1.6 V
+[START] D3_HwLoop_NoRTM started | targetBatches=20 x 50 pulses | nominal=5.000 s
+[PROGRESS] D3_HwLoop_NoRTM Batch 1/20 | cumPulses=50 | wall=0.002 s | nominal=0.250 s | freeze=0 | simMode=1
+[PROGRESS] D3_HwLoop_NoRTM Batch 2/20 | cumPulses=100 | wall=0.002 s | nominal=0.500 s | freeze=0 | simMode=1
+[PROGRESS] D3_HwLoop_NoRTM Batch 3/20 | cumPulses=150 | wall=0.003 s | nominal=0.750 s | freeze=0 | simMode=1
+[PROGRESS] D3_HwLoop_NoRTM Batch 4/20 | cumPulses=200 | wall=0.004 s | nominal=1.000 s | freeze=0 | simMode=1
+[PROGRESS] D3_HwLoop_NoRTM Batch 5/20 | cumPulses=250 | wall=0.005 s | nominal=1.250 s | freeze=0 | simMode=1
+[PROGRESS] D3_HwLoop_NoRTM Batch 6/20 | cumPulses=300 | wall=0.007 s | nominal=1.500 s | freeze=0 | simMode=1
+[PROGRESS] D3_HwLoop_NoRTM Batch 7/20 | cumPulses=350 | wall=0.007 s | nominal=1.750 s | freeze=0 | simMode=1
+[PROGRESS] D3_HwLoop_NoRTM Batch 8/20 | cumPulses=400 | wall=0.007 s | nominal=2.000 s | freeze=0 | simMode=1
+[PROGRESS] D3_HwLoop_NoRTM Batch 9/20 | cumPulses=450 | wall=0.007 s | nominal=2.250 s | freeze=0 | simMode=1
+[PROGRESS] D3_HwLoop_NoRTM Batch 10/20 | cumPulses=500 | wall=0.007 s | nominal=2.500 s | freeze=0 | simMode=1
+[PROGRESS] D3_HwLoop_NoRTM Batch 11/20 | cumPulses=550 | wall=0.007 s | nominal=2.750 s | freeze=0 | simMode=1
+[PROGRESS] D3_HwLoop_NoRTM Batch 12/20 | cumPulses=600 | wall=0.007 s | nominal=3.000 s | freeze=0 | simMode=1
+[PROGRESS] D3_HwLoop_NoRTM Batch 13/20 | cumPulses=650 | wall=0.007 s | nominal=3.250 s | freeze=0 | simMode=1
+[PROGRESS] D3_HwLoop_NoRTM Batch 14/20 | cumPulses=700 | wall=0.008 s | nominal=3.500 s | freeze=0 | simMode=1
+[PROGRESS] D3_HwLoop_NoRTM Batch 15/20 | cumPulses=750 | wall=0.008 s | nominal=3.750 s | freeze=0 | simMode=1
+[PROGRESS] D3_HwLoop_NoRTM Batch 16/20 | cumPulses=800 | wall=0.008 s | nominal=4.000 s | freeze=0 | simMode=1
+[PROGRESS] D3_HwLoop_NoRTM Batch 17/20 | cumPulses=850 | wall=0.008 s | nominal=4.250 s | freeze=0 | simMode=1
+[PROGRESS] D3_HwLoop_NoRTM Batch 18/20 | cumPulses=900 | wall=0.008 s | nominal=4.500 s | freeze=0 | simMode=1
+[PROGRESS] D3_HwLoop_NoRTM Batch 19/20 | cumPulses=950 | wall=0.008 s | nominal=4.750 s | freeze=0 | simMode=1
+[PROGRESS] D3_HwLoop_NoRTM Batch 20/20 | cumPulses=1000 | wall=0.008 s | nominal=5.000 s | freeze=0 | simMode=1
+[END] D3_HwLoop_NoRTM reached end event | batches=20/20 | cumPulses=1000 | wall=0.009 s | nominal=5.000 s
+[STOP] Executing SeqControl 'stop' next (expected to freeze VSX).
+[MODE] simulateMode=1, VDAS=1, TPC(1).hv=1.6 V
+[START] D3_HwLoop_NoRTM started | targetBatches=20 x 50 pulses | nominal=5.000 s
+[PROGRESS] D3_HwLoop_NoRTM Batch 1/20 | cumPulses=50 | wall=0.001 s | nominal=0.250 s | freeze=0 | simMode=1
+[PROGRESS] D3_HwLoop_NoRTM Batch 2/20 | cumPulses=100 | wall=0.002 s | nominal=0.500 s | freeze=0 | simMode=1
+[PROGRESS] D3_HwLoop_NoRTM Batch 3/20 | cumPulses=150 | wall=0.002 s | nominal=0.750 s | freeze=0 | simMode=1
+[PROGRESS] D3_HwLoop_NoRTM Batch 4/20 | cumPulses=200 | wall=0.003 s | nominal=1.000 s | freeze=0 | simMode=1
+[PROGRESS] D3_HwLoop_NoRTM Batch 5/20 | cumPulses=250 | wall=0.003 s | nominal=1.250 s | freeze=0 | simMode=1
+[PROGRESS] D3_HwLoop_NoRTM Batch 6/20 | cumPulses=300 | wall=0.003 s | nominal=1.500 s | freeze=0 | simMode=1
+[PROGRESS] D3_HwLoop_NoRTM Batch 7/20 | cumPulses=350 | wall=0.003 s | nominal=1.750 s | freeze=0 | simMode=1
+[PROGRESS] D3_HwLoop_NoRTM Batch 8/20 | cumPulses=400 | wall=0.004 s | nominal=2.000 s | freeze=0 | simMode=1
+[PROGRESS] D3_HwLoop_NoRTM Batch 9/20 | cumPulses=450 | wall=0.004 s | nominal=2.250 s | freeze=0 | simMode=1
+[PROGRESS] D3_HwLoop_NoRTM Batch 10/20 | cumPulses=500 | wall=0.004 s | nominal=2.500 s | freeze=0 | simMode=1
+[PROGRESS] D3_HwLoop_NoRTM Batch 11/20 | cumPulses=550 | wall=0.004 s | nominal=2.750 s | freeze=0 | simMode=1
+[PROGRESS] D3_HwLoop_NoRTM Batch 12/20 | cumPulses=600 | wall=0.005 s | nominal=3.000 s | freeze=0 | simMode=1
+[PROGRESS] D3_HwLoop_NoRTM Batch 13/20 | cumPulses=650 | wall=0.005 s | nominal=3.250 s | freeze=0 | simMode=1
+[PROGRESS] D3_HwLoop_NoRTM Batch 14/20 | cumPulses=700 | wall=0.005 s | nominal=3.500 s | freeze=0 | simMode=1
+[PROGRESS] D3_HwLoop_NoRTM Batch 15/20 | cumPulses=750 | wall=0.005 s | nominal=3.750 s | freeze=0 | simMode=1
+[PROGRESS] D3_HwLoop_NoRTM Batch 16/20 | cumPulses=800 | wall=0.006 s | nominal=4.000 s | freeze=0 | simMode=1
+[PROGRESS] D3_HwLoop_NoRTM Batch 17/20 | cumPulses=850 | wall=0.006 s | nominal=4.250 s | freeze=0 | simMode=1
+[PROGRESS] D3_HwLoop_NoRTM Batch 18/20 | cumPulses=900 | wall=0.006 s | nominal=4.500 s | freeze=0 | simMode=1
+[PROGRESS] D3_HwLoop_NoRTM Batch 19/20 | cumPulses=950 | wall=0.007 s | nominal=4.750 s | freeze=0 | simMode=1
+[PROGRESS] D3_HwLoop_NoRTM Batch 20/20 | cumPulses=1000 | wall=0.007 s | nominal=5.000 s | freeze=0 | simMode=1
+[END] D3_HwLoop_NoRTM reached end event | batches=20/20 | cumPulses=1000 | wall=0.007 s | nominal=5.000 s
+[STOP] Executing SeqControl 'stop' next (expected to freeze VSX).
+[MODE] simulateMode=1, VDAS=1, TPC(1).hv=1.6 V
+[START] D3_HwLoop_NoRTM started | targetBatches=20 x 50 pulses | nominal=5.000 s
+[PROGRESS] D3_HwLoop_NoRTM Batch 1/20 | cumPulses=50 | wall=0.001 s | nominal=0.250 s | freeze=0 | simMode=1
+[PROGRESS] D3_HwLoop_NoRTM Batch 2/20 | cumPulses=100 | wall=0.001 s | nominal=0.500 s | freeze=0 | simMode=1
+[PROGRESS] D3_HwLoop_NoRTM Batch 3/20 | cumPulses=150 | wall=0.001 s | nominal=0.750 s | freeze=0 | simMode=1
+[PROGRESS] D3_HwLoop_NoRTM Batch 4/20 | cumPulses=200 | wall=0.002 s | nominal=1.000 s | freeze=0 | simMode=1
+[PROGRESS] D3_HwLoop_NoRTM Batch 5/20 | cumPulses=250 | wall=0.002 s | nominal=1.250 s | freeze=0 | simMode=1
+[PROGRESS] D3_HwLoop_NoRTM Batch 6/20 | cumPulses=300 | wall=0.002 s | nominal=1.500 s | freeze=0 | simMode=1
+[PROGRESS] D3_HwLoop_NoRTM Batch 7/20 | cumPulses=350 | wall=0.003 s | nominal=1.750 s | freeze=0 | simMode=1
+[PROGRESS] D3_HwLoop_NoRTM Batch 8/20 | cumPulses=400 | wall=0.003 s | nominal=2.000 s | freeze=0 | simMode=1
+[PROGRESS] D3_HwLoop_NoRTM Batch 9/20 | cumPulses=450 | wall=0.003 s | nominal=2.250 s | freeze=0 | simMode=1
+[PROGRESS] D3_HwLoop_NoRTM Batch 10/20 | cumPulses=500 | wall=0.003 s | nominal=2.500 s | freeze=0 | simMode=1
+[PROGRESS] D3_HwLoop_NoRTM Batch 11/20 | cumPulses=550 | wall=0.004 s | nominal=2.750 s | freeze=0 | simMode=1
+[PROGRESS] D3_HwLoop_NoRTM Batch 12/20 | cumPulses=600 | wall=0.004 s | nominal=3.000 s | freeze=0 | simMode=1
+[PROGRESS] D3_HwLoop_NoRTM Batch 13/20 | cumPulses=650 | wall=0.004 s | nominal=3.250 s | freeze=0 | simMode=1
+[PROGRESS] D3_HwLoop_NoRTM Batch 14/20 | cumPulses=700 | wall=0.004 s | nominal=3.500 s | freeze=0 | simMode=1
+[PROGRESS] D3_HwLoop_NoRTM Batch 15/20 | cumPulses=750 | wall=0.004 s | nominal=3.750 s | freeze=0 | simMode=1
+[PROGRESS] D3_HwLoop_NoRTM Batch 16/20 | cumPulses=800 | wall=0.005 s | nominal=4.000 s | freeze=0 | simMode=1
+[PROGRESS] D3_HwLoop_NoRTM Batch 17/20 | cumPulses=850 | wall=0.005 s | nominal=4.250 s | freeze=0 | simMode=1
+[PROGRESS] D3_HwLoop_NoRTM Batch 18/20 | cumPulses=900 | wall=0.005 s | nominal=4.500 s | freeze=0 | simMode=1
+[PROGRESS] D3_HwLoop_NoRTM Batch 19/20 | cumPulses=950 | wall=0.006 s | nominal=4.750 s | freeze=0 | simMode=1
+[PROGRESS] D3_HwLoop_NoRTM Batch 20/20 | cumPulses=1000 | wall=0.006 s | nominal=5.000 s | freeze=0 | simMode=1
+[END] D3_HwLoop_NoRTM reached end event | batches=20/20 | cumPulses=1000 | wall=0.006 s | nominal=5.000 s
+[STOP] Executing SeqControl 'stop' next (expected to freeze VSX).
+runAcq sequence rate Hz = 1.20
+Overall software sequence rate Hz = 0.74
+Cleaning up memory allocated.
+if exist('iceDiagState','var'), disp(iceDiagState);disp(iceDiagState.batchWallS); else, disp('NO iceDiagState');end
+            diagId: 'D3_HwLoop_NoRTM'
+          startTic: 7998244638
+        batchCount: 20
+        batchWallS: [7.1400e-04 0.0010 0.0014 0.0018 0.0021 0.0024 0.0026 0.0029 0.0031 0.0033 0.0036 … ] (1×20 double)
+    freezeObserved: 0
+    simModeInitial: 1
+    simModeChanged: 0
+        endReached: 1
+          endWallS: 0.0063
+
+  列 1 至 12
+
+    0.0007    0.0010    0.0014    0.0018    0.0021    0.0024    0.0026    0.0029    0.0031    0.0033    0.0036    0.0038
+
+  列 13 至 20
+
+    0.0040    0.0043    0.0045    0.0047    0.0050    0.0052    0.0055    0.0058
+
+uiopen('D:\VantageNXT-2.3.2-p2\XJD\diagnostics\SetUpP9_4TSICE_Diag_D4_HwLoop_WithRTM.m',1)
+SetUpP9_4TSICE_Diag_D4_HwLoop_WithRTM
+[INIT] Verasonics environment ready (D:\VantageNXT-2.3.2-p2)
+[MODE] D4_HwLoop_WithRTM saved: simulateMode=1, TPC(1).hv=1.6 V, Events=56, loopCnt=19, nominal=5.000 s
+[SAVE] D:\VantageNXT-2.3.2-p2\MatFiles\SetUpP9_4TSICE_Diag_D4_HwLoop_WithRTM.mat
+[NEXT] Run VSX to execute D4 in Simulator (do NOT toggle Simulate off).
+VSX
+VSX status: ID of probe specified by script doesn't match ID of connected probe (InvalidProbeID),
+but Trans.name in script is set to 'custom' or Trans.id is set to minus one so ID mismatch is being ignored.
+VsUpdate status: Setting Receive(1).startDepth to 1 to achieve TX-Rcv timing alignment.
+[MODE] simulateMode=1, VDAS=1, TPC(1).hv=1.6 V
+[START] D4_HwLoop_WithRTM started | targetBatches=20 x 50 pulses | nominal=5.000 s
+[PROGRESS] D4_HwLoop_WithRTM Batch 1/20 | cumPulses=50 | wall=0.001 s | nominal=0.250 s | freeze=0 | simMode=1
+[PROGRESS] D4_HwLoop_WithRTM Batch 2/20 | cumPulses=100 | wall=0.008 s | nominal=0.500 s | freeze=0 | simMode=1
+[PROGRESS] D4_HwLoop_WithRTM Batch 3/20 | cumPulses=150 | wall=0.011 s | nominal=0.750 s | freeze=0 | simMode=1
+[PROGRESS] D4_HwLoop_WithRTM Batch 4/20 | cumPulses=200 | wall=0.015 s | nominal=1.000 s | freeze=0 | simMode=1
+[PROGRESS] D4_HwLoop_WithRTM Batch 5/20 | cumPulses=250 | wall=0.027 s | nominal=1.250 s | freeze=0 | simMode=1
+[PROGRESS] D4_HwLoop_WithRTM Batch 6/20 | cumPulses=300 | wall=0.031 s | nominal=1.500 s | freeze=0 | simMode=1
+[PROGRESS] D4_HwLoop_WithRTM Batch 7/20 | cumPulses=350 | wall=0.034 s | nominal=1.750 s | freeze=0 | simMode=1
+[PROGRESS] D4_HwLoop_WithRTM Batch 8/20 | cumPulses=400 | wall=0.036 s | nominal=2.000 s | freeze=0 | simMode=1
+[PROGRESS] D4_HwLoop_WithRTM Batch 9/20 | cumPulses=450 | wall=0.038 s | nominal=2.250 s | freeze=0 | simMode=1
+[PROGRESS] D4_HwLoop_WithRTM Batch 10/20 | cumPulses=500 | wall=0.040 s | nominal=2.500 s | freeze=0 | simMode=1
+[PROGRESS] D4_HwLoop_WithRTM Batch 11/20 | cumPulses=550 | wall=0.041 s | nominal=2.750 s | freeze=0 | simMode=1
+[PROGRESS] D4_HwLoop_WithRTM Batch 12/20 | cumPulses=600 | wall=0.043 s | nominal=3.000 s | freeze=0 | simMode=1
+[PROGRESS] D4_HwLoop_WithRTM Batch 13/20 | cumPulses=650 | wall=0.044 s | nominal=3.250 s | freeze=0 | simMode=1
+[PROGRESS] D4_HwLoop_WithRTM Batch 14/20 | cumPulses=700 | wall=0.045 s | nominal=3.500 s | freeze=0 | simMode=1
+[PROGRESS] D4_HwLoop_WithRTM Batch 15/20 | cumPulses=750 | wall=0.046 s | nominal=3.750 s | freeze=0 | simMode=1
+[PROGRESS] D4_HwLoop_WithRTM Batch 16/20 | cumPulses=800 | wall=0.047 s | nominal=4.000 s | freeze=0 | simMode=1
+[PROGRESS] D4_HwLoop_WithRTM Batch 17/20 | cumPulses=850 | wall=0.049 s | nominal=4.250 s | freeze=0 | simMode=1
+[PROGRESS] D4_HwLoop_WithRTM Batch 18/20 | cumPulses=900 | wall=0.050 s | nominal=4.500 s | freeze=0 | simMode=1
+[PROGRESS] D4_HwLoop_WithRTM Batch 19/20 | cumPulses=950 | wall=0.051 s | nominal=4.750 s | freeze=0 | simMode=1
+[PROGRESS] D4_HwLoop_WithRTM Batch 20/20 | cumPulses=1000 | wall=0.053 s | nominal=5.000 s | freeze=0 | simMode=1
+[END] D4_HwLoop_WithRTM reached end event | batches=20/20 | cumPulses=1000 | wall=0.056 s | nominal=5.000 s
+[STOP] Executing SeqControl 'stop' next (expected to freeze VSX).
+[MODE] simulateMode=1, VDAS=1, TPC(1).hv=1.6 V
+[START] D4_HwLoop_WithRTM started | targetBatches=20 x 50 pulses | nominal=5.000 s
+[PROGRESS] D4_HwLoop_WithRTM Batch 1/20 | cumPulses=50 | wall=0.001 s | nominal=0.250 s | freeze=0 | simMode=1
+[PROGRESS] D4_HwLoop_WithRTM Batch 2/20 | cumPulses=100 | wall=0.004 s | nominal=0.500 s | freeze=0 | simMode=1
+[PROGRESS] D4_HwLoop_WithRTM Batch 3/20 | cumPulses=150 | wall=0.007 s | nominal=0.750 s | freeze=0 | simMode=1
+[PROGRESS] D4_HwLoop_WithRTM Batch 4/20 | cumPulses=200 | wall=0.010 s | nominal=1.000 s | freeze=0 | simMode=1
+[PROGRESS] D4_HwLoop_WithRTM Batch 5/20 | cumPulses=250 | wall=0.012 s | nominal=1.250 s | freeze=0 | simMode=1
+[PROGRESS] D4_HwLoop_WithRTM Batch 6/20 | cumPulses=300 | wall=0.015 s | nominal=1.500 s | freeze=0 | simMode=1
+[PROGRESS] D4_HwLoop_WithRTM Batch 7/20 | cumPulses=350 | wall=0.017 s | nominal=1.750 s | freeze=0 | simMode=1
+[PROGRESS] D4_HwLoop_WithRTM Batch 8/20 | cumPulses=400 | wall=0.021 s | nominal=2.000 s | freeze=0 | simMode=1
+[PROGRESS] D4_HwLoop_WithRTM Batch 9/20 | cumPulses=450 | wall=0.024 s | nominal=2.250 s | freeze=0 | simMode=1
+[PROGRESS] D4_HwLoop_WithRTM Batch 10/20 | cumPulses=500 | wall=0.026 s | nominal=2.500 s | freeze=0 | simMode=1
+[PROGRESS] D4_HwLoop_WithRTM Batch 11/20 | cumPulses=550 | wall=0.028 s | nominal=2.750 s | freeze=0 | simMode=1
+[PROGRESS] D4_HwLoop_WithRTM Batch 12/20 | cumPulses=600 | wall=0.030 s | nominal=3.000 s | freeze=0 | simMode=1
+[PROGRESS] D4_HwLoop_WithRTM Batch 13/20 | cumPulses=650 | wall=0.031 s | nominal=3.250 s | freeze=0 | simMode=1
+[PROGRESS] D4_HwLoop_WithRTM Batch 14/20 | cumPulses=700 | wall=0.032 s | nominal=3.500 s | freeze=0 | simMode=1
+[PROGRESS] D4_HwLoop_WithRTM Batch 15/20 | cumPulses=750 | wall=0.034 s | nominal=3.750 s | freeze=0 | simMode=1
+[PROGRESS] D4_HwLoop_WithRTM Batch 16/20 | cumPulses=800 | wall=0.036 s | nominal=4.000 s | freeze=0 | simMode=1
+[PROGRESS] D4_HwLoop_WithRTM Batch 17/20 | cumPulses=850 | wall=0.038 s | nominal=4.250 s | freeze=0 | simMode=1
+[PROGRESS] D4_HwLoop_WithRTM Batch 18/20 | cumPulses=900 | wall=0.040 s | nominal=4.500 s | freeze=0 | simMode=1
+[PROGRESS] D4_HwLoop_WithRTM Batch 19/20 | cumPulses=950 | wall=0.041 s | nominal=4.750 s | freeze=0 | simMode=1
+[PROGRESS] D4_HwLoop_WithRTM Batch 20/20 | cumPulses=1000 | wall=0.043 s | nominal=5.000 s | freeze=0 | simMode=1
+[END] D4_HwLoop_WithRTM reached end event | batches=20/20 | cumPulses=1000 | wall=0.044 s | nominal=5.000 s
+[STOP] Executing SeqControl 'stop' next (expected to freeze VSX).
+[MODE] simulateMode=1, VDAS=1, TPC(1).hv=1.6 V
+[START] D4_HwLoop_WithRTM started | targetBatches=20 x 50 pulses | nominal=5.000 s
+[PROGRESS] D4_HwLoop_WithRTM Batch 1/20 | cumPulses=50 | wall=0.001 s | nominal=0.250 s | freeze=0 | simMode=1
+[PROGRESS] D4_HwLoop_WithRTM Batch 2/20 | cumPulses=100 | wall=0.004 s | nominal=0.500 s | freeze=0 | simMode=1
+[PROGRESS] D4_HwLoop_WithRTM Batch 3/20 | cumPulses=150 | wall=0.007 s | nominal=0.750 s | freeze=0 | simMode=1
+[PROGRESS] D4_HwLoop_WithRTM Batch 4/20 | cumPulses=200 | wall=0.010 s | nominal=1.000 s | freeze=0 | simMode=1
+[PROGRESS] D4_HwLoop_WithRTM Batch 5/20 | cumPulses=250 | wall=0.012 s | nominal=1.250 s | freeze=0 | simMode=1
+[PROGRESS] D4_HwLoop_WithRTM Batch 6/20 | cumPulses=300 | wall=0.015 s | nominal=1.500 s | freeze=0 | simMode=1
+[PROGRESS] D4_HwLoop_WithRTM Batch 7/20 | cumPulses=350 | wall=0.017 s | nominal=1.750 s | freeze=0 | simMode=1
+[PROGRESS] D4_HwLoop_WithRTM Batch 8/20 | cumPulses=400 | wall=0.020 s | nominal=2.000 s | freeze=0 | simMode=1
+[PROGRESS] D4_HwLoop_WithRTM Batch 9/20 | cumPulses=450 | wall=0.023 s | nominal=2.250 s | freeze=0 | simMode=1
+[PROGRESS] D4_HwLoop_WithRTM Batch 10/20 | cumPulses=500 | wall=0.026 s | nominal=2.500 s | freeze=0 | simMode=1
+[PROGRESS] D4_HwLoop_WithRTM Batch 11/20 | cumPulses=550 | wall=0.027 s | nominal=2.750 s | freeze=0 | simMode=1
+[PROGRESS] D4_HwLoop_WithRTM Batch 12/20 | cumPulses=600 | wall=0.029 s | nominal=3.000 s | freeze=0 | simMode=1
+[PROGRESS] D4_HwLoop_WithRTM Batch 13/20 | cumPulses=650 | wall=0.030 s | nominal=3.250 s | freeze=0 | simMode=1
+[PROGRESS] D4_HwLoop_WithRTM Batch 14/20 | cumPulses=700 | wall=0.032 s | nominal=3.500 s | freeze=0 | simMode=1
+[PROGRESS] D4_HwLoop_WithRTM Batch 15/20 | cumPulses=750 | wall=0.033 s | nominal=3.750 s | freeze=0 | simMode=1
+[PROGRESS] D4_HwLoop_WithRTM Batch 16/20 | cumPulses=800 | wall=0.036 s | nominal=4.000 s | freeze=0 | simMode=1
+[PROGRESS] D4_HwLoop_WithRTM Batch 17/20 | cumPulses=850 | wall=0.039 s | nominal=4.250 s | freeze=0 | simMode=1
+[PROGRESS] D4_HwLoop_WithRTM Batch 18/20 | cumPulses=900 | wall=0.042 s | nominal=4.500 s | freeze=0 | simMode=1
+[PROGRESS] D4_HwLoop_WithRTM Batch 19/20 | cumPulses=950 | wall=0.044 s | nominal=4.750 s | freeze=0 | simMode=1
+[PROGRESS] D4_HwLoop_WithRTM Batch 20/20 | cumPulses=1000 | wall=0.045 s | nominal=5.000 s | freeze=0 | simMode=1
+[END] D4_HwLoop_WithRTM reached end event | batches=20/20 | cumPulses=1000 | wall=0.048 s | nominal=5.000 s
+[STOP] Executing SeqControl 'stop' next (expected to freeze VSX).
+runAcq sequence rate Hz = 44.88
+Overall software sequence rate Hz = 8.73
+Cleaning up memory allocated.
+if exist('iceDiagState','var'), disp(iceDiagState);disp(iceDiagState.batchWallS); else, disp('NO iceDiagState');end
+            diagId: 'D4_HwLoop_WithRTM'
+          startTic: 9216058093
+        batchCount: 20
+        batchWallS: [9.3500e-04 0.0042 0.0070 0.0098 0.0123 0.0148 0.0173 0.0202 0.0230 0.0255 0.0272 … ] (1×20 double)
+    freezeObserved: 0
+    simModeInitial: 1
+    simModeChanged: 0
+        endReached: 1
+          endWallS: 0.0479
+
+  列 1 至 12
+
+    0.0009    0.0042    0.0070    0.0098    0.0123    0.0148    0.0173    0.0202    0.0230    0.0255    0.0272    0.0289
+
+  列 13 至 20
+
+    0.0302    0.0318    0.0333    0.0362    0.0391    0.0419    0.0436    0.0452
+
+uiopen('D:\VantageNXT-2.3.2-p2\XJD\diagnostics\SetUpP9_4TSICE_Diag_D5_HwLoop_RTM_Sync.m',1)
+SetUpP9_4TSICE_Diag_D5_HwLoop_RTM_Sync
+[INIT] Verasonics environment ready (D:\VantageNXT-2.3.2-p2)
+[MODE] D5_HwLoop_RTM_Sync saved: simulateMode=1, TPC(1).hv=1.6 V, Events=57, loopCnt=19, syncTimeout=2000000 us, nominal=5.000 s
+[SAVE] D:\VantageNXT-2.3.2-p2\MatFiles\SetUpP9_4TSICE_Diag_D5_HwLoop_RTM_Sync.mat
+[NEXT] Run VSX to execute D5 in Simulator (do NOT toggle Simulate off).
+VSX
+VSX status: ID of probe specified by script doesn't match ID of connected probe (InvalidProbeID),
+but Trans.name in script is set to 'custom' or Trans.id is set to minus one so ID mismatch is being ignored.
+VsUpdate status: Setting Receive(1).startDepth to 1 to achieve TX-Rcv timing alignment.
+[MODE] simulateMode=1, VDAS=1, TPC(1).hv=1.6 V
+[START] D5_HwLoop_RTM_Sync started | targetBatches=20 x 50 pulses | nominal=5.000 s
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 1/20 | cumPulses=50 | wall=0.002 s | nominal=0.250 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 2/20 | cumPulses=100 | wall=0.010 s | nominal=0.500 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 3/20 | cumPulses=150 | wall=0.014 s | nominal=0.750 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 4/20 | cumPulses=200 | wall=0.018 s | nominal=1.000 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 5/20 | cumPulses=250 | wall=0.030 s | nominal=1.250 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 6/20 | cumPulses=300 | wall=0.034 s | nominal=1.500 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 7/20 | cumPulses=350 | wall=0.036 s | nominal=1.750 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 8/20 | cumPulses=400 | wall=0.037 s | nominal=2.000 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 9/20 | cumPulses=450 | wall=0.039 s | nominal=2.250 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 10/20 | cumPulses=500 | wall=0.040 s | nominal=2.500 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 11/20 | cumPulses=550 | wall=0.042 s | nominal=2.750 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 12/20 | cumPulses=600 | wall=0.043 s | nominal=3.000 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 13/20 | cumPulses=650 | wall=0.044 s | nominal=3.250 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 14/20 | cumPulses=700 | wall=0.046 s | nominal=3.500 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 15/20 | cumPulses=750 | wall=0.047 s | nominal=3.750 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 16/20 | cumPulses=800 | wall=0.048 s | nominal=4.000 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 17/20 | cumPulses=850 | wall=0.049 s | nominal=4.250 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 18/20 | cumPulses=900 | wall=0.050 s | nominal=4.500 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 19/20 | cumPulses=950 | wall=0.052 s | nominal=4.750 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 20/20 | cumPulses=1000 | wall=0.053 s | nominal=5.000 s | freeze=0 | simMode=1
+[END] D5_HwLoop_RTM_Sync reached end event | batches=20/20 | cumPulses=1000 | wall=0.056 s | nominal=5.000 s
+[STOP] Executing SeqControl 'stop' next (expected to freeze VSX).
+[MODE] simulateMode=1, VDAS=1, TPC(1).hv=1.6 V
+[START] D5_HwLoop_RTM_Sync started | targetBatches=20 x 50 pulses | nominal=5.000 s
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 1/20 | cumPulses=50 | wall=0.001 s | nominal=0.250 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 2/20 | cumPulses=100 | wall=0.004 s | nominal=0.500 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 3/20 | cumPulses=150 | wall=0.007 s | nominal=0.750 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 4/20 | cumPulses=200 | wall=0.009 s | nominal=1.000 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 5/20 | cumPulses=250 | wall=0.010 s | nominal=1.250 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 6/20 | cumPulses=300 | wall=0.012 s | nominal=1.500 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 7/20 | cumPulses=350 | wall=0.013 s | nominal=1.750 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 8/20 | cumPulses=400 | wall=0.015 s | nominal=2.000 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 9/20 | cumPulses=450 | wall=0.017 s | nominal=2.250 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 10/20 | cumPulses=500 | wall=0.019 s | nominal=2.500 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 11/20 | cumPulses=550 | wall=0.020 s | nominal=2.750 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 12/20 | cumPulses=600 | wall=0.022 s | nominal=3.000 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 13/20 | cumPulses=650 | wall=0.023 s | nominal=3.250 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 14/20 | cumPulses=700 | wall=0.024 s | nominal=3.500 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 15/20 | cumPulses=750 | wall=0.025 s | nominal=3.750 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 16/20 | cumPulses=800 | wall=0.026 s | nominal=4.000 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 17/20 | cumPulses=850 | wall=0.028 s | nominal=4.250 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 18/20 | cumPulses=900 | wall=0.029 s | nominal=4.500 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 19/20 | cumPulses=950 | wall=0.031 s | nominal=4.750 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 20/20 | cumPulses=1000 | wall=0.033 s | nominal=5.000 s | freeze=0 | simMode=1
+[END] D5_HwLoop_RTM_Sync reached end event | batches=20/20 | cumPulses=1000 | wall=0.036 s | nominal=5.000 s
+[STOP] Executing SeqControl 'stop' next (expected to freeze VSX).
+[MODE] simulateMode=1, VDAS=1, TPC(1).hv=1.6 V
+[START] D5_HwLoop_RTM_Sync started | targetBatches=20 x 50 pulses | nominal=5.000 s
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 1/20 | cumPulses=50 | wall=0.001 s | nominal=0.250 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 2/20 | cumPulses=100 | wall=0.004 s | nominal=0.500 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 3/20 | cumPulses=150 | wall=0.007 s | nominal=0.750 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 4/20 | cumPulses=200 | wall=0.009 s | nominal=1.000 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 5/20 | cumPulses=250 | wall=0.012 s | nominal=1.250 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 6/20 | cumPulses=300 | wall=0.015 s | nominal=1.500 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 7/20 | cumPulses=350 | wall=0.017 s | nominal=1.750 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 8/20 | cumPulses=400 | wall=0.019 s | nominal=2.000 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 9/20 | cumPulses=450 | wall=0.021 s | nominal=2.250 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 10/20 | cumPulses=500 | wall=0.022 s | nominal=2.500 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 11/20 | cumPulses=550 | wall=0.024 s | nominal=2.750 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 12/20 | cumPulses=600 | wall=0.026 s | nominal=3.000 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 13/20 | cumPulses=650 | wall=0.027 s | nominal=3.250 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 14/20 | cumPulses=700 | wall=0.028 s | nominal=3.500 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 15/20 | cumPulses=750 | wall=0.030 s | nominal=3.750 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 16/20 | cumPulses=800 | wall=0.031 s | nominal=4.000 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 17/20 | cumPulses=850 | wall=0.033 s | nominal=4.250 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 18/20 | cumPulses=900 | wall=0.034 s | nominal=4.500 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 19/20 | cumPulses=950 | wall=0.035 s | nominal=4.750 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 20/20 | cumPulses=1000 | wall=0.037 s | nominal=5.000 s | freeze=0 | simMode=1
+[END] D5_HwLoop_RTM_Sync reached end event | batches=20/20 | cumPulses=1000 | wall=0.039 s | nominal=5.000 s
+[STOP] Executing SeqControl 'stop' next (expected to freeze VSX).
+[MODE] simulateMode=1, VDAS=1, TPC(1).hv=1.6 V
+[START] D5_HwLoop_RTM_Sync started | targetBatches=20 x 50 pulses | nominal=5.000 s
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 1/20 | cumPulses=50 | wall=0.001 s | nominal=0.250 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 2/20 | cumPulses=100 | wall=0.004 s | nominal=0.500 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 3/20 | cumPulses=150 | wall=0.006 s | nominal=0.750 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 4/20 | cumPulses=200 | wall=0.009 s | nominal=1.000 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 5/20 | cumPulses=250 | wall=0.012 s | nominal=1.250 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 6/20 | cumPulses=300 | wall=0.014 s | nominal=1.500 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 7/20 | cumPulses=350 | wall=0.017 s | nominal=1.750 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 8/20 | cumPulses=400 | wall=0.019 s | nominal=2.000 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 9/20 | cumPulses=450 | wall=0.022 s | nominal=2.250 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 10/20 | cumPulses=500 | wall=0.025 s | nominal=2.500 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 11/20 | cumPulses=550 | wall=0.027 s | nominal=2.750 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 12/20 | cumPulses=600 | wall=0.030 s | nominal=3.000 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 13/20 | cumPulses=650 | wall=0.031 s | nominal=3.250 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 14/20 | cumPulses=700 | wall=0.033 s | nominal=3.500 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 15/20 | cumPulses=750 | wall=0.034 s | nominal=3.750 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 16/20 | cumPulses=800 | wall=0.035 s | nominal=4.000 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 17/20 | cumPulses=850 | wall=0.036 s | nominal=4.250 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 18/20 | cumPulses=900 | wall=0.038 s | nominal=4.500 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 19/20 | cumPulses=950 | wall=0.041 s | nominal=4.750 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 20/20 | cumPulses=1000 | wall=0.044 s | nominal=5.000 s | freeze=0 | simMode=1
+[END] D5_HwLoop_RTM_Sync reached end event | batches=20/20 | cumPulses=1000 | wall=0.047 s | nominal=5.000 s
+[STOP] Executing SeqControl 'stop' next (expected to freeze VSX).
+[MODE] simulateMode=1, VDAS=1, TPC(1).hv=1.6 V
+[START] D5_HwLoop_RTM_Sync started | targetBatches=20 x 50 pulses | nominal=5.000 s
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 1/20 | cumPulses=50 | wall=0.001 s | nominal=0.250 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 2/20 | cumPulses=100 | wall=0.004 s | nominal=0.500 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 3/20 | cumPulses=150 | wall=0.007 s | nominal=0.750 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 4/20 | cumPulses=200 | wall=0.010 s | nominal=1.000 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 5/20 | cumPulses=250 | wall=0.012 s | nominal=1.250 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 6/20 | cumPulses=300 | wall=0.015 s | nominal=1.500 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 7/20 | cumPulses=350 | wall=0.017 s | nominal=1.750 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 8/20 | cumPulses=400 | wall=0.020 s | nominal=2.000 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 9/20 | cumPulses=450 | wall=0.022 s | nominal=2.250 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 10/20 | cumPulses=500 | wall=0.025 s | nominal=2.500 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 11/20 | cumPulses=550 | wall=0.027 s | nominal=2.750 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 12/20 | cumPulses=600 | wall=0.029 s | nominal=3.000 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 13/20 | cumPulses=650 | wall=0.031 s | nominal=3.250 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 14/20 | cumPulses=700 | wall=0.032 s | nominal=3.500 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 15/20 | cumPulses=750 | wall=0.034 s | nominal=3.750 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 16/20 | cumPulses=800 | wall=0.036 s | nominal=4.000 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 17/20 | cumPulses=850 | wall=0.037 s | nominal=4.250 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 18/20 | cumPulses=900 | wall=0.038 s | nominal=4.500 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 19/20 | cumPulses=950 | wall=0.040 s | nominal=4.750 s | freeze=0 | simMode=1
+[PROGRESS] D5_HwLoop_RTM_Sync Batch 20/20 | cumPulses=1000 | wall=0.041 s | nominal=5.000 s | freeze=0 | simMode=1
+[END] D5_HwLoop_RTM_Sync reached end event | batches=20/20 | cumPulses=1000 | wall=0.043 s | nominal=5.000 s
+[STOP] Executing SeqControl 'stop' next (expected to freeze VSX).
+runAcq sequence rate Hz = 297.87
+Overall software sequence rate Hz = 66.24
+Cleaning up memory allocated.
+if exist('iceDiagState','var'), disp(iceDiagState);disp(iceDiagState.batchWallS); else, disp('NO iceDiagState');end
+            diagId: 'D5_HwLoop_RTM_Sync'
+          startTic: 9755775166
+        batchCount: 20
+        batchWallS: [0.0015 0.0043 0.0072 0.0097 0.0122 0.0149 0.0175 0.0199 0.0225 0.0250 0.0267 0.0288 … ] (1×20 double)
+    freezeObserved: 0
+    simModeInitial: 1
+    simModeChanged: 0
+        endReached: 1
+          endWallS: 0.0426
+
+  列 1 至 12
+
+    0.0015    0.0043    0.0072    0.0097    0.0122    0.0149    0.0175    0.0199    0.0225    0.0250    0.0267    0.0288
+
+  列 13 至 20
+
+    0.0308    0.0324    0.0342    0.0358    0.0371    0.0384    0.0396    0.0408
+
+diary off

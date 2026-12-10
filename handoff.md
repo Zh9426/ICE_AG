@@ -1,3 +1,15 @@
+# 2026-12-10：D1–D5 Simulator 实测结案与 D6 / D7 空载实机时钟验证脚本
+
+- 已完成：
+  1. 归档 2026-12-10 实验室控制电脑（`D:\VantageNXT-2.3.2-p2` / MATLAB R2024a，`simulateMode = 1`, `VDAS = 1`, `TPC(1).hv = 1.6 V`）顺序实跑 `D1 → D5` 完整日志至 [diag_log_2026-12-10.txt](results/bench_diagnostics_2026-12-10/diag_log_2026-12-10.txt)，并更新 [bench_simulator_test_2026-12-09.md](docs/verasonics/bench_simulator_test_2026-12-09.md) 与 [diagnostics/README.md](verasonics/curing_mode/diagnostics/README.md)：
+     - 实测 `D1`（5 轮，`0.008–0.018 s`）、`D2`（2 轮，`0.043–0.056 s`）、`D3`（3 轮，`0.006–0.009 s`）、`D4`（3 轮，`0.044–0.056 s`）、`D5`（5 轮，`0.036–0.056 s`）全部零报错完成 `20/20` 批、`endReached = 1`、`simModeChanged = 0`；
+     - 结合现场按钮记录与随包 `VSX.m`（L2625–2720、L3098–3104）及 `HelpText/SeqControl/command/KW/stop.pdf` 证实：`BUG-07`（Freeze 按钮一直凹陷且点按后瞬间回弹）与 `BUG-08`（无 UI 停机反馈）系 Simulator 不执行实时微秒倒计时所致——几十毫秒内跑完 `1000` 发命中 `stop` 自动置位 `freeze = 1`，点按 `Freeze` 解冻后立即重跑并再次撞 `stop` 弹回凹陷态。`BUG-01/02/04/05/07/08` 及 `loopCnt = 19`、`returnToMatlab`、`EF` 观测已全部闭环验证。
+  2. 基于 `D5` 新增两套空载实机定时与中途 `Freeze` 验证脚本（不改现有 12 套 `bench_presets`）：
+     - [SetUpP9_4TSICE_Diag_D6_HwDryRun_5s_PRI5000us.m](verasonics/curing_mode/diagnostics/SetUpP9_4TSICE_Diag_D6_HwDryRun_5s_PRI5000us.m)（`PRI = 5000 μs`、`20 × 50 = 1000` 发、`5.000 s` 名义）；
+     - [SetUpP9_4TSICE_Diag_D7_HwDryRun_5s_A1_PRI590us.m](verasonics/curing_mode/diagnostics/SetUpP9_4TSICE_Diag_D7_HwDryRun_5s_A1_PRI590us.m)（`PRI = 590 μs`、`20 × 425 = 8500` 发、`5.015 s` 名义，对齐 `A1`）；
+     - 均配置 `simulateMode = 0`、`fakeScanhead = 1`（依据 `VSX.m` L1961–2040 与 `HelpText/Resource/Parameters/fakeScanhead.pdf`，要求确认无探头连接且硬件/脚本双锁定 `TPC(1).hv = maxHighVoltage = 1.6 V`），并在批末 TX 设 `seqControl = 0` 避免跨批 `sync + returnToMatlab` 触发误报 `missed timeToNextAcq`。
+- 实际核验与未执行项：已完成 `D1–D7` 静态参数/定界符/安全标志核查（`ALL_7_DIAGS_OK=True`）、4 份厂商基线文件 SHA-256 全匹配及 `git diff --check`。本机 `matlab -batch` 因无法连接 MathWorks 许可服务器（错误 `5201`）退出未运行，故 `D6`/`D7` 尚未执行 MATLAB `checkcode` 语法检查，也尚未在实验室授权 Vantage 主机运行；真实硬件走时精度、`A1` 高频无丢时、24 周期波形 HAL 校验与运行中途 `Freeze` 急停均待实验室实测确认，之后再决定将 `sync + returnToMatlab + EF` 架构回合至 12 套 `bench_presets`。本机 `F:/xwechat_files/.../2026-10/` 不可访问，实验室 `D:\VantageNXT-2.3.2-p2` 与本机 `I:\` 跨电脑可能不可用。
+
 # 2026-12-09：首轮台架 Simulator 测试归档、12 套预设兼容性修复与 D1–D5 诊断驱动
 
 - 已完成：

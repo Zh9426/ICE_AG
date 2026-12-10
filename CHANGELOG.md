@@ -1,5 +1,13 @@
 # 更新与升级公告
 
+## 2026-12-10 — D1–D5 Simulator 实测结案与 D6 / D7 空载实机验证脚本
+
+**已实现与实证。**
+1. 归档 2026-12-10 实验室 Vantage NXT Simulator（`D1 → D5`）实测日志 [diag_log_2026-12-10.txt](results/bench_diagnostics_2026-12-10/diag_log_2026-12-10.txt)，更新 [台架诊断报告](docs/verasonics/bench_simulator_test_2026-12-09.md) 与 [diagnostics/README.md](verasonics/curing_mode/diagnostics/README.md)。实测 `D1–D5` 全部零报错完成 `20/20` 批并触发 `stop`（单轮耗时 `6–56 ms`，`simModeChanged = 0`），结合 `VSX.m`（L2625–2720、L3098–3104）证实昨日 `BUG-07`（Freeze 按钮凹陷且点击瞬间弹回）与 `BUG-08`（自动停机无反馈）系 Simulator 无实时微秒倒计时导致的毫秒级跑完重触发假象；`loopCnt`、自动 `stop`、`returnToMatlab` 与 `rowsPerFrame = 8192` 均已验证正常。
+2. 新增空载实机定时与中途 `Freeze` 验证脚本 [D6](verasonics/curing_mode/diagnostics/SetUpP9_4TSICE_Diag_D6_HwDryRun_5s_PRI5000us.m)（`PRI = 5000 μs`，`5.000 s` 名义）与 [D7](verasonics/curing_mode/diagnostics/SetUpP9_4TSICE_Diag_D7_HwDryRun_5s_A1_PRI590us.m)（`PRI = 590 μs`，`5.015 s` 名义），锁定 `simulateMode = 0`、`fakeScanhead = 1` 与 `TPC(1).hv = maxHighVoltage = 1.6 V`，并在批末 TX 设 `seqControl = 0` 消除跨批 `sync + returnToMatlab` 的 `missed timeToNextAcq` 误报。
+
+**未执行项。** 本机 `matlab -batch` 因 MathWorks 许可错误 `5201` 退出，故 `D6` / `D7` 的 MATLAB `checkcode` 与离线运行尚未执行（仅完成静态定界符/安全标志核查、四基线 SHA-256 校验与 `git diff --check`）；`D6` / `D7` 尚未在实验室授权 Vantage 主机上运行；真实硬件走时、运行中途 `Freeze` 急停、24 周期波形 HAL 校验与 12 套 `bench_presets` 的同步回合均待 `D6 → D7` 空载实机通过后再推进。探头声压、温升与固化效果仍为 `unknown`。
+
 ## 2026-12-09 — 12 套台架预设兼容性修复与 D1–D5 Simulator 序列控制诊断驱动
 
 **已实现。** 依据 2026-12-09 首轮实验室 Vantage NXT Simulator 台架测试记录及随包 `VantageNXT-2.3.2-p2/` 官方文档与源码核查（`VSX.m`、`vsx_gui.m`、`EventAnalysisTool.m`、`computeTrans.m` 及 `HelpText/SeqControl/command/KW/*.pdf`）：

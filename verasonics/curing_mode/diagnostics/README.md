@@ -42,3 +42,31 @@
    - **自动停机测试**：不点击任何按钮，观察命令行 `[PROGRESS]` 推进速率（`wall` vs `nominal`）、是否打印 `[END]` / `[STOP]`，以及 `Freeze` 按钮是否自动进入按下（冻结）状态；
    - **手动 Freeze 测试**：点击 `Freeze`（若已自动冻结则先解除再重新触发），观察中途点击 `Freeze` 能否稳定停住，以及再次点击能否从头重新运行。
 4. 在 `VSX` 之外可用 `EventAnalysisTool` 对 D3/D4/D5 的 `.mat` 复查 BUG-09 警告是否随 D5 的 `sync` 消除。
+
+---
+
+## 4. 2026-12-10 Simulator 实测结案与 D6 / D7 空载实机验证
+
+2026-12-10 实验室 Simulator（`simulateMode = 1`, `VDAS = 1`, `1.6 V`）已实跑完成 `D1 → D5`，完整日志归档于 [diag_log_2026-12-10.txt](../../../results/bench_diagnostics_2026-12-10/diag_log_2026-12-10.txt)（并结合现场手写观察记录）：
+- `D1`（5 轮）：`0.008–0.018 s`；`D2`（2 轮）：`0.043–0.056 s`；`D3`（3 轮）：`0.006–0.009 s`；`D4`（3 轮）：`0.044–0.056 s`；`D5`（5 轮）：`0.036–0.056 s`；全部精确完成 `20/20` 批、`endReached = 1`、`simModeChanged = 0`、零报错。
+- **根因结案（BUG-07 / BUG-08）**：Simulator 下纯 TX 序列不执行硬件微秒倒计时（`timeToNextAcq` 不阻塞），`6–56 ms` 内即跑完全部 `1000` 发并命中 `stop` 自动置位 `freeze = 1`（按钮凹陷）；手动点按 `Freeze` 解冻后立即重跑并在几十毫秒内再次命中 `stop` 弹回凹陷态。因此**序列计数、`stop` 停机与 `returnToMatlab`（D2/D4/D5 比 D1/D3 多 ~35 ms）均工作正常**，但硬件真实走时精度与运行中途 `Freeze` 急停只能在真实硬件时钟下验证。
+
+### D6 / D7 空载实机对照矩阵（`simulateMode = 0`, `fakeScanhead = 1`, 锁定 `1.6 V`）
+
+两套脚本沿用 D5 的 `硬件循环 + returnToMatlab + 独立 sync + EF 事件日志` 架构，**将每批末位 TX 设为 `seqControl = 0`** 以避免跨批 `sync + returnToMatlab` 引发误报 `missed timeToNextAcq`（同时保留其余 `timeToNextAcq` 不加 `'ignore'`，以便真实暴露任何定时滑移）：
+
+| 编号 | 脚本 | 频率 / 周期 | PRI | 批次配置（名义总时长） | 安全锁 | 验证目标 |
+| --- | --- | :---: | :---: | :---: | --- | --- |
+| **D6** | [SetUpP9_4TSICE_Diag_D6_HwDryRun_5s_PRI5000us.m](SetUpP9_4TSICE_Diag_D6_HwDryRun_5s_PRI5000us.m) | `6.0 MHz` / `24` | `5000 μs` | `20 × 50` = `1000` 发（`5.000 s`） | `simulateMode=0`, `fakeScanhead=1`, `TPC(1).hv=max=1.6 V` | 保守频率真机定时（`wall ≈ 5.00 s`）、中途 `Freeze` 急停与解冻重跑 |
+| **D7** | [SetUpP9_4TSICE_Diag_D7_HwDryRun_5s_A1_PRI590us.m](SetUpP9_4TSICE_Diag_D7_HwDryRun_5s_A1_PRI590us.m) | `6.0 MHz` / `24` | `590 μs` | `20 × 425` = `8500` 发（`5.015 s`） | `simulateMode=0`, `fakeScanhead=1`, `TPC(1).hv=max=1.6 V` | 复现 `A1` 高频 PRI 真实走时（`wall ≈ 5.015 s`）、零 `missed timeToNextAcq` 与 `<0.3 s` 急停 |
+
+> **空载实机物理安全条件（必须严格执行）**：依据随包 `VSX.m`（L1924–L2040）与 `HelpText/Resource/Parameters/fakeScanhead.pdf`，`fakeScanhead = 1` 仅允许在**未连接任何真实探头**时使用（`VSX` 会同时将所有 `TPC.hv` 与 `maxHighVoltage` 强制钳位在最低电压 `1.6 V`）。如果物理连接了探头，必须先拔下探头或确认探头处于水耦合状态，再运行 `D6 → D7`。
+
+### D6 → D7 实验室执行与通过门槛
+
+1. **物理检查**：确认探头已拔下（`fakeScanhead` 空载），打开主机电源；在 MATLAB 执行 `cd('D:\VantageNXT-2.3.2-p2'); activate; diary('I:\hw_dryrun_log.txt');`。
+2. **先跑 `D6` 再跑 `D7`**：分别运行脚本后执行 `VSX`，每个脚本测三轮：
+   - **第 1 轮（自动停机）**：不按按钮，确认每 ~`0.25 s` 打印一行 `[PROGRESS]`，约 `5.0 s` 到达 `[END]` / `[STOP]` 后 `Freeze` 自动凹陷；
+   - **第 2 轮（中途急停）**：点击 `Freeze` 解冻重跑，行至第 `6–10` 批（~`1.5–2.5 s`）时**再次点击 `Freeze`**，确认 `1` 批内（`<0.3 s`）立即停住且保持凹陷；
+   - **第 3 轮（恢复重跑）**：再次解冻确认从 `Batch 1/20` 完整跑完 `5.0 s` 停机，关闭 `VSX` 后执行 `disp(iceDiagState); disp(iceDiagState.batchWallS);`。
+3. **放行标准**：`endWallS ≈ 5.00 s`（D6）/ `≈ 5.015 s`（D7）、中途 `Freeze` 即时生效、无 `missed timeToNextAcq` / `sync` 超时 / `24` 周期波形校验报错后，方可将该架构回合至 12 套 `bench_presets/`。
