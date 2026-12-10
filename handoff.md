@@ -1,3 +1,15 @@
+# 2026-12-10（续）：D6 / D7 空载实机通过与 12 套 AB 组预设实时进度升级
+
+- 已完成：
+  1. 归档 2026-12-10 实验室控制电脑（`D:\VantageNXT-2.3.2-p2` / MATLAB R2024a，`VDAS = 1`, `simulateMode = 0`, `fakeScanhead = 1`, `TPC(1).hv = 1.60 V`）实跑 `D6` 与 `D7` 全部三轮空载实机日志至 [hw_dryrun_log_2026-12-10.txt](results/bench_diagnostics_2026-12-10/hw_dryrun_log_2026-12-10.txt)，并更新 [bench_simulator_test_2026-12-09.md](docs/verasonics/bench_simulator_test_2026-12-09.md) §7–§8：
+     - `D6`（`PRI = 5000 μs`，名义 `5.000 s`）：第 1 轮 `20/20` 批 `4.924 s` 自动停机；第 2 轮 `Batch 12/20`（`2.951 s`）手动 `Freeze` 立即刹停；第 3 轮解冻重跑满 `4.9157 s`。
+     - `D7`（`A1 PRI = 590 μs`，名义 `5.015 s`）：第 1 轮 `20/20` 批 `5.018 s` 自动停机；第 2 轮 `Batch 9/20`（`2.252 s`）手动 `Freeze` 立即刹停；第 3 轮解冻重跑满 `5.0156 s`（误差仅 `+0.6 ms`）。
+     - 两者全程 `0` 错误、`0` 条 `missed timeToNextAcq`、`0` 条 `sync` 超时、`24` 周期波形合规无告警。
+  2. 将 `D7` 验证通过的 `批末 seqControl = 0 + 独立 sync + returnToMatlab + EF 实时脉冲数/秒数进度打印` 架构统一回合至 [bench_presets/](verasonics/curing_mode/bench_presets/README.md) 下全部 12 套 AB 组驱动（`short_check/` 6 套 + `expose_60s/` 6 套，记录写入工作区 `icePresetState`）：
+     - 保留所有预设原有频率、周期数、`PRI`、时长、`simulateMode = 1`、`TPC(1).hv = 1.6 V`、`TPC(1).maxHighVoltage = 35 V`（不设 `fakeScanhead`），仅调整批大小使 `short_check` 约每 `0.20–0.25 s`、`expose_60s` 约每 `1.0 s` 刷新一次 `[PROGRESS]`（脉冲数、百分比、`wall`、`nominal`、`hv`、`simMode`、`freeze`），且每 `0.05–0.50 s` 返回一次 MATLAB 保障随时可 `Freeze` 急停；`SetUpP9_4TSICE_All64_HighPower_P1.m` 保持未改。
+- 实际核验与未执行项：已完成 12 套预设静态参数、定界符配对、`loopCnt <= 65536` 与安全标志审计、4 份厂商基线文件 SHA-256 核对及 `git diff --check`。受本机 MathWorks 许可错误 `5201` 限制，未在本机运行 MATLAB `checkcode`；更新后的 12 套预设尚未在实验室授权 Vantage 主机上实跑（尤其是 `B1–B3` 高频 `41–200 μs` PRI 的真机定时与带载升压表现），探头实际复阻抗、声压、温升与固化阈值仍为 `unknown`。跨电脑运行须另行提供 `VantageNXT-2.3.2-p2/` 与有效 MATLAB。
+- 下一步：在实验室电脑先对更新后的 `short_check/`（推荐 `A22 → A1 → A24 → B1 → B2 → B3`）走空载真机（或 Simulator）确认进度打印与停机正常，再接入假负载/水耦合探头从 `1.6 V` 起步逐级升压监测 `TPC error` 与探头温升。
+
 # 2026-12-10：D1–D5 Simulator 实测结案与 D6 / D7 空载实机时钟验证脚本
 
 - 已完成：

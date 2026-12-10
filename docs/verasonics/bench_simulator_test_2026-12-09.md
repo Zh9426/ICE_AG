@@ -74,3 +74,28 @@
 - [SetUpP9_4TSICE_Diag_D7_HwDryRun_5s_A1_PRI590us.m](../../verasonics/curing_mode/diagnostics/SetUpP9_4TSICE_Diag_D7_HwDryRun_5s_A1_PRI590us.m)：`PRI = 590 μs`、`20 × 425 = 8500` 发（`5.015 s` 名义，对齐 `A1`）；
 - 两套脚本均锁定 `simulateMode = 0`、`fakeScanhead = 1`（依据 `VSX.m` L1961–2040 及 `HelpText/Resource/Parameters/fakeScanhead.pdf`，须在**确认无探头连接**下运行，且系统与脚本双保险锁定 `TPC(1).hv = maxHighVoltage = 1.6 V`），并将每批末位 TX 设 `seqControl = 0` 以避免跨批 `sync + returnToMatlab` 触发误报 `missed timeToNextAcq`。
 - **当前状态**：`D6` / `D7` 已编写并计划在本机做静态/语法核查，**尚未在实验室授权 Vantage 主机上实跑**；待 `D6 → D7` 实证 `wall ≈ 5.0 s`、中途 `Freeze` 即时停机及零错误后，再将验证架构回合至 12 套 `bench_presets/`。
+
+---
+
+## 7. 2026-12-10 D6 / D7 空载实机（`simulateMode = 0`, `fakeScanhead = 1`）实测通过记录
+
+实验室控制电脑（`D:\VantageNXT-2.3.2-p2` / MATLAB R2024a，主机开机 `VDAS = 1`，未插探头，`fakeScanhead = 1`，锁定 `TPC(1).hv = 1.60 V`）已按顺序完成 `D6` 与 `D7` 全部三轮空载实机测试，完整日志归档于 [hw_dryrun_log_2026-12-10.txt](../../results/bench_diagnostics_2026-12-10/hw_dryrun_log_2026-12-10.txt)：
+
+| 编号 | 第 1 轮（自动停机） | 第 2 轮（中途手动 `Freeze`） | 第 3 轮（解冻重跑） | 报错 / 丢时告警 |
+| --- | --- | --- | --- | --- |
+| **D6** (`PRI=5000 μs`, 名义 `5.000 s`) | `20/20` 批，`wall = 4.924 s`（每批 `0.235–0.258 s`）后 `[STOP]` | 行至 `Batch 12/20`（`2.951 s`）点按 `Freeze` **立即停住** | 从 `Batch 1/20` 完整跑满，`endWallS = 4.9157 s` | `0` 错误、`0` `missed timeToNextAcq`、`0` `sync` 超时、`maxHv = 1.60 V` |
+| **D7** (`PRI=590 μs`, 名义 `5.015 s`) | `20/20` 批，`wall = 5.018 s`（误差 `+3 ms`）后 `[STOP]` | 行至 `Batch 9/20`（`2.252 s`）点按 `Freeze` **立即停住** | 从 `Batch 1/20` 完整跑满，`endWallS = 5.0156 s`（误差 `+0.6 ms`） | `0` 错误、`0` `missed timeToNextAcq`、`0` `sync` 超时、`maxHv = 1.60 V` |
+
+**实机验证结论**：
+1. 硬件实时定时器、`loopCnt = 19` 循环、`sync` 同步、`returnToMatlab` 中途 `Freeze` 急停与 `stop` 自动冻结均在真实 Vantage NXT 主机与 `A1` 高频（`590 μs` PRI）下工作正常。
+2. `P.txCycles = 24`（`TW = [6, 1.0, 48, 1]`）计及默认均衡脉冲未触碰 `< 25` 周期门槛，无需退回 23 周期。
+3. 本次验证为**空载 `1.6 V`** 控制流与时序验证，尚未验证带载升压（至 `35 V`）是否报 `TPC error`、探头复阻抗、水听器声压、温升或材料固化效果。
+
+---
+
+## 8. 2026-12-10 将 D7 控制与实时进度报告架构回合至 12 套 `bench_presets/`
+
+基于 `D7` 实机通过结果，统一更新 `verasonics/curing_mode/bench_presets/{short_check,expose_60s}/` 全部 12 套脚本（详见 [bench_presets/README.md](../../verasonics/curing_mode/bench_presets/README.md)）：
+- 保持每套预设原有 `txFreqMHz`、`txCycles`、`priUs`、`totalDurationS`、`focusMm = 20`、`steerDeg = 0`、`simulateMode = 1`、`TPC(1).hv = 1.6 V`、`TPC(1).maxHighVoltage = 35 V`（不加 `fakeScanhead`，允许后续带载手动升压）；
+- 统一接入 `批末 seqControl = 0` + 独立 `sync` + `returnToMatlab` + `Process('External','srcbuffer','none')` / `EF(1..3)` 实时脉冲数/秒数进度打印（写入 `icePresetState`），解决纯发射无图像时的进程盲区并保证 `expose_60s` 运行中途随时可在 `<0.5 s` 内一键 `Freeze` 急停。
+- 尚未在实验室电脑实跑更新后的 12 套预设（尤其是高频 `B1–B3` 的 `41–200 μs` PRI 批间同步与空载/水耦合带载表现），后续按 [bench_presets/README.md](../../verasonics/curing_mode/bench_presets/README.md) §3 顺序逐步实测。

@@ -1,0 +1,196 @@
+diary on
+SetUpP9_4TSICE_Diag_D6_HwDryRun_5s_PRI5000us
+[INIT] Verasonics environment ready (D:\VantageNXT-2.3.2-p2)
+[MODE] D6_HwDryRun_5s_PRI5000us saved: simulateMode=0, fakeScanhead=1, TPC(1).hv=1.6 V (max 1.6 V), Events=57, loopCnt=19, nominal=5.000 s
+[SAVE] D:\VantageNXT-2.3.2-p2\MatFiles\SetUpP9_4TSICE_Diag_D6_HwDryRun_5s_PRI5000us.mat
+[SAFETY] Verify NO probe is connected (or probe is water-coupled if attached) BEFORE running VSX!
+[NEXT] Run VSX to execute D6 empty-load hardware timing test (observe ~0.25 s/batch and test mid-run Freeze).
+VSX
+VSX status: ID of probe specified by script doesn't match ID of connected probe (InvalidProbeID),
+but Trans.name in script is set to 'custom' or Trans.id is set to minus one so ID mismatch is being ignored.
+ 
+VSX status: Setting transmit high voltage to minimum because no probe is detected.
+VsUpdate status: Setting Receive(1).startDepth to 1 to achieve TX-Rcv timing alignment.
+[MODE] simulateMode=0, VDAS=1, TPC(1).hv=1.60 V
+[START] D6_HwDryRun_5s_PRI5000us started | targetBatches=20 x 50 pulses | PRI=5000 us | nominal=5.000 s
+[PROGRESS] D6_HwDryRun_5s_PRI5000us Batch 1/20 | cumPulses=50 | wall=0.256 s (dt=0.256 s) | nominal=0.250 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D6_HwDryRun_5s_PRI5000us Batch 2/20 | cumPulses=100 | wall=0.495 s (dt=0.239 s) | nominal=0.500 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D6_HwDryRun_5s_PRI5000us Batch 3/20 | cumPulses=150 | wall=0.754 s (dt=0.258 s) | nominal=0.750 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D6_HwDryRun_5s_PRI5000us Batch 4/20 | cumPulses=200 | wall=0.993 s (dt=0.240 s) | nominal=1.000 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D6_HwDryRun_5s_PRI5000us Batch 5/20 | cumPulses=250 | wall=1.232 s (dt=0.239 s) | nominal=1.250 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D6_HwDryRun_5s_PRI5000us Batch 6/20 | cumPulses=300 | wall=1.487 s (dt=0.254 s) | nominal=1.500 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D6_HwDryRun_5s_PRI5000us Batch 7/20 | cumPulses=350 | wall=1.721 s (dt=0.235 s) | nominal=1.750 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D6_HwDryRun_5s_PRI5000us Batch 8/20 | cumPulses=400 | wall=1.965 s (dt=0.244 s) | nominal=2.000 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D6_HwDryRun_5s_PRI5000us Batch 9/20 | cumPulses=450 | wall=2.221 s (dt=0.256 s) | nominal=2.250 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D6_HwDryRun_5s_PRI5000us Batch 10/20 | cumPulses=500 | wall=2.461 s (dt=0.240 s) | nominal=2.500 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D6_HwDryRun_5s_PRI5000us Batch 11/20 | cumPulses=550 | wall=2.698 s (dt=0.236 s) | nominal=2.750 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D6_HwDryRun_5s_PRI5000us Batch 12/20 | cumPulses=600 | wall=2.955 s (dt=0.257 s) | nominal=3.000 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D6_HwDryRun_5s_PRI5000us Batch 13/20 | cumPulses=650 | wall=3.193 s (dt=0.238 s) | nominal=3.250 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D6_HwDryRun_5s_PRI5000us Batch 14/20 | cumPulses=700 | wall=3.432 s (dt=0.239 s) | nominal=3.500 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D6_HwDryRun_5s_PRI5000us Batch 15/20 | cumPulses=750 | wall=3.686 s (dt=0.254 s) | nominal=3.750 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D6_HwDryRun_5s_PRI5000us Batch 16/20 | cumPulses=800 | wall=3.925 s (dt=0.239 s) | nominal=4.000 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D6_HwDryRun_5s_PRI5000us Batch 17/20 | cumPulses=850 | wall=4.176 s (dt=0.252 s) | nominal=4.250 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D6_HwDryRun_5s_PRI5000us Batch 18/20 | cumPulses=900 | wall=4.421 s (dt=0.244 s) | nominal=4.500 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D6_HwDryRun_5s_PRI5000us Batch 19/20 | cumPulses=950 | wall=4.661 s (dt=0.240 s) | nominal=4.750 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D6_HwDryRun_5s_PRI5000us Batch 20/20 | cumPulses=1000 | wall=4.915 s (dt=0.254 s) | nominal=5.000 s | freeze=0 | simMode=0 | hv=1.60 V
+[END] D6_HwDryRun_5s_PRI5000us reached end event | batches=20/20 | cumPulses=1000 | wall=4.924 s | nominal=5.000 s | maxHv=1.60 V
+[STOP] Executing SeqControl 'stop' next (expected to freeze VSX).
+[MODE] simulateMode=0, VDAS=1, TPC(1).hv=1.60 V
+[START] D6_HwDryRun_5s_PRI5000us started | targetBatches=20 x 50 pulses | PRI=5000 us | nominal=5.000 s
+[PROGRESS] D6_HwDryRun_5s_PRI5000us Batch 1/20 | cumPulses=50 | wall=0.254 s (dt=0.254 s) | nominal=0.250 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D6_HwDryRun_5s_PRI5000us Batch 2/20 | cumPulses=100 | wall=0.496 s (dt=0.242 s) | nominal=0.500 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D6_HwDryRun_5s_PRI5000us Batch 3/20 | cumPulses=150 | wall=0.746 s (dt=0.251 s) | nominal=0.750 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D6_HwDryRun_5s_PRI5000us Batch 4/20 | cumPulses=200 | wall=0.988 s (dt=0.242 s) | nominal=1.000 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D6_HwDryRun_5s_PRI5000us Batch 5/20 | cumPulses=250 | wall=1.227 s (dt=0.239 s) | nominal=1.250 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D6_HwDryRun_5s_PRI5000us Batch 6/20 | cumPulses=300 | wall=1.484 s (dt=0.257 s) | nominal=1.500 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D6_HwDryRun_5s_PRI5000us Batch 7/20 | cumPulses=350 | wall=1.721 s (dt=0.237 s) | nominal=1.750 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D6_HwDryRun_5s_PRI5000us Batch 8/20 | cumPulses=400 | wall=1.962 s (dt=0.241 s) | nominal=2.000 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D6_HwDryRun_5s_PRI5000us Batch 9/20 | cumPulses=450 | wall=2.218 s (dt=0.256 s) | nominal=2.250 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D6_HwDryRun_5s_PRI5000us Batch 10/20 | cumPulses=500 | wall=2.457 s (dt=0.239 s) | nominal=2.500 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D6_HwDryRun_5s_PRI5000us Batch 11/20 | cumPulses=550 | wall=2.712 s (dt=0.255 s) | nominal=2.750 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D6_HwDryRun_5s_PRI5000us Batch 12/20 | cumPulses=600 | wall=2.951 s (dt=0.239 s) | nominal=3.000 s | freeze=0 | simMode=0 | hv=1.60 V
+[MODE] simulateMode=0, VDAS=1, TPC(1).hv=1.60 V
+[START] D6_HwDryRun_5s_PRI5000us started | targetBatches=20 x 50 pulses | PRI=5000 us | nominal=5.000 s
+[PROGRESS] D6_HwDryRun_5s_PRI5000us Batch 1/20 | cumPulses=50 | wall=0.248 s (dt=0.248 s) | nominal=0.250 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D6_HwDryRun_5s_PRI5000us Batch 2/20 | cumPulses=100 | wall=0.505 s (dt=0.256 s) | nominal=0.500 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D6_HwDryRun_5s_PRI5000us Batch 3/20 | cumPulses=150 | wall=0.742 s (dt=0.238 s) | nominal=0.750 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D6_HwDryRun_5s_PRI5000us Batch 4/20 | cumPulses=200 | wall=0.982 s (dt=0.240 s) | nominal=1.000 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D6_HwDryRun_5s_PRI5000us Batch 5/20 | cumPulses=250 | wall=1.236 s (dt=0.254 s) | nominal=1.250 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D6_HwDryRun_5s_PRI5000us Batch 6/20 | cumPulses=300 | wall=1.475 s (dt=0.239 s) | nominal=1.500 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D6_HwDryRun_5s_PRI5000us Batch 7/20 | cumPulses=350 | wall=1.730 s (dt=0.255 s) | nominal=1.750 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D6_HwDryRun_5s_PRI5000us Batch 8/20 | cumPulses=400 | wall=1.970 s (dt=0.240 s) | nominal=2.000 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D6_HwDryRun_5s_PRI5000us Batch 9/20 | cumPulses=450 | wall=2.207 s (dt=0.237 s) | nominal=2.250 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D6_HwDryRun_5s_PRI5000us Batch 10/20 | cumPulses=500 | wall=2.463 s (dt=0.256 s) | nominal=2.500 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D6_HwDryRun_5s_PRI5000us Batch 11/20 | cumPulses=550 | wall=2.703 s (dt=0.240 s) | nominal=2.750 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D6_HwDryRun_5s_PRI5000us Batch 12/20 | cumPulses=600 | wall=2.943 s (dt=0.240 s) | nominal=3.000 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D6_HwDryRun_5s_PRI5000us Batch 13/20 | cumPulses=650 | wall=3.197 s (dt=0.253 s) | nominal=3.250 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D6_HwDryRun_5s_PRI5000us Batch 14/20 | cumPulses=700 | wall=3.437 s (dt=0.241 s) | nominal=3.500 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D6_HwDryRun_5s_PRI5000us Batch 15/20 | cumPulses=750 | wall=3.677 s (dt=0.240 s) | nominal=3.750 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D6_HwDryRun_5s_PRI5000us Batch 16/20 | cumPulses=800 | wall=3.933 s (dt=0.256 s) | nominal=4.000 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D6_HwDryRun_5s_PRI5000us Batch 17/20 | cumPulses=850 | wall=4.172 s (dt=0.239 s) | nominal=4.250 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D6_HwDryRun_5s_PRI5000us Batch 18/20 | cumPulses=900 | wall=4.411 s (dt=0.239 s) | nominal=4.500 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D6_HwDryRun_5s_PRI5000us Batch 19/20 | cumPulses=950 | wall=4.667 s (dt=0.256 s) | nominal=4.750 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D6_HwDryRun_5s_PRI5000us Batch 20/20 | cumPulses=1000 | wall=4.907 s (dt=0.240 s) | nominal=5.000 s | freeze=0 | simMode=0 | hv=1.60 V
+[END] D6_HwDryRun_5s_PRI5000us reached end event | batches=20/20 | cumPulses=1000 | wall=4.916 s | nominal=5.000 s | maxHv=1.60 V
+[STOP] Executing SeqControl 'stop' next (expected to freeze VSX).
+runAcq sequence rate Hz = 3.91
+Overall software sequence rate Hz = 1.81
+Cleaning up memory allocated.
+if exist('iceDiagState','var'), disp(iceDiagState);disp(iceDiagState.batchWallS); else, disp('NO iceDiagState');end
+            diagId: 'D6_HwDryRun_5s_PRI5000us'
+          startTic: 43516794700
+        batchCount: 20
+        batchWallS: [0.2484 0.5047 0.7424 0.9823 1.2364 1.4754 1.7304 1.9703 2.2074 2.4631 2.7035 2.9433 … ] (1×20 double)
+       batchDeltaS: [0.2484 0.2563 0.2377 0.2400 0.2541 0.2390 0.2549 0.2399 0.2370 0.2557 0.2404 0.2399 … ] (1×20 double)
+    freezeObserved: 0
+    simModeInitial: 0
+    simModeChanged: 0
+     maxHvObserved: 1.6000
+        endReached: 1
+          endWallS: 4.9157
+
+  列 1 至 12
+
+    0.2484    0.5047    0.7424    0.9823    1.2364    1.4754    1.7304    1.9703    2.2074    2.4631    2.7035    2.9433
+
+  列 13 至 20
+
+    3.1968    3.4374    3.6775    3.9333    4.1724    4.4114    4.6674    4.9069
+
+uiopen('D:\VantageNXT-2.3.2-p2\XJD\diagnostics\SetUpP9_4TSICE_Diag_D7_HwDryRun_5s_A1_PRI590us.m',1)
+SetUpP9_4TSICE_Diag_D7_HwDryRun_5s_A1_PRI590us
+[INIT] Verasonics environment ready (D:\VantageNXT-2.3.2-p2)
+[MODE] D7_HwDryRun_5s_A1_PRI590us saved: simulateMode=0, fakeScanhead=1, TPC(1).hv=1.6 V (max 1.6 V), Events=432, loopCnt=19, nominal=5.015 s
+[SAVE] D:\VantageNXT-2.3.2-p2\MatFiles\SetUpP9_4TSICE_Diag_D7_HwDryRun_5s_A1_PRI590us.mat
+[SAFETY] Verify NO probe is connected (or probe is water-coupled if attached) BEFORE running VSX!
+[NEXT] Run VSX to execute D7 empty-load A1-PRI hardware timing test (check wall ~5.015 s, mid-run Freeze, and 0 missed TTNA).
+VSX
+VSX status: ID of probe specified by script doesn't match ID of connected probe (InvalidProbeID),
+but Trans.name in script is set to 'custom' or Trans.id is set to minus one so ID mismatch is being ignored.
+ 
+VSX status: Setting transmit high voltage to minimum because no probe is detected.
+VsUpdate status: Setting Receive(1).startDepth to 1 to achieve TX-Rcv timing alignment.
+[MODE] simulateMode=0, VDAS=1, TPC(1).hv=1.60 V
+[START] D7_HwDryRun_5s_A1_PRI590us started | targetBatches=20 x 425 pulses | PRI=590 us | nominal=5.015 s
+[PROGRESS] D7_HwDryRun_5s_A1_PRI590us Batch 1/20 | cumPulses=425 | wall=0.270 s (dt=0.270 s) | nominal=0.251 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D7_HwDryRun_5s_A1_PRI590us Batch 2/20 | cumPulses=850 | wall=0.508 s (dt=0.238 s) | nominal=0.501 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D7_HwDryRun_5s_A1_PRI590us Batch 3/20 | cumPulses=1275 | wall=0.763 s (dt=0.255 s) | nominal=0.752 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D7_HwDryRun_5s_A1_PRI590us Batch 4/20 | cumPulses=1700 | wall=1.020 s (dt=0.257 s) | nominal=1.003 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D7_HwDryRun_5s_A1_PRI590us Batch 5/20 | cumPulses=2125 | wall=1.260 s (dt=0.240 s) | nominal=1.254 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D7_HwDryRun_5s_A1_PRI590us Batch 6/20 | cumPulses=2550 | wall=1.510 s (dt=0.251 s) | nominal=1.504 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D7_HwDryRun_5s_A1_PRI590us Batch 7/20 | cumPulses=2975 | wall=1.766 s (dt=0.256 s) | nominal=1.755 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D7_HwDryRun_5s_A1_PRI590us Batch 8/20 | cumPulses=3400 | wall=2.006 s (dt=0.240 s) | nominal=2.006 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D7_HwDryRun_5s_A1_PRI590us Batch 9/20 | cumPulses=3825 | wall=2.262 s (dt=0.256 s) | nominal=2.257 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D7_HwDryRun_5s_A1_PRI590us Batch 10/20 | cumPulses=4250 | wall=2.517 s (dt=0.255 s) | nominal=2.507 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D7_HwDryRun_5s_A1_PRI590us Batch 11/20 | cumPulses=4675 | wall=2.755 s (dt=0.238 s) | nominal=2.758 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D7_HwDryRun_5s_A1_PRI590us Batch 12/20 | cumPulses=5100 | wall=3.009 s (dt=0.254 s) | nominal=3.009 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D7_HwDryRun_5s_A1_PRI590us Batch 13/20 | cumPulses=5525 | wall=3.265 s (dt=0.256 s) | nominal=3.260 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D7_HwDryRun_5s_A1_PRI590us Batch 14/20 | cumPulses=5950 | wall=3.504 s (dt=0.239 s) | nominal=3.510 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D7_HwDryRun_5s_A1_PRI590us Batch 15/20 | cumPulses=6375 | wall=3.761 s (dt=0.256 s) | nominal=3.761 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D7_HwDryRun_5s_A1_PRI590us Batch 16/20 | cumPulses=6800 | wall=4.015 s (dt=0.254 s) | nominal=4.012 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D7_HwDryRun_5s_A1_PRI590us Batch 17/20 | cumPulses=7225 | wall=4.257 s (dt=0.241 s) | nominal=4.263 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D7_HwDryRun_5s_A1_PRI590us Batch 18/20 | cumPulses=7650 | wall=4.512 s (dt=0.256 s) | nominal=4.513 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D7_HwDryRun_5s_A1_PRI590us Batch 19/20 | cumPulses=8075 | wall=4.764 s (dt=0.252 s) | nominal=4.764 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D7_HwDryRun_5s_A1_PRI590us Batch 20/20 | cumPulses=8500 | wall=5.004 s (dt=0.240 s) | nominal=5.015 s | freeze=0 | simMode=0 | hv=1.60 V
+[END] D7_HwDryRun_5s_A1_PRI590us reached end event | batches=20/20 | cumPulses=8500 | wall=5.018 s | nominal=5.015 s | maxHv=1.60 V
+[STOP] Executing SeqControl 'stop' next (expected to freeze VSX).
+[MODE] simulateMode=0, VDAS=1, TPC(1).hv=1.60 V
+[START] D7_HwDryRun_5s_A1_PRI590us started | targetBatches=20 x 425 pulses | PRI=590 us | nominal=5.015 s
+[PROGRESS] D7_HwDryRun_5s_A1_PRI590us Batch 1/20 | cumPulses=425 | wall=0.257 s (dt=0.257 s) | nominal=0.251 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D7_HwDryRun_5s_A1_PRI590us Batch 2/20 | cumPulses=850 | wall=0.514 s (dt=0.257 s) | nominal=0.501 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D7_HwDryRun_5s_A1_PRI590us Batch 3/20 | cumPulses=1275 | wall=0.752 s (dt=0.238 s) | nominal=0.752 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D7_HwDryRun_5s_A1_PRI590us Batch 4/20 | cumPulses=1700 | wall=1.008 s (dt=0.256 s) | nominal=1.003 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D7_HwDryRun_5s_A1_PRI590us Batch 5/20 | cumPulses=2125 | wall=1.263 s (dt=0.255 s) | nominal=1.254 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D7_HwDryRun_5s_A1_PRI590us Batch 6/20 | cumPulses=2550 | wall=1.504 s (dt=0.241 s) | nominal=1.504 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D7_HwDryRun_5s_A1_PRI590us Batch 7/20 | cumPulses=2975 | wall=1.760 s (dt=0.256 s) | nominal=1.755 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D7_HwDryRun_5s_A1_PRI590us Batch 8/20 | cumPulses=3400 | wall=2.015 s (dt=0.255 s) | nominal=2.006 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D7_HwDryRun_5s_A1_PRI590us Batch 9/20 | cumPulses=3825 | wall=2.252 s (dt=0.237 s) | nominal=2.257 s | freeze=0 | simMode=0 | hv=1.60 V
+[MODE] simulateMode=0, VDAS=1, TPC(1).hv=1.60 V
+[START] D7_HwDryRun_5s_A1_PRI590us started | targetBatches=20 x 425 pulses | PRI=590 us | nominal=5.015 s
+[PROGRESS] D7_HwDryRun_5s_A1_PRI590us Batch 1/20 | cumPulses=425 | wall=0.266 s (dt=0.266 s) | nominal=0.251 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D7_HwDryRun_5s_A1_PRI590us Batch 2/20 | cumPulses=850 | wall=0.505 s (dt=0.239 s) | nominal=0.501 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D7_HwDryRun_5s_A1_PRI590us Batch 3/20 | cumPulses=1275 | wall=0.761 s (dt=0.256 s) | nominal=0.752 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D7_HwDryRun_5s_A1_PRI590us Batch 4/20 | cumPulses=1700 | wall=1.017 s (dt=0.256 s) | nominal=1.003 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D7_HwDryRun_5s_A1_PRI590us Batch 5/20 | cumPulses=2125 | wall=1.256 s (dt=0.240 s) | nominal=1.254 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D7_HwDryRun_5s_A1_PRI590us Batch 6/20 | cumPulses=2550 | wall=1.509 s (dt=0.253 s) | nominal=1.504 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D7_HwDryRun_5s_A1_PRI590us Batch 7/20 | cumPulses=2975 | wall=1.766 s (dt=0.257 s) | nominal=1.755 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D7_HwDryRun_5s_A1_PRI590us Batch 8/20 | cumPulses=3400 | wall=2.004 s (dt=0.238 s) | nominal=2.006 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D7_HwDryRun_5s_A1_PRI590us Batch 9/20 | cumPulses=3825 | wall=2.261 s (dt=0.257 s) | nominal=2.257 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D7_HwDryRun_5s_A1_PRI590us Batch 10/20 | cumPulses=4250 | wall=2.517 s (dt=0.256 s) | nominal=2.507 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D7_HwDryRun_5s_A1_PRI590us Batch 11/20 | cumPulses=4675 | wall=2.757 s (dt=0.240 s) | nominal=2.758 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D7_HwDryRun_5s_A1_PRI590us Batch 12/20 | cumPulses=5100 | wall=3.011 s (dt=0.254 s) | nominal=3.009 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D7_HwDryRun_5s_A1_PRI590us Batch 13/20 | cumPulses=5525 | wall=3.266 s (dt=0.255 s) | nominal=3.260 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D7_HwDryRun_5s_A1_PRI590us Batch 14/20 | cumPulses=5950 | wall=3.505 s (dt=0.239 s) | nominal=3.510 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D7_HwDryRun_5s_A1_PRI590us Batch 15/20 | cumPulses=6375 | wall=3.761 s (dt=0.256 s) | nominal=3.761 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D7_HwDryRun_5s_A1_PRI590us Batch 16/20 | cumPulses=6800 | wall=4.017 s (dt=0.256 s) | nominal=4.012 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D7_HwDryRun_5s_A1_PRI590us Batch 17/20 | cumPulses=7225 | wall=4.257 s (dt=0.240 s) | nominal=4.263 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D7_HwDryRun_5s_A1_PRI590us Batch 18/20 | cumPulses=7650 | wall=4.512 s (dt=0.255 s) | nominal=4.513 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D7_HwDryRun_5s_A1_PRI590us Batch 19/20 | cumPulses=8075 | wall=4.767 s (dt=0.255 s) | nominal=4.764 s | freeze=0 | simMode=0 | hv=1.60 V
+[PROGRESS] D7_HwDryRun_5s_A1_PRI590us Batch 20/20 | cumPulses=8500 | wall=5.007 s (dt=0.240 s) | nominal=5.015 s | freeze=0 | simMode=0 | hv=1.60 V
+[END] D7_HwDryRun_5s_A1_PRI590us reached end event | batches=20/20 | cumPulses=8500 | wall=5.016 s | nominal=5.015 s | maxHv=1.60 V
+[STOP] Executing SeqControl 'stop' next (expected to freeze VSX).
+runAcq sequence rate Hz = 3.78
+Overall software sequence rate Hz = 2.37
+Cleaning up memory allocated.
+if exist('iceDiagState','var'), disp(iceDiagState);disp(iceDiagState.batchWallS); else, disp('NO iceDiagState');end
+            diagId: 'D7_HwDryRun_5s_A1_PRI590us'
+          startTic: 44531373280
+        batchCount: 20
+        batchWallS: [0.2660 0.5050 0.7609 1.0165 1.2561 1.5095 1.7660 2.0043 2.2609 2.5171 2.7568 3.0106 … ] (1×20 double)
+       batchDeltaS: [0.2660 0.2390 0.2559 0.2556 0.2395 0.2534 0.2566 0.2383 0.2566 0.2562 0.2396 0.2539 … ] (1×20 double)
+    freezeObserved: 0
+    simModeInitial: 0
+    simModeChanged: 0
+     maxHvObserved: 1.6000
+        endReached: 1
+          endWallS: 5.0156
+
+  列 1 至 12
+
+    0.2660    0.5050    0.7609    1.0165    1.2561    1.5095    1.7660    2.0043    2.2609    2.5171    2.7568    3.0106
+
+  列 13 至 20
+
+    3.2657    3.5046    3.7606    4.0168    4.2568    4.5122    4.7673    5.0073
+
+diary off

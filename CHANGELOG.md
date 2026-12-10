@@ -1,5 +1,13 @@
 # 更新与升级公告
 
+## 2026-12-10（续）— D6 / D7 空载实机通过与 12 套 AB 组预设实时进度升级
+
+**已验证与归档。** 实验室 Vantage NXT 主机（`VDAS = 1`, `simulateMode = 0`, `fakeScanhead = 1`, `1.60 V`）实测通过 `D6`（`PRI = 5000 μs`, `4.924 / 4.9157 s`, `Batch 12` 中途 `Freeze` 刹停）与 `D7`（`A1 PRI = 590 μs`, `5.018 / 5.0156 s`, `Batch 9` 中途 `Freeze` 刹停），全程零错误、零 `missed timeToNextAcq`、零 `sync` 超时，证实 `24` 周期波形合规且硬件实时定时与中途急停可靠。日志归档于 [hw_dryrun_log_2026-12-10.txt](results/bench_diagnostics_2026-12-10/hw_dryrun_log_2026-12-10.txt)，报告见 [台架测试报告](docs/verasonics/bench_simulator_test_2026-12-09.md) §7。
+
+**已实现。** 将 `D7` 验证通过的 `批末 seqControl = 0 + 独立 sync + returnToMatlab + EF 实时脉冲数/秒数进度打印` 架构统一回合至 [bench_presets/](verasonics/curing_mode/bench_presets/README.md) 下全部 12 套预设（`short_check/` 与 `expose_60s/`）。原有物理发射参数与安全默认（`simulateMode = 1`、`1.6 V` 起步、`35 V` 上限，无 `fakeScanhead`）全部保留；运行期间命令行实时报告累计脉冲数、占比、`wall` 与 `hv`，轨迹记入 `icePresetState`。
+
+**未执行项。** 本机受 MathWorks 许可错误 `5201` 限制未跑 MATLAB `checkcode`（已完成 12 套脚本静态参数/定界符审计、四基线 SHA-256 校验与 `git diff --check`）；更新后的 12 套预设尚未在实验室主机实跑（`B1–B3` 高频真机无丢时及带载 `TPC error`/温升均待后续台架实测），探头声压、温升与固化阈值仍为 `unknown`。
+
 ## 2026-12-10 — D1–D5 Simulator 实测结案与 D6 / D7 空载实机验证脚本
 
 **已实现与实证。**
