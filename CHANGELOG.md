@@ -1,5 +1,13 @@
 # 更新与升级公告
 
+## 2026-12-17（续 2）— 下午全 8 档带载归档、`hardwareFault` 实锤与 `Fault.id()/getReports()` 修复
+
+**已验证与归档。** 归档实验室下午全 8 档带载实测日志及两次 MATLAB 崩溃报告至 [results/loaded_bench_2026-12-17/](results/loaded_bench_2026-12-17/README.md)（现场确认两场之间曾断电、B 超前测可清晰看到水杯壁）。实测证实所有提前退出均对应 `faultCondition=hardwareFault, numFaults=1` 且退出后 `POST_PROBE conn1 connected=1`（`B3_1s @ 7 V` 亦抓到 `hwFault=1, batches=0`）；下午 `1 s` B 组呈单调阶梯（`B1 16/17 V -> B15 12/13 V -> B2 7/8 V -> B25 6/7 V -> B3 6/7 V`），但 `B1_1s` 较上午 `35 V` 显著回落，且 `A1_5s`（`0.70%, 5 s`）持续在 `~3.5–3.8 s`（`b14–15`）触发 `6–10 V` 退出。
+
+**已实现。** 解析随包 `VantageNXT-2.3.2-p2/System/verasonics-hal.jar` 字节码确认 `com.vsv.hal.Fault` 的公开方法为 `id()`（返回 `FaultId`）与 `getReports()`（而非 `VSX.m:1876` 的 `.faultReport`），已据此修复 [ice_dump_post_run.m](verasonics/curing_mode/diagnostics/ice_dump_post_run.m) 并增加 `VantageFaults`（`getLastFault` / `getFaultAtIndex`）与 `PowerController` 总线电压转储。
+
+**尚未实现与口径说明。** 本机完成 Python 静态审计、归档文件与 U 盘全量 SHA-256 校验，尚未跑 MATLAB `checkcode` 与实验室新版重测；真实 `FaultId`、故障原文、早晚门限回落原因及声输出/温升/固化阈值仍为 `unknown`。
+
 ## 2026-12-17（续）— 带载首轮实测归档、HAL 崩溃根因定位与故障转储修复
 
 **已验证与归档。** 归档实验室首轮水耦合带载实测日志与 MATLAB R2024a 崩溃报告至 [results/loaded_bench_2026-12-17/](results/loaded_bench_2026-12-17/README.md)（`A22_5s` 与 `B1_1s` 通过 `35.00 V`，`A1_5s` 于 `16/20 V`、`A24_5s` 于 `7/10 V`、`B15_1s` 于 `11/15 V`、`B25_1s` 于 `10 V` 在随机批次数提前退出；`ice_check_probe` 测得 `connected=1, probeId=0x0`）。核对 [VSX.m](VantageNXT-2.3.2-p2/System/+vsv/+vsx/VSX.m#L2604-L2609) 与崩溃转储明确：`hwFault=0 | vsExit=1` 对应循环顶部异步错误退出分支（未进 `catch`）；MATLAB 崩溃系 `libVerasonicsHal.dll` (`VantageHelper::ascBar0`, `RAX=0`) 在 `InterruptHandlerGen4::interruptWorkerThread -> VantageState::reset -> ShiBoard::updateConnectedProbes` 链路上发生空指针解引用。

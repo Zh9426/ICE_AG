@@ -1,0 +1,70 @@
+MATLAB Log File: C:\Users\Administrator\AppData\Local\Temp\matlab_crash_dump.1016-1
+
+------------------------------------------------
+MATLAB Log File
+------------------------------------------------ 
+
+
+--------------------------------------------------------------------------------
+             Access violation detected at 2026-12-17 17:17:16 +0800
+--------------------------------------------------------------------------------
+
+Configuration:
+  Crash Decoding           : Disabled - No sandbox or build area path
+  Crash Mode               : continue (default)
+  Default Encoding         : UTF-8
+  Deployed                 : false
+  Graphics Driver          : Uninitialized hardware 
+  Graphics card 1          : Intel Corporation ( 0x8086 ) Intel(R) UHD Graphics 770 Version 32.0.101.7040 (2025-9-19)
+  Graphics card 2          : Shanghai Best Oray Information Technology Co., Ltd. ( 0x0 ) OrayIddDriver Device Version 17.50.19.949 (2025-6-11)
+  Interpreter 0            : Executing request: 6C697665657865637574696F6E2F457865637574696F6E506F7274616C2E637070
+  Java Version             : Java 1.8.0_202-b08 with Oracle Corporation Java HotSpot(TM) 64-Bit Server VM mixed mode
+  MATLAB Architecture      : win64
+  MATLAB Entitlement ID    : 12117663
+  MATLAB Root              : C:\Program Files\MATLAB\R2024a
+  MATLAB Version           : 24.1.0.2537033 (R2024a)
+  OpenGL                   : hardware
+  Operating System         : Microsoft Windows 10 专业工作站版
+  Process ID               : 1016
+  Processor ID             : x86 Family 6 Model 151 Stepping 2, GenuineIntel
+  Session Key              : 8e67f8ef-1de5-4427-8cad-9a8b6e0fe1fc
+  Window System            : Version 10.0 (Build 19045)
+
+Fault Count: 1
+
+
+Abnormal termination:
+Access violation
+
+Current Thread: '' id 5052
+
+Register State (from fault):
+  RAX = 0000000000000000  RBX = 00000076d42ff1a0
+  RCX = 0000019d31ed7220  RDX = 00000076d42ff1f0
+  RSP = 00000076d42ff0e0  RBP = 0000000000000008
+  RSI = 00000076d42ff1f0  RDI = 0000000000000000
+ 
+   R8 = 0000000000000000   R9 = 00000076d42ff37c
+  R10 = 00007ff94d7c9490  R11 = 0000000000000246
+  R12 = 0000019d316443a8  R13 = 0000019d316443a0
+  R14 = 0000000000000002  R15 = 0000000000000010
+ 
+  RIP = 00007ff94dcf7368  EFL = 00010202
+ 
+   CS = 0033   FS = 0053   GS = 002b
+
+Stack Trace (from fault):
+[  0] 0x00007ff94dcf7368 D:\VantageNXT-2.3.2-p2\System\libVerasonicsHal.dll+01930088 ZN3vsv3hal13VantageHelper7ascBar0ESt10shared_ptrINS0_14VdasControllerEE+00000024
+[  1] 0x00007ff94d7d187d D:\VantageNXT-2.3.2-p2\System\libwindriver-hwadapter.dll+00071805 ZN3vsv4wdha23pokeRegisterWithTimeoutERNS_3hal5BoardEjjPjjjy+00000957
+[  2] 0x00007ff94d7d2255 D:\VantageNXT-2.3.2-p2\System\libwindriver-hwadapter.dll+00074325 ZN3vsv4wdha12peekRegisterERNS_3hal5BoardEjPj+00000037
+[  3] 0x00007ff94db7986e D:\VantageNXT-2.3.2-p2\System\libVerasonicsHal.dll+00366702 ZNK3vsv3hal14ChipMemoryFpga4peekEy+00000046
+[  4] 0x00007ff94dcc3db3 D:\VantageNXT-2.3.2-p2\System\libVerasonicsHal.dll+01719731 ZNK3vsv3hal8ShiBoard20getShiScanheadStatusEPj+00000067
+[  5] 0x00007ff94dcc4697 D:\VantageNXT-2.3.2-p2\System\libVerasonicsHal.dll+01722007 ZNK3vsv3hal8ShiBoard20getShiScanheadStatusEPj+00002343
+[  6] 0x00007ff94dcc76e1 D:\VantageNXT-2.3.2-p2\System\libVerasonicsHal.dll+01734369 ZN3vsv3hal8ShiBoard21updateConnectedProbesEb+00004689
+[  7] 0x00007ff94dcfbfb9 D:\VantageNXT-2.3.2-p2\System\libVerasonicsHal.dll+01949625 ZN3vsv3hal12VantageState5resetEb+00004889
+[  8] 0x00007ff94dbf424f D:\VantageNXT-2.3.2-p2\System\libVerasonicsHal.dll+00868943 ZN3vsv3hal20InterruptHandlerGen421interruptWorkerThreadEPv+00010239
+[  9] 0x00007ff94e2d66fb  D:\VantageNXT-2.3.2-p2\System\libwinpthread-1.dll+00026363 pthread_create_wrapper+00000155
+[ 10] 0x00007ff9e2d01bb2                   C:\Windows\System32\ucrtbase.dll+00138162 configthreadlocale+00000146
+[ 11] 0x00007ff9e3817374                   C:\Windows\System32\KERNEL32.DLL+00095092 BaseThreadInitThunk+00000020
+[ 12] 0x00007ff9e4dfcc91                      C:\Windows\SYSTEM32\ntdll.dll+00314513 RtlUserThreadStart+00000033
+

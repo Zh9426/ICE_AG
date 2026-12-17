@@ -58,27 +58,62 @@ function ice_dump_post_run()
         nf = double(com.verasonics.hal.faults.Faults.getNumberOfFaults());
         fprintf('[FAULT] numFaults=%d\n', nf);
         if nf > 0
-            f0 = com.verasonics.hal.faults.Faults.getFirstFault();
-            fprintf('[FAULT_REPORT] %s\n', localToChar(f0.faultReport));
             try
-                detailStr = strtrim(evalc('disp(f0)'));
-                fprintf('[FAULT_DETAIL] %s\n', localToChar(detailStr));
-            catch ME_det
-                fprintf('[FAULT_DETAIL] unavailable (%s)\n', localToChar(ME_det.message));
-            end
-            if nf > 1
-                try
-                    if ismethod('com.verasonics.hal.faults.Faults', 'getLastFault')
-                        fLast = com.verasonics.hal.faults.Faults.getLastFault();
-                        fprintf('[FAULT_LAST_REPORT] %s\n', localToChar(fLast.faultReport));
-                    end
-                catch ME_last
-                    fprintf('[FAULT_LAST_REPORT] unavailable (%s)\n', localToChar(ME_last.message));
-                end
+                f0 = com.verasonics.hal.faults.Faults.getFirstFault();
+                localDumpFaultObj('FAULT_FIRST', f0);
+            catch ME_f0
+                fprintf('[FAULT_FIRST] unavailable (%s)\n', localToChar(ME_f0.message));
             end
         end
     catch ME
         fprintf('[FAULT] query failed (%s)\n', localToChar(ME.message));
+    end
+
+    try
+        vObj = com.verasonics.hal.hardware.Hardware.getVantageObject();
+        if ~isempty(vObj)
+            jv = vObj.getJVantage();
+            vf = jv.faults();
+            hasF = double(vf.hasFaults());
+            numF = double(vf.getNumFaults());
+            numCached = double(vf.getNumCachedFaults());
+            fprintf('[FAULT_VF] hasFaults=%d | numFaults=%d | numCached=%d\n', hasF, numF, numCached);
+            totalCheck = max(numF, numCached);
+            if totalCheck > 0
+                try
+                    fl = vf.getLastFault();
+                    localDumpFaultObj('FAULT_LAST', fl);
+                catch ME_fl
+                    fprintf('[FAULT_LAST] unavailable (%s)\n', localToChar(ME_fl.message));
+                end
+                maxIdx = min(totalCheck, 10) - 1;
+                for idx = 0:maxIdx
+                    try
+                        fi = vf.getFaultAtIndex(idx);
+                        localDumpFaultObj(sprintf('FAULT_IDX_%d', idx), fi);
+                    catch ME_fi
+                        fprintf('[FAULT_IDX_%d] unavailable (%s)\n', idx, localToChar(ME_fi.message));
+                    end
+                end
+            end
+        else
+            fprintf('[FAULT_VF] getVantageObject returned empty\n');
+        end
+    catch ME
+        fprintf('[FAULT_VF] unavailable (%s)\n', localToChar(ME.message));
+    end
+
+    try
+        vObj = com.verasonics.hal.hardware.Hardware.getVantageObject();
+        if ~isempty(vObj)
+            jv = vObj.getJVantage();
+            pc = jv.boards().tpcBoard().powerController();
+            vOff = double(pc.isVoltageOff());
+            busV = double(pc.filteredBusVoltageValue(false));
+            fprintf('[TPC_BUS] isVoltageOff=%d | filteredBusV=%.2f V\n', vOff, busV);
+        end
+    catch ME
+        fprintf('[TPC_BUS] unavailable (%s)\n', localToChar(ME.message));
     end
 
     try
@@ -147,4 +182,32 @@ function str = localToChar(val)
         str = char(strjoin(rows, ' | '));
     end
     str = strtrim(regexprep(str, '[\r\n]+', ' | '));
+end
+
+function localDumpFaultObj(tag, fObj)
+% localDumpFaultObj  Extract FaultId and report text from com.vsv.hal.Fault safely.
+    if isempty(fObj)
+        fprintf('[%s] <empty>\n', tag);
+        return;
+    end
+    idStr = '<no-id>';
+    try
+        idStr = localToChar(fObj.id());
+    catch
+    end
+    repStr = '';
+    try
+        repStr = localToChar(fObj.getReports());
+    catch
+        try
+            if isprop(fObj, 'faultReport') || isfield(fObj, 'faultReport')
+                repStr = localToChar(fObj.faultReport);
+            end
+        catch
+        end
+    end
+    if isempty(repStr)
+        repStr = localToChar(fObj);
+    end
+    fprintf('[%s] id=%s | reports=%s\n', tag, idStr, repStr);
 end

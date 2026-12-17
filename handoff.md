@@ -1,3 +1,13 @@
+# 2026-12-17（续 2）：下午全 8 档带载实测归档、确认 hardwareFault 与 HAL Fault.id()/getReports() 字节码修复
+
+- 已完成：
+  1. 归档实验室下午（`17:08–17:21`，两场之间主机曾断电，现场 B 超前测正常、可明显看到矿泉水瓶壁）全 8 档 `short_check/` 带载日志与两次原生崩溃报告至 [results/loaded_bench_2026-12-17/](results/loaded_bench_2026-12-17/README.md)（新增 `loaded_bench_formal_20261217_170829.txt`、`loaded_bench_formal_20261217_172102.txt`、`matlab_crash_dump_1016-1_20261217_171716.txt` 与 `matlab_crash_dump_9744-1_20261217_172139.txt`）：
+     - 实锤全部提前退出均为真实硬件故障：`[FAULT_COND] faultCondition=hardwareFault | isNone=0`、`numFaults=1`、`[POST_PROBE] conn1 connected=1`（`B3_1s @ 7 V` 亦抓到 `hwFault=1, batches=0`）；两次崩溃同为 `libVerasonicsHal.dll+01930088` (`VantageHelper::ascBar0`)；
+     - 全 8 档实测阈值：`A22_5s` **`35 V` 过**；`A1_5s` `5–7 V` 过、`6/8/10 V` 于 `b14–15`（`~3.5–3.8 s`）退；`A24_5s` `5 V` 过、`6/10 V` 退；`B1_1s` 两次均 `16 V` 过 / `17 V (b3)` 退（上午曾过 `35 V`）；`B15_1s` `12 V` 过 / `13, 15 V` 退；`B2_1s` `7 V` 过 / `8, 10 V` 退；`B25_1s` 两次 `6 V` 过 / `7 V (b2)` 退；`B3_1s` `6 V` 过 / `7 V` 退。
+  2. 解析随包 `VantageNXT-2.3.2-p2/System/verasonics-hal.jar` 中 `com/vsv/hal/Fault.class`、`VantageFaults.class` 与 `PowerController.class` 字节码，查明每次会话第 1 次故障报错源于 `.faultReport` 并非 `com.vsv.hal.Fault` 公开方法（真实方法为 `id()` 与 `getReports()`），后续故障触发 Vantage 2.3.2-p2 JNI `NullPointerException`；已据此更新 [ice_dump_post_run.m](verasonics/curing_mode/diagnostics/ice_dump_post_run.m)（新增 `localDumpFaultObj` 调用 `id()` / `getReports()`，补查 `Hardware.getVantageObject().getJVantage().faults()` 与 `PowerController` 总线电压）并同步更新 U 盘 `I:\ICE_P1_bench_2026-12-17\diagnostics\ice_dump_post_run.m`。
+- 实际核验与未执行项：已完成 `ice_dump_post_run.m` 与全部脚本的 Python 定界符/MATLAB 关键字静态审计、4 份下午归档文件与桌面原件 SHA-256 一致性核对、U 盘全 31 文件 SHA-256 匹配（`MISMATCHES=0`）、4 份厂商基线 SHA-256 校验及 `git diff --cached --check`。本机无 MathWorks 授权，**未跑 MATLAB `checkcode` 与实验室新版实测**；真实 `FaultId`（哪块板卡报错）、早晚阈值暴跌与 5 s 累积触发根因、单通道复阻抗、声压及温升/固化阈值仍为 `unknown`。跨电脑 `D:\VantageNXT-2.3.2-p2`、桌面原路径及 `I:\` 盘符可能不可用。
+- 下一步：冷重启 Vantage 与主机，拷贝 U 盘新版 `ice_dump_post_run.m` 覆盖本地目录，新开 MATLAB 后只测 **1 次** 触发故障（如 `A1_5s @ 10 V` 或 `B25_1s @ 7 V`），立刻抓回第 1 次故障的 `[FAULT_FIRST] id=... | reports=...` 与 `[TPC_BUS]`。
+
 # 2026-12-17（续）：带载首轮实测归档、HAL 崩溃定位与 ice_dump_post_run 故障抓取修复
 
 - 已完成：
