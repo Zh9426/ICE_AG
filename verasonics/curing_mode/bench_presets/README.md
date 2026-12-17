@@ -1,13 +1,13 @@
 # ICE 全 64 元 Profile 1 台架驱动总表（短时首测 + 60 s 照射分组）
 
-本目录基于未修改原基线 `../SetUpP9_4TSICE_All64_HighPower_P1.m`，将 **6 组核心参数（基线 A1、通带内频段对比 A22 / A24、高占空比阶梯 B1 / B2 / B3）** 拆分为两个子目录，共 **12 套独立脚本**，可直接按名调用，输出各自独立的 `MatFiles/<ScriptName>.mat` 互不覆盖：
+本目录基于未修改原基线 `../SetUpP9_4TSICE_All64_HighPower_P1.m`，最初将 **6 组核心参数（基线 A1、通带内频段对比 A22 / A24、高占空比阶梯 B1 / B2 / B3）** 拆分为两个子目录（共 12 套标准驱动），并在 2026-12-17 依据水耦合带载校准需要新增 **3 套细化标定档（`B15_1s`、`B25_1s`、`B1_5s`）** 置于 `short_check/`（现共 15 套，输出各自独立的 `MatFiles/<ScriptName>.mat` 互不覆盖；带载实验配套命令本与记录表见 [loaded_bench_protocol_2026-12-17.md](../../docs/verasonics/loaded_bench_protocol_2026-12-17.md)）：
 
-- `short_check/`：**短时首测组**（A 组 `5 s`、B 组 `1 s`），用于 Simulator 检查、空载时序核对、水耦合初测与测温。
+- `short_check/`：**短时首测与标定组**（A 组 `5 s`、B 组 `1 s` 及 `B1_5s` 过渡档），用于 Simulator 检查、空载时序核对、水耦合初测、临界跳闸标定与测温。
 - `expose_60s/`：**60 s 照射组**（全部 `60 s` 自动 `stop`），仅在对应 `short_check/` 档位确认无 `TPC error` 且探头温升可控后启用。
 
 > **口径与安全说明**：所有脚本均面向 TPC Profile 1（`<25` 周期、`sysExtendBL = 0`），全 64 元聚焦至 `[0, 0, 20] mm`（`assumed`），默认离线安全设置（`simulateMode = 1`、`TPC(1).hv = 1.6 V`、`VSX` 注释关闭）。`P9-4ULts` 的 `4–9 MHz` / `6.5 MHz`、`35 V` 软上限及 `50 Ω` 占位阻抗均为 `existing_code_unverified`；单通道真实复阻抗、声压、温升与固化阈值均 `unknown`。主机 `TPC error` 与硬件电流保护**仅保护主机，不保护探头**（`D00108 Rev. L` §1.4 p. 8；`D00163 Rev. L` §12.1 p. 97、p. 101）。
 
-## 1. 短时首测组（`short_check/`）
+## 1. 短时首测与标定组（`short_check/`）
 
 | 档位 | 脚本文件 | 频率 | 周期数 | PRI / PRF | 占空比（含均衡约） | 时长（总发数 / `loopCnt`） | 定位与备注 |
 | --- | --- | ---: | ---: | --- | ---: | --- | --- |
@@ -15,8 +15,11 @@
 | **A22 频段** | `short_check/SetUpP9_4TSICE_A22_6p5MHz_8cyc_1000us_5s.m` | `6.5 MHz` | `8` | `1000 μs` / `1000 Hz` | `0.13%` | `5.000 s` (`5000` / `loopCnt=19`) | 标称中心频短脉冲对比（每 `250` 发约 `0.25 s` 打印一次） |
 | **A24 频段** | `short_check/SetUpP9_4TSICE_A24_4p5MHz_24cyc_1000us_5s.m` | `4.5 MHz` | `24` | `1000 μs` / `1000 Hz` | `0.54%` | `5.000 s` (`5000` / `loopCnt=19`) | 标称通带下沿低频长脉冲对比（每 `250` 发约 `0.25 s` 打印一次） |
 | **B1 阶梯 1** | `short_check/SetUpP9_4TSICE_B1_6MHz_24cyc_Duty2pct_1s.m` | `6.0 MHz` | `24` | `200 μs` / `5000 Hz` | `2.06%` | `1.000 s` (`5000` / `loopCnt=4`) | 高占空比阶梯 1（超 `50 Ω/阵元` 预算，低压起步；每 `0.20 s` 打印一次） |
+| **B15 标定** | `short_check/SetUpP9_4TSICE_B15_6MHz_24cyc_Duty3pct_1s.m` | `6.0 MHz` | `24` | `137 μs` / `7.3 kHz` | `3.00%` | `1.0001 s` (`7300` / `loopCnt=9`) | `2026-12-17` 新增细化档：探明 `35 V` 下最高可用占空比天花板（每 `0.20 s` 打印一次） |
 | **B2 阶梯 2** | `short_check/SetUpP9_4TSICE_B2_6MHz_24cyc_Duty5pct_1s.m` | `6.0 MHz` | `24` | `82 μs` / `12.2 kHz` | `5.01%` | `1.0004 s` (`12200` / `loopCnt=9`) | 高占空比阶梯 2（超 `50 Ω/阵元` 预算，低压起步；每 `0.20 s` 打印一次） |
+| **B25 标定** | `short_check/SetUpP9_4TSICE_B25_6MHz_24cyc_Duty7p5pct_1s.m` | `6.0 MHz` | `24` | `55 μs` / `18.2 kHz` | `7.48%` | `1.0010 s` (`18200` / `loopCnt=19`) | `2026-12-17` 新增细化档：拟合 $V_{\text{trip}}(D)$ 供电规律与等效阻抗（每 `0.20 s` 打印一次） |
 | **B3 阶梯 3** | `short_check/SetUpP9_4TSICE_B3_6MHz_24cyc_Duty10pct_1s.m` | `6.0 MHz` | `24` | `41 μs` / `24.4 kHz` | `10.02%` | `1.0004 s` (`24400` / `loopCnt=19`) | 高占空比阶梯 3（超 `50 Ω/阵元` 预算，低压起步；每 `0.20 s` 打印一次） |
+| **B1 5s 过渡** | `short_check/SetUpP9_4TSICE_B1_6MHz_24cyc_Duty2pct_5s.m` | `6.0 MHz` | `24` | `200 μs` / `5000 Hz` | `2.06%` | `5.000 s` (`25000` / `loopCnt=24`) | `2026-12-17` 新增：仅在 `B1_1s @ 35 V` 稳定可控后做 `5 s` 电源与热稳态过渡（每 `0.20 s` 打印） |
 
 ## 2. 60 s 照射组（`expose_60s/`）
 

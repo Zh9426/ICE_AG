@@ -1,3 +1,18 @@
+# 2026-12-17：规范水耦合带载标定脚本包、`draft.m` 分节命令本与操作规程
+
+- 已完成：
+  1. 基于首轮水中 `A22 / B1 @ 35 V` 通过与 `B3 @ 10/15 V` 提前退出的试探结果（未及记录故障弹窗与 B 超前/后对照），按规范实验室校准要求在 `verasonics/curing_mode/bench_presets/short_check/` 新增 **3 套 D7 架构精细标定预设**（保持 `simulateMode = 1`、`1.6 V`、`% VSX;` 及无 `fakeScanhead`）：
+     - [SetUpP9_4TSICE_B15_6MHz_24cyc_Duty3pct_1s.m](verasonics/curing_mode/bench_presets/short_check/SetUpP9_4TSICE_B15_6MHz_24cyc_Duty3pct_1s.m)（`PRI = 137 μs`，`~3.00%` 占空比，`7300` 发 = `1.0001 s`）；
+     - [SetUpP9_4TSICE_B25_6MHz_24cyc_Duty7p5pct_1s.m](verasonics/curing_mode/bench_presets/short_check/SetUpP9_4TSICE_B25_6MHz_24cyc_Duty7p5pct_1s.m)（`PRI = 55 μs`，`~7.48%` 占空比，`18200` 发 = `1.0010 s`）；
+     - [SetUpP9_4TSICE_B1_6MHz_24cyc_Duty2pct_5s.m](verasonics/curing_mode/bench_presets/short_check/SetUpP9_4TSICE_B1_6MHz_24cyc_Duty2pct_5s.m)（`PRI = 200 μs`，`~2.06%` 占空比，`25000` 发 = `5.000 s`）。
+  2. 新增 2 个硬件诊断工具脚本与 1 个面向实验室 MATLAB `Ctrl+Enter` 分节执行的命令本：
+     - [ice_check_probe.m](verasonics/curing_mode/diagnostics/ice_check_probe.m)（调用 `vsv.vsx.getConnectorInfo` 查询探头在位与 EEPROM ID）；
+     - [ice_dump_post_run.m](verasonics/curing_mode/diagnostics/ice_dump_post_run.m)（安全转储 `isHwInFaultState` / `vsExit` / `icePresetState` / `TPC(1)` 及 HAL `Hardware.getFaultCondition` / `Faults.getFirstFault`）；
+     - [loaded_bench_draft_2026-12-17.m](verasonics/curing_mode/diagnostics/loaded_bench_draft_2026-12-17.m)（`%% 0` 通过持久化 `addpath` + `diary` 避开预设内置 `clear all`，`%% 1`–`%% 13` 一键覆盖探头自检、原版 B 超前/后对照与全 9 档 `short_check` 升压并自动在每次 `VSX` 退出后调用 `ice_dump_post_run`）。
+  3. 编写 1 对 1 配套 SOP 与可填实验记录表 [loaded_bench_protocol_2026-12-17.md](docs/verasonics/loaded_bench_protocol_2026-12-17.md)，并更新 [bench_presets/README.md](verasonics/curing_mode/bench_presets/README.md) 与 `CHANGELOG.md`；同步镜像完整测试包至本机临时挂载 U 盘 `I:\ICE_P1_bench_2026-12-17\` 及 `I:\draft.m`（全部文件 SHA-256 校验一致）。
+- 实际核验与未执行项：已完成全 15 套台架预设（`short_check/` 9 + `expose_60s/` 6）及新增诊断/命令本的 Python 静态参数、定界符、`loopCnt <= 65536`、安全默认值审计、4 基线文件 SHA-256 核对、`git diff --check` 及 U 盘 SHA-256 校验。因本机无 MathWorks 授权，未跑 MATLAB `checkcode`，且新增 `B15_1s`、`B25_1s`、`B1_5s`、`ice_check_probe`、`ice_dump_post_run` 与 `draft.m` 尚未在实验室授权 Vantage 主机运行；探头单通道复阻抗、`diag_log4` 中 `B3 @ 10/15 V` 退出的真实 HAL 故障原因、带载温升与固化阈值仍待按新规程实测确认（`unknown`）。跨电脑 `I:\`、`D:\VantageNXT-2.3.2-p2` 路径可能不可用。
+- 下一步：在实验室电脑复制 `ICE_P1_bench_2026-12-17` 到本地，在 MATLAB 中打开 `draft.m` 严格按 `%% 0 → %% 13` 逐节完成水耦合实载标定，带回 `loaded_bench_formal_*.txt` 日志、前/后测 B 超照片与实验记录表。
+
 # 2026-12-10（续 3）：实测 B3_1s `TPC(1).highVoltageLimit = 35 V` 与 Profile 1 限压机理核清
 
 - 已完成：

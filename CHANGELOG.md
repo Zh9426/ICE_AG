@@ -1,5 +1,14 @@
 # 更新与升级公告
 
+## 2026-12-17 — 水耦合带载标定脚本包（`B15/B25/B1_5s`）、HAL 诊断脚本与 `draft.m` 命令本
+
+**已实现。** 为查明高占空比临界跳变故障原文（捕获无弹窗退出时的 Java HAL 报告）、做原版 B 超前/后损伤对照，并用最少发数拟合 $V_{\text{trip}}(D)$ 定律，新增以下文件（原 12 套预设与高功率基线保持未改）：
+1. 新增 3 套 `D7` 架构标定预设置于 `verasonics/curing_mode/bench_presets/short_check/`（默认保持 `simulateMode = 1`、`1.6 V`、`% VSX;`）：[B15_1s](verasonics/curing_mode/bench_presets/short_check/SetUpP9_4TSICE_B15_6MHz_24cyc_Duty3pct_1s.m)（`3.00%` / `PRI 137 μs`）、[B25_1s](verasonics/curing_mode/bench_presets/short_check/SetUpP9_4TSICE_B25_6MHz_24cyc_Duty7p5pct_1s.m)（`7.48%` / `PRI 55 μs`）、[B1_5s](verasonics/curing_mode/bench_presets/short_check/SetUpP9_4TSICE_B1_6MHz_24cyc_Duty2pct_5s.m)（`2.06%` / `5 s` 过渡）。
+2. 新增探头自检与退出故障转储工具 [ice_check_probe.m](verasonics/curing_mode/diagnostics/ice_check_probe.m)、[ice_dump_post_run.m](verasonics/curing_mode/diagnostics/ice_dump_post_run.m) 及分节可执行命令本 [loaded_bench_draft_2026-12-17.m](verasonics/curing_mode/diagnostics/loaded_bench_draft_2026-12-17.m)（`%% 0` 通过 `addpath` 规避预设 `clear all`，在每次 `VSX` 退出后自动写入 `[POST]` / `[FAULT_REPORT]` 至 `diary`）。
+3. 新增 1 对 1 操作规程与现场记录表 [loaded_bench_protocol_2026-12-17.md](docs/verasonics/loaded_bench_protocol_2026-12-17.md) 并更新 [bench_presets/README.md](verasonics/curing_mode/bench_presets/README.md)。
+
+**未执行项与口径说明。** 本机完成全 15 套预设与新增脚本静态定界符/安全参数审计、四基线 SHA-256 核对与 `git diff --check`；本机无 MathWorks 授权未跑 MATLAB `checkcode`，且新脚本、B 超前/后对照、真实 HAL 故障报告与水耦合温升/声压/固化均待实验室实机执行（`unknown`）。
+
 ## 2026-12-10（续 3）— `B3_1s` `TPC(1).highVoltageLimit = 35 V` 实测结论与带载安全边界
 
 **已核实。** 实验室实跑 `B3_1s`（`10%` 占空比、`41 μs` PRI、`Trans.impedance = 50`）后实测 `disp(TPC(1))` 显示 `highVoltageLimit = 35`（`maxHighVoltage = 35`、`hv = 1.6000`、`inUse = 1`）。核对 `VSX.m`（L2449–L2454）与 `TW/fluxHVlimit.pdf`、`Trans/impedance.pdf`：在 TPC Profile 1（`sysExtendBL = 0`）下 `TXEventCheck` 未按约 `10 W` 总功率提前压低 `highVoltageLimit`；因此软件不会因占位 `50 Ω` 锁死高阻探头，但带载测试期间亦无软件预限压拦截，必须完全依赖人工低电压起步（`1.6 V`）、`hv` 掉压 / `TPC error` 监测（只护主机不护探头）及探头温升控制。另记录 `VSX.m:3117` 关闭窗口同步报错，补充关闭 VSX 前先确认 `[STOP]` / `Freeze` 停稳的操作要求。详见 [台架测试报告](docs/verasonics/bench_simulator_test_2026-12-09.md) §9 与 [bench_presets/README.md](verasonics/curing_mode/bench_presets/README.md) §3。
