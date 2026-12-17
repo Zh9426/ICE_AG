@@ -1,3 +1,17 @@
+# 2026-12-17（续）：带载首轮实测归档、HAL 崩溃定位与 ice_dump_post_run 故障抓取修复
+
+- 已完成：
+  1. 归档实验室首轮水耦合带载实测两份日志与 MATLAB R2024a 崩溃报告至 [results/loaded_bench_2026-12-17/](results/loaded_bench_2026-12-17/README.md)（共 4 个文件：`loaded_bench_formal_20261217_112241.txt`、`loaded_bench_formal_20261217_113626.txt`、`matlab_crash_dump_4640-1_20261217_113820.txt` 与 `README.md`），并与桌面原件逐字节 SHA-256 校验一致。
+     - 探头预检与 B 超对照：`ice_check_probe` 实测 `[PROBE] Connector 1 | connected=1 | selected=0 | probeId=0 (0x0) | name=InvalidProbeID`；原版 `SetUpP9_4TSICE_FlashAngles` 跑通（`runAcq frame rate Hz = 15.12`）。
+     - 6 套台架预设实测通过/退出边界（`VDAS = 1, simulateMode = 0`）：`A22_5s` **`35.00 V` 通过**（`5.006 s`）；`A1_5s` `15.00 V` 通过，`16.00 V`（Batch 1）及 `20.00 V`（Batch 1 / 16）退出；`A24_5s` `6.00 V` 通过，`7.00 V`（Batch 10 / 4）及 `10.00 V`（Batch 1 / 8）退出；`B1_1s` **`35.00 V` 通过**（`1.014 s`）；`B15_1s` `10.00 V` 通过，`11.00 V`（Batch 6）及 `15.00 V`（Batch 8）退出；`B25_1s` `6.00 V` 通过，`10.00 V` 两轮均于 Batch 1 退出。
+  2. 完成异常与崩溃根因定位（[VSX.m](VantageNXT-2.3.2-p2/System/+vsv/+vsx/VSX.m#L2604-L2609)、[VSX.m](VantageNXT-2.3.2-p2/System/+vsv/+vsx/VSX.m#L3067-L3078) 与崩溃栈）：
+     - 提前退出显示 `hwFault=0 | vsExit=1` 系硬件异步错误在 `while vsExit==0` 循环顶部置位 `vsExit = 1` 且未进入 `catch`（故 `isHwInFaultState` 仍为 `0`）所致；
+     - MATLAB 两次崩溃由 `libVerasonicsHal.dll` 中的 `VantageHelper::ascBar0` 空指针解引用（`Access violation, RAX=0`）引发，栈回溯为 `InterruptHandlerGen4::interruptWorkerThread -> VantageState::reset -> ShiBoard::updateConnectedProbes -> ShiBoard::getShiScanheadStatus -> ChipMemoryFpga::peek`；
+     - 确认了“**B1 悖论**”（`B1_1s @ 35 V` 两日连续通过，而同 `TW/TX` 且占空比更低的 `A1_5s` 在 `16 V`、`A24_5s` 在 `7 V` 随机批数退出），在获取真实 `faultReport` 原文前不作定论（需区分 SHI 探头检测/硬件中断 EMI 误触发与特定频段/PRF 真实电源故障）。
+  3. 修复 [ice_dump_post_run.m](verasonics/curing_mode/diagnostics/ice_dump_post_run.m)：修正对 `FaultConditionResult` 调用 `.toString()` 报错导致跳过 `Faults.getFirstFault().faultReport` 的缺陷，拆分为 `[FAULT_COND]`、`[FAULT]` / `[FAULT_REPORT]` / `[FAULT_DETAIL]`、`[HW_EVT]`、`[POST_PROBE]` 四个独立容错查询块；同步在 [loaded_bench_draft_2026-12-17.m](verasonics/curing_mode/diagnostics/loaded_bench_draft_2026-12-17.m) 增加激活路径回显、`[可选恢复与HAL日志检索]` 节及快速抓错说明，并更新 [loaded_bench_protocol_2026-12-17.md](docs/verasonics/loaded_bench_protocol_2026-12-17.md) §五与 `CHANGELOG.md`。
+- 实际核验与未执行项：已完成 `ice_dump_post_run.m`、`ice_check_probe.m`、`loaded_bench_draft_2026-12-17.m` 及全 15 套台架预设（`short_check/` 9 + `expose_60s/` 6）的 Python 定界符/MATLAB 关键字配对/安全默认静态审计、3 份归档文件 SHA-256 逐字节匹配、4 份厂商基线文件 SHA-256 核对及 `git diff --cached --check`。本机无 MathWorks 授权，**未运行新版 `ice_dump_post_run.m` 的 MATLAB `checkcode` 与实验室实机重测**；真实硬件故障原因、`B1` vs `A1/A24/B15` 物理机理、单通道复阻抗、声压与温升/固化阈值仍为 `unknown`。跨电脑 `D:\VantageNXT-2.3.2-p2`、原实验室桌面日志路径及本机 U 盘盘符可能不可用。
+- 下一步：拷贝修复后的 `ice_dump_post_run.m` 与 `loaded_bench_draft_2026-12-17.m` 至实验室测试目录（覆盖旧文件），跑 `%% 0` + `%% 1` 后优先跑 `%% 5` (`A24_5s @ 7/10 V`) 或 `%% 4` (`A1_5s @ 16/20 V`) 抓取首个真实 `[FAULT_REPORT]` 与 `[POST_PROBE]`，同时记录 B 超前后测对照与前面板指示灯/物理现象。
+
 # 2026-12-17：规范水耦合带载标定脚本包、`draft.m` 分节命令本与操作规程
 
 - 已完成：

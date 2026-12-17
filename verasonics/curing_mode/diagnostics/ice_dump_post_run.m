@@ -47,13 +47,104 @@ function ice_dump_post_run()
 
     try
         fc = com.verasonics.hal.hardware.Hardware.getFaultCondition();
-        nf = com.verasonics.hal.faults.Faults.getNumberOfFaults();
-        fprintf('[FAULT] faultCondition=%s | numFaults=%d\n', char(fc.toString()), nf);
+        fcStr = localToChar(fc);
+        isNone = double(fc == com.verasonics.hal.hardware.FaultConditionResult.none);
+        fprintf('[FAULT_COND] faultCondition=%s | isNone=%d\n', fcStr, isNone);
+    catch ME
+        fprintf('[FAULT_COND] unavailable (%s)\n', localToChar(ME.message));
+    end
+
+    try
+        nf = double(com.verasonics.hal.faults.Faults.getNumberOfFaults());
+        fprintf('[FAULT] numFaults=%d\n', nf);
         if nf > 0
             f0 = com.verasonics.hal.faults.Faults.getFirstFault();
-            fprintf('[FAULT_REPORT] %s\n', char(f0.faultReport));
+            fprintf('[FAULT_REPORT] %s\n', localToChar(f0.faultReport));
+            try
+                detailStr = strtrim(evalc('disp(f0)'));
+                fprintf('[FAULT_DETAIL] %s\n', localToChar(detailStr));
+            catch ME_det
+                fprintf('[FAULT_DETAIL] unavailable (%s)\n', localToChar(ME_det.message));
+            end
+            if nf > 1
+                try
+                    if ismethod('com.verasonics.hal.faults.Faults', 'getLastFault')
+                        fLast = com.verasonics.hal.faults.Faults.getLastFault();
+                        fprintf('[FAULT_LAST_REPORT] %s\n', localToChar(fLast.faultReport));
+                    end
+                catch ME_last
+                    fprintf('[FAULT_LAST_REPORT] unavailable (%s)\n', localToChar(ME_last.message));
+                end
+            end
         end
     catch ME
-        fprintf('[FAULT] HAL query skipped or unavailable (%s)\n', ME.message);
+        fprintf('[FAULT] query failed (%s)\n', localToChar(ME.message));
     end
+
+    try
+        if evalin('base', 'exist(''hwEventHandler'',''var'')')
+            h = evalin('base', 'hwEventHandler');
+            errOcc = double(h.didErrorEventOccur());
+            nErr = double(h.getNumErrorEvents());
+            warnOcc = double(h.didWarnEventOccur());
+            nWarn = double(h.getNumWarnEvents());
+            fprintf('[HW_EVT] errOccurred=%d | numErr=%d | warnOccurred=%d | numWarn=%d\n', ...
+                errOcc, nErr, warnOcc, nWarn);
+            if nErr > 0
+                for k = 1:nErr
+                    try
+                        ev = h.getErrorEventAtIndex(k - 1);
+                        fprintf('[HW_EVT_ERR] #%d: %s\n', k, localToChar(ev));
+                    catch ME_ev
+                        fprintf('[HW_EVT_ERR] #%d unavailable (%s)\n', k, localToChar(ME_ev.message));
+                    end
+                end
+            end
+        else
+            fprintf('[HW_EVT] hwEventHandler not present in base workspace\n');
+        end
+    catch ME
+        fprintf('[HW_EVT] query failed (%s)\n', localToChar(ME.message));
+    end
+
+    try
+        [c, s, pid] = vsv.vsx.getConnectorInfo();
+        for k = 1:numel(pid)
+            fprintf('[POST_PROBE] conn%d connected=%d | selected=%d | probeId=%d (0x%X)\n', ...
+                k, c(k), s(k), pid(k), pid(k));
+        end
+    catch ME
+        fprintf('[POST_PROBE] unavailable (%s)\n', localToChar(ME.message));
+    end
+end
+
+function str = localToChar(val)
+% localToChar  Safely convert MATLAB enums, strings, Java objects, or multi-line text to a single-line char vector.
+    if isempty(val)
+        str = '<empty>';
+        return;
+    end
+    str = '';
+    try
+        str = char(val);
+    catch
+        try
+            str = char(string(val));
+        catch
+            try
+                str = char(val.toString());
+            catch
+                try
+                    str = strtrim(evalc('disp(val)'));
+                catch
+                    str = class(val);
+                end
+            end
+        end
+    end
+    if size(str, 1) > 1
+        rows = cellstr(str);
+        str = char(strjoin(rows, ' | '));
+    end
+    str = strtrim(regexprep(str, '[\r\n]+', ' | '));
 end

@@ -72,3 +72,20 @@
 | **`%% 12` 后测 B 超** | 默认成像 HV | 与前测照片对比有无变暗或坏阵元： | — | — | |
 
 带回文件清单：桌面 `loaded_bench_formal_*.txt` 日志 + 前/后测 B 超照片 + 本表填写内容。
+
+---
+
+## 五、2026-12-17 首轮实测后修订与快速抓错指引
+
+1. **`ice_dump_post_run.m` 故障抓取修复（v2）**：
+   - 首轮带载日志显示原 `ice_dump_post_run.m` 对 MATLAB 枚举 `FaultConditionResult` 调用 `.toString()` 报错，跳过了 `Faults.getFirstFault().faultReport`。新版已改为安全枚举转换并拆分为 4 个独立查询块（`[FAULT_COND]`、`[FAULT_REPORT]`、`[HW_EVT]`、`[POST_PROBE]`），确保任意单项异常不阻塞其余故障/探头状态输出。
+   - **拷贝后核对**：运行新版 `draft.m` `%% 0` 时，确认命令行打印 `[HELPER] ice_dump_post_run -> ...\ice_dump_post_run.m` 指向新拷贝目录而非旧缓存路径。
+2. **10 秒优先抓错路径（先拿到真实 `[FAULT_REPORT]`）**：
+   - 跑完 `%% 0` 与 `%% 1` 后，先直接跳跑首轮稳定触发退出的低占空比档位之一：
+     - **`%% 5` (`A24_5s`)**：`1.6 → 6 → 7 V` 或 `10 V`（首轮在 `7 V` 第 4/10 批与 `10 V` 第 1/8 批退出）；或
+     - **`%% 4` (`A1_5s`)**：`1.6 → 15 → 16 V` 或 `20 V`（首轮在 `16 V` 第 1 批与 `20 V` 第 1/16 批退出）；或
+     - **`%% 7` (`B15_1s`)**：`1.6 → 10 → 11 V`（首轮在 `11 V` 第 6 批退出）。
+   - 退出后重点复制或带回日志中的 **`[FAULT_COND]`、`[FAULT_REPORT]`、`[FAULT_DETAIL]` 与 `[POST_PROBE]`** 行；**遇到某档提前退出后，停顿约 2 秒确认状态回稳再重载下一节**。
+3. **`event #4` 升压警告与 MATLAB 崩溃处置依据（`D00115 Rev. D`）**：
+   - 升压瞬间（`event #4`）出现单次 `WARNING! "timeToNextAcq" duration too short by ...` 属于高压模块电压爬坡（slew）等待导致（`Vantage NXT System Troubleshooting Guide`, D00115 Rev. D, §3 Table 2, p. 12），跑满整轮后可忽略，不是失败原因。
+   - 若因硬件中断复位触发 `libVerasonicsHal.dll` 崩溃导致 MATLAB 关闭，先按 `D00115 Rev. D` Table 1（p. 2）重连并检查前面板灯状态；若重开 MATLAB 报硬件锁定，可使用 `draft.m` 中 `[可选恢复与HAL日志检索]` 节的 `unlockHardware;` 解锁（仍无效时按手册完整关机断电重启主机与 Vantage 机箱）。

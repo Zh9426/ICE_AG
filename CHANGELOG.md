@@ -1,5 +1,13 @@
 # 更新与升级公告
 
+## 2026-12-17（续）— 带载首轮实测归档、HAL 崩溃根因定位与故障转储修复
+
+**已验证与归档。** 归档实验室首轮水耦合带载实测日志与 MATLAB R2024a 崩溃报告至 [results/loaded_bench_2026-12-17/](results/loaded_bench_2026-12-17/README.md)（`A22_5s` 与 `B1_1s` 通过 `35.00 V`，`A1_5s` 于 `16/20 V`、`A24_5s` 于 `7/10 V`、`B15_1s` 于 `11/15 V`、`B25_1s` 于 `10 V` 在随机批次数提前退出；`ice_check_probe` 测得 `connected=1, probeId=0x0`）。核对 [VSX.m](VantageNXT-2.3.2-p2/System/+vsv/+vsx/VSX.m#L2604-L2609) 与崩溃转储明确：`hwFault=0 | vsExit=1` 对应循环顶部异步错误退出分支（未进 `catch`）；MATLAB 崩溃系 `libVerasonicsHal.dll` (`VantageHelper::ascBar0`, `RAX=0`) 在 `InterruptHandlerGen4::interruptWorkerThread -> VantageState::reset -> ShiBoard::updateConnectedProbes` 链路上发生空指针解引用。
+
+**已实现。** 修复 [ice_dump_post_run.m](verasonics/curing_mode/diagnostics/ice_dump_post_run.m) 中对 MATLAB 枚举 `FaultConditionResult` 误调用 `.toString()` 导致跳过 `Faults.getFirstFault().faultReport` 的问题，改用安全类型转换并拆分为 `[FAULT_COND]`、`[FAULT_REPORT]`、`[HW_EVT]`、`[POST_PROBE]` 四个独立查询块；同步在 [loaded_bench_draft_2026-12-17.m](verasonics/curing_mode/diagnostics/loaded_bench_draft_2026-12-17.m) 增加辅助函数路径校验与 `D00115 Rev. D` 日志扫描/解锁工具节，并更新 [loaded_bench_protocol_2026-12-17.md](docs/verasonics/loaded_bench_protocol_2026-12-17.md) §五。
+
+**尚未实现与口径说明。** 本机完成 Python 语法/关键字配对与安全标志静态审计、归档文件及四基线 SHA-256 校验，但因无 MathWorks 授权未运行 MATLAB `checkcode` 与新版实机重测；`B1_1s @ 35 V` 通过而同波低占空比 `A1_5s @ 16 V` / `A24_5s @ 7 V` 提前退出的真实硬件原因、单通道复阻抗、声压与温升/固化阈值均仍为 `unknown`。
+
 ## 2026-12-17 — 水耦合带载标定脚本包（`B15/B25/B1_5s`）、HAL 诊断脚本与 `draft.m` 命令本
 
 **已实现。** 为查明高占空比临界跳变故障原文（捕获无弹窗退出时的 Java HAL 报告）、做原版 B 超前/后损伤对照，并用最少发数拟合 $V_{\text{trip}}(D)$ 定律，新增以下文件（原 12 套预设与高功率基线保持未改）：

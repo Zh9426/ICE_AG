@@ -2,6 +2,9 @@
 % 用法：在 MATLAB 编辑器中打开本文件，把光标放到对应章节（%% 0 .. %% 13）按 Ctrl+Enter 分段运行。
 % 注意：所有 SetUpP9_4TSICE_*.m 内部均含 clear all，因此第 0 节通过 addpath 与 diary 持久化环境，
 %       后续各节均不依赖工作区变量，可放心逐节重复或跳节执行。
+% 修订(2026-12-17 v2)：ice_dump_post_run 已修复 MATLAB 枚举转换，现可完整打印 [FAULT_COND]、[FAULT_REPORT]、[HW_EVT] 与 [POST_PROBE]。
+% 快速抓错建议：跑完 %% 0 与 %% 1 后，直接跳到 %% 5 (A24_5s, 1.6->6->7/10 V)、%% 4 (A1_5s, 1.6->15->16/20 V) 或 %% 7 (B15_1s, 1.6->10->11 V)；
+%               若遇某档提前退出，请等待约 2 s 再重载下一节，避免 libVerasonicsHal.dll 复位竞态崩溃。
 
 %% 0. 初始化 Vantage NXT 环境、自动加入脚本路径、开启独立 diary 日志
 % （如实验室 Vantage 安装路径不在 D:\VantageNXT-2.3.2-p2，请先修改下一行）
@@ -54,6 +57,7 @@ diary('off');
 diary(logPath);
 diary on;
 fprintf('[READY] benchRoot=%s\n[LOG] diary -> %s\n', benchRoot, logPath);
+fprintf('[HELPER] ice_dump_post_run -> %s\n', which('ice_dump_post_run'));
 
 
 %% 1. 探头连接状态与编号自检（实验前执行一次）
@@ -69,6 +73,36 @@ VSX;
 %% [通用工具] 若任意一步提前退回命令行，或想手动再查一次故障与状态，可单独运行本节
 ice_dump_post_run;
 if exist('TPC', 'var') && ~isempty(TPC), disp(TPC(1)); end
+
+
+%% [可选恢复与HAL日志检索] 若 MATLAB 崩溃或怀疑系统未留存故障报告，可按需运行本节
+% 1) 若重开 MATLAB 后 VSX 报错硬件被锁定，按 D00115 Rev. D Table 1 可先取消下面一行注释执行解锁（无效时整机断电重启）：
+% unlockHardware;
+% 2) 只读扫描 Vantage 日志目录与系统临时目录中的今日 .log / HAL_log / matlab_crash_dump 文件：
+scanDirs = {fullfile('D:\VantageNXT-2.3.2-p2', 'HardwareTest', 'TestResultLogs'), 'D:\VantageNXT-2.3.2-p2', tempdir};
+if exist('vantageRoot', 'var') && exist(vantageRoot, 'dir')
+    scanDirs{1} = fullfile(vantageRoot, 'HardwareTest', 'TestResultLogs');
+    scanDirs{2} = vantageRoot;
+end
+todayPrefix = datestr(now, 'yyyy-mm-dd');
+for sd = 1:numel(scanDirs)
+    dPath = scanDirs{sd};
+    if ~exist(dPath, 'dir'), continue; end
+    try
+        pats = {'*.log', '*HAL_log*.txt', 'matlab_crash_dump*'};
+        for ip = 1:numel(pats)
+            items = dir(fullfile(dPath, pats{ip}));
+            for ii = 1:numel(items)
+                if ~items(ii).isdir && strcmp(datestr(items(ii).datenum, 'yyyy-mm-dd'), todayPrefix)
+                    fprintf('[LOG_SCAN] %s (%d bytes, %s)\n', ...
+                        fullfile(dPath, items(ii).name), items(ii).bytes, items(ii).date);
+                end
+            end
+        end
+    catch ME_scan
+        fprintf('[LOG_SCAN] skipped %s (%s)\n', dPath, ME_scan.message);
+    end
+end
 
 
 %% 3. 第 1 站：A22_5s (6.5 MHz / 8 cyc / PRI 1000 us / 0.13% / 5 s) — 热身复核
