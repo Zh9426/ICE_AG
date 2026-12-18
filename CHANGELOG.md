@@ -1,5 +1,11 @@
 # 更新与升级公告
 
+## 2026-12-18 — 今日水耦合带载精简直达步骤与 `draft.m` v3（不再逐档爬坡）
+
+**已实现。** 根据 2026-12-17 上下午 8 档实测收敛区间与 Vantage NXT 2.3.2-p2 单会话首次故障抓取约束，新增精简直达指引 [loaded_bench_steps_2026-12-18.md](docs/verasonics/loaded_bench_steps_2026-12-18.md)，并更新 [loaded_bench_draft_2026-12-17.m](verasonics/curing_mode/diagnostics/loaded_bench_draft_2026-12-17.m) 注释为各站“直达稳过 / 直达必触”电压（优先 `%% 6 B1_1s: 16 -> 25 -> 35 V` 查冷机恢复，再用 `%% 4 A1_5s: 10/20 V` 或 `%% 9 B25_1s: 8 V` 抓 `[FAULT_FIRST]`），同步镜像至 U 盘 `I:\ICE_P1_bench_2026-12-17\`。
+
+**已验证与未实现。** 已完成全部 `.m` 脚本 Python 静态审计、U 盘全 31 文件 SHA-256 校验、四基线 SHA-256 核对与 `git diff --cached --check`；本机无 MathWorks 授权，今日直达复测与 `[FAULT_FIRST]` 真实故障抓取待实验室执行，`FaultId`、故障原文与声学/热学/固化阈值仍为 `unknown`。
+
 ## 2026-12-17（续 2）— 下午全 8 档带载归档、`hardwareFault` 实锤与 `Fault.id()/getReports()` 修复
 
 **已验证与归档。** 归档实验室下午全 8 档带载实测日志及两次 MATLAB 崩溃报告至 [results/loaded_bench_2026-12-17/](results/loaded_bench_2026-12-17/README.md)（现场确认两场之间曾断电、B 超前测可清晰看到水杯壁）。实测证实所有提前退出均对应 `faultCondition=hardwareFault, numFaults=1` 且退出后 `POST_PROBE conn1 connected=1`（`B3_1s @ 7 V` 亦抓到 `hwFault=1, batches=0`）；下午 `1 s` B 组呈单调阶梯（`B1 16/17 V -> B15 12/13 V -> B2 7/8 V -> B25 6/7 V -> B3 6/7 V`），但 `B1_1s` 较上午 `35 V` 显著回落，且 `A1_5s`（`0.70%, 5 s`）持续在 `~3.5–3.8 s`（`b14–15`）触发 `6–10 V` 退出。

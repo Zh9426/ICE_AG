@@ -1,3 +1,11 @@
+# 2026-12-18：整理精简直达实验步骤、`draft.m` 直达电压修订与 U 盘同步
+
+- 已完成：
+  1. 依据 `VSX.m`（L1343, L1853, L2604–L2610）核清故障退出后必须重开 `VSX`（`Freeze` 不可重启）系正常安全机制，并结合 2.3.2-p2“每会话仅首次故障可正常构造 `com.vsv.hal.Fault`”约束，整理今日精简直达流程 [loaded_bench_steps_2026-12-18.md](docs/verasonics/loaded_bench_steps_2026-12-18.md)（重点用 `%% 6 B1_1s` 查冷机恢复，再用 `%% 4 A1_5s` 或 `%% 9 B25_1s` 单次直达抓 `[FAULT_FIRST]` 与 `[TPC_BUS]`），同步将 `%% 3`–`%% 10` 注释更新至 [loaded_bench_draft_2026-12-17.m](verasonics/curing_mode/diagnostics/loaded_bench_draft_2026-12-17.m)（v3，未改动可执行代码行）。
+  2. 将更新后的 `draft.m`、最新 `ice_dump_post_run.m`（`Fault.id()/getReports()` 版）与 `今日实验步骤_2026-12-18.md` 同步镜像至 U 盘 `I:\ICE_P1_bench_2026-12-17\`，全包 **31 个文件** 经 SHA-256 逐字节校验零偏差。
+- 实际核验与未执行项：已完成 `draft.m`、`ice_dump_post_run.m`、`ice_check_probe.m` 与 15 套台架预设 Python 静态审计、U 盘全 31 文件 SHA-256 校验、4 份厂商基线 SHA-256 核对及 `git diff --cached --check`。本机无 MathWorks 授权，今日直达复测与新版 `ice_dump_post_run.m` 真机抓取尚未运行；`FaultId`、故障原文、早晚阈值差异与声压/温升/固化阈值仍为 `unknown`。跨电脑 `I:\`、`D:\VantageNXT-2.3.2-p2` 路径可能不可用。
+- 下一步：拷贝 U 盘 `I:\ICE_P1_bench_2026-12-17` 覆盖实验室本地目录，按 `今日实验步骤_2026-12-18.md` 完成冷机复测并带回首个 `[FAULT_FIRST]` 与 `[TPC_BUS]` 日志。
+
 # 2026-12-17（续 2）：下午全 8 档带载实测归档、确认 hardwareFault 与 HAL Fault.id()/getReports() 字节码修复
 
 - 已完成：
