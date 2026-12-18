@@ -1,5 +1,13 @@
 # 更新与升级公告
 
+## 2026-12-18（续）— 带载冷机复测归档与首个真实硬件故障定位（`id=tpc`, `Bus Error bits: 0x013E2000`）
+
+**已验证与归档。** 逐字节归档 2026-12-18 实验室三轮直达带载日志至 [results/loaded_bench_2026-12-18/](results/loaded_bench_2026-12-18/README.md)（`VDAS = 1, simulateMode = 0`，新版 `ice_dump_post_run.m` v3，0 次 MATLAB 崩溃）：
+1. **冷机恢复与直达境界**：`B1_1s`（`2.06%, 1 s`）重新跑通 **`35.00 V`**（`1.018 s, numFaults=0`，B 超前测 `14.66 Hz` 正常）；`A1_5s`（`0.70%, 5 s`）升至 **`20.00 V` 通过**、`25.00 V` 于 Batch 1（`0.254 s`）退出；`B25_1s`（`7.48%, 1 s`）升至 **`8.00 V` 通过**、`9.00 V` 于 Batch 0 同步退出（`hwFault=1`）。
+2. **首个真实故障解码**：`A1_5s @ 25 V` 与 `B25_1s @ 9 V` 均首次抓到完全一致的 **`[FAULT_FIRST] id=tpc | reports=Bus Error bits: 0x013E2000 |`**。经核查 `VantageNXT-2.3.2-p2/System/libVerasonicsHal.dll`（`TpcBrdFaultHandler::handleFault` / `addExtraErrorBits` / `generateEvents`）与 `verasonics-hal.jar`（`TpcReg.class`）：故障板卡确认为 **`tpc`**（排除 `shi` 探头断连误触发）；`TpcReg.errorCause (0x0E)` 仅 bit 13 置位（排除了全部 13 个已知具名故障位）；`0x013E2000` 为读取 `TpcReg.errorExpansion (0x3E)` 的 32 位通信返回字，其有效寄存位为低 16 位 **`0x2000`（bit 13）**。
+
+**尚未实现与口径说明。** 本机未改动 `.m` 脚本；已完成归档日志与四基线 SHA-256 校验及 `git diff --cached --check`。`TpcReg.errorExpansion (0x3E)` bit 13（`0x2000`）的具体硬件子项名称（随包 DLL/JAR/文档均未定义）、跨时段与不同占空比下的阈值漂移根因、单通道复阻抗、声压及温升/固化阈值仍为 `unknown`。
+
 ## 2026-12-18 — 今日水耦合带载精简直达步骤与 `draft.m` v3（不再逐档爬坡）
 
 **已实现。** 根据 2026-12-17 上下午 8 档实测收敛区间与 Vantage NXT 2.3.2-p2 单会话首次故障抓取约束，新增精简直达指引 [loaded_bench_steps_2026-12-18.md](docs/verasonics/loaded_bench_steps_2026-12-18.md)，并更新 [loaded_bench_draft_2026-12-17.m](verasonics/curing_mode/diagnostics/loaded_bench_draft_2026-12-17.m) 注释为各站“直达稳过 / 直达必触”电压（优先 `%% 6 B1_1s: 16 -> 25 -> 35 V` 查冷机恢复，再用 `%% 4 A1_5s: 10/20 V` 或 `%% 9 B25_1s: 8 V` 抓 `[FAULT_FIRST]`），同步镜像至 U 盘 `I:\ICE_P1_bench_2026-12-17\`。

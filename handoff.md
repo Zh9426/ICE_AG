@@ -1,3 +1,17 @@
+# 2026-12-18（续）：归档带载直达复测日志、确认 TPC Bus Error (0x013E2000) 与冷机恢复
+
+- 已完成：
+  1. 逐字节归档 2026-12-18 实验室三轮直达带载实测日志至 [results/loaded_bench_2026-12-18/](results/loaded_bench_2026-12-18/README.md)（`D:\VantageNXT-2.3.2-p2`, `VDAS = 1`, `simulateMode = 0`, 新版 `ice_dump_post_run.m` v3，全程 0 次 MATLAB 崩溃）：
+     - [loaded_bench_formal_20261218_162836.txt](results/loaded_bench_2026-12-18/loaded_bench_formal_20261218_162836.txt)：探头自检 `connected=1, probeId=0x0`；B 超前测正常（`14.66 Hz`）；`B1_1s`（`2.06%, 1 s`）于 `1.60 / 16.00 / 25.00 / 35.00 V` 全部通过（`wall = 1.011–1.021 s`，`numFaults = 0`），证实冷机后恢复至 `35 V`。
+     - [loaded_bench_formal_20261218_163309.txt](results/loaded_bench_2026-12-18/loaded_bench_formal_20261218_163309.txt)：`A1_5s`（`0.70%, 5 s`）`1.60 / 10.00 / 20.00 V` 通过（`5.016–5.028 s`），`25.00 V` 于 Batch 1（`wall = 0.254 s`）触发提前退出并首次抓获真实故障原文：**`[FAULT_FIRST] id=tpc | reports=Bus Error bits: 0x013E2000 |`**（`[TPC_BUS] isVoltageOff=0 | filteredBusV=1.48 V`，`[HW_EVT] errOccurred=0`）。
+     - [loaded_bench_formal_20261218_163636.txt](results/loaded_bench_2026-12-18/loaded_bench_formal_20261218_163636.txt)：新开 MATLAB 后复核 `B25_1s`（`7.48%, 1 s`），`1.60 / 8.00 V` 通过（`1.017 / 1.146 s`），`9.00 V` 于 Batch 0 同步退出（`hwFault=1, batches=0`）并报出完全一致的 **`[FAULT_FIRST] id=tpc | reports=Bus Error bits: 0x013E2000 |`**。
+  2. 完成随包 `VantageNXT-2.3.2-p2/System/libVerasonicsHal.dll`（`TpcBrdFaultHandler::handleFault` / `addExtraErrorBits` / `generateEvents`、`PowerController::getFilteredBusVoltageValue`）与 `verasonics-hal.jar`（`TpcReg.class`）反汇编及位域解码，详见 [results/loaded_bench_2026-12-18/README.md](results/loaded_bench_2026-12-18/README.md)：
+     - 实锤故障源为 **`tpc`（Transmit Power Controller）**，排除 `shi` 探头断连误检及其他板卡；
+     - `TpcReg.errorCause (0x0E)` 仅 bit 13 置位，排除了全部 13 个已知具名故障位（含 `TEMP_HIGH`、`REPLENISH_STAGE`、`12V_LOW`、`SEPIC_VOLTS_HIGH`、`HVMUX`、`RAIL_COLLAPSED`、`PROFILE_OVER_LIMIT` 等）；
+     - `0x013E2000` 为读取 `TpcReg.errorExpansion (0x3E)` 的 32 位通信返回字（`0x01` 帧头 + `0x3E` 寄存器回显 + 低 16 位真实值为 **`0x2000`** / bit 13）；该位在 `libVerasonicsHal.dll` 不会触发 `TpcFaultChangeEventState`（解释 `[HW_EVT] errOccurred=0`），`[TPC_BUS] filteredBusV=1.48–1.50 V` 系 `VSX` 关闭回落待机电平。
+- 实际核验与未执行项：已完成 3 份归档日志与 U 盘 `I:\loaded_bench_formal_20261218_*.txt` SHA-256 逐字节校验、4 份厂商基线文件 SHA-256 校验与 `git diff --cached --check`。本机未修改 `.m` 脚本或 U 盘文件；`F:/xwechat_files/.../2026-10/` 不可访问（硬件依据基于随包 `VantageNXT-2.3.2-p2/Documentation/` `D00115 Rev. D`、`HelpText/TPC.pdf` 及 `System/` 二进制）。`TpcReg.errorExpansion (0x3E)` bit 13（`0x2000`）官方子项名称、`A1_5s`（`25 V`）比 `B1_1s`（`35 V`）更早触发同款 TPC 故障与跨时段阈值漂移机理、单通道复阻抗、声压、温升与固化阈值仍为 `unknown`。跨电脑 `I:\` 与 `D:\VantageNXT-2.3.2-p2` 路径可能不可用。
+- 下一步：确认研究推进方向——（A）扩展 `ice_dump_post_run.m` 读取 `TpcReg` 遥测寄存器并补测 `B1_5s` 与冷/热态 `B1_1s` 对照；（B）按 `D00115 Rev. D` §2 采集 `Version X`、`systemInfo` 与 Verbose `SST` 向 Verasonics Support 核实 `0x3E` bit 13 定义。
+
 # 2026-12-18：整理精简直达实验步骤、`draft.m` 直达电压修订与 U 盘同步
 
 - 已完成：

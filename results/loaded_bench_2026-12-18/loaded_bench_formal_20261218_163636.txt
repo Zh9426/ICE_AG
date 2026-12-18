@@ -1,0 +1,44 @@
+[READY] benchRoot=D:\VantageNXT-2.3.2-p2\XJD\ICE_P1_bench_2026-12-17
+[LOG] diary -> C:\Users\Administrator\Desktop\loaded_bench_formal_20261218_163636.txt
+[HELPER] ice_dump_post_run -> D:\VantageNXT-2.3.2-p2\XJD\ICE_P1_bench_2026-12-17\diagnostics\ice_dump_post_run.m
+[INIT] Verasonics environment ready (D:\VantageNXT-2.3.2-p2)
+[MODE] SetUpP9_4TSICE_B25_6MHz_24cyc_Duty7p5pct_1s saved: simulateMode=1, TPC(1).hv=1.6 V (max 35.0 V), pulses=18200 (20 x 910, loopCnt=19), nominal=1.001 s
+[SAVE] D:\VantageNXT-2.3.2-p2\MatFiles\SetUpP9_4TSICE_B25_6MHz_24cyc_Duty7p5pct_1s.mat
+[NEXT] Run VSX to load this preset in Simulator (do NOT toggle Simulate off unless authorized for hardware).
+VSX status: ID of probe specified by script doesn't match ID of connected probe (InvalidProbeID),
+but Trans.name in script is set to 'custom' or Trans.id is set to minus one so ID mismatch is being ignored.
+VsUpdate status: Setting Receive(1).startDepth to 1 to achieve TX-Rcv timing alignment.
+[MODE] SetUpP9_4TSICE_B25_6MHz_24cyc_Duty7p5pct_1s | simulateMode=0, VDAS=1, TPC(1).hv=1.60 V (max 35.0 V)
+[START] SetUpP9_4TSICE_B25_6MHz_24cyc_Duty7p5pct_1s started | target=18200 pulses (20 batches x 910) | PRI=55 us | nominal=1.001 s
+[PROGRESS] SetUpP9_4TSICE_B25_6MHz_24cyc_Duty7p5pct_1s | pulses=3640/18200 (20.0%) | wall=0.214 s | nominal=0.200 s | hv=1.60 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_B25_6MHz_24cyc_Duty7p5pct_1s | pulses=7280/18200 (40.0%) | wall=0.398 s | nominal=0.400 s | hv=1.60 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_B25_6MHz_24cyc_Duty7p5pct_1s | pulses=10920/18200 (60.0%) | wall=0.607 s | nominal=0.601 s | hv=1.60 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_B25_6MHz_24cyc_Duty7p5pct_1s | pulses=14560/18200 (80.0%) | wall=0.814 s | nominal=0.801 s | hv=1.60 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_B25_6MHz_24cyc_Duty7p5pct_1s | pulses=18200/18200 (100.0%) | wall=1.005 s | nominal=1.001 s | hv=1.60 V | simMode=0 | freeze=0
+[END] SetUpP9_4TSICE_B25_6MHz_24cyc_Duty7p5pct_1s completed | pulses=18200/18200 | wall=1.017 s | nominal=1.001 s | maxHv=1.60 V
+[STOP] Executing SeqControl 'stop' next (VSX Freeze should latch).
+[MODE] SetUpP9_4TSICE_B25_6MHz_24cyc_Duty7p5pct_1s | simulateMode=0, VDAS=1, TPC(1).hv=8.00 V (max 35.0 V)
+[START] SetUpP9_4TSICE_B25_6MHz_24cyc_Duty7p5pct_1s started | target=18200 pulses (20 batches x 910) | PRI=55 us | nominal=1.001 s
+WARNING! "timeToNextAcq" duration too short by 747 usec for event #4.
+[PROGRESS] SetUpP9_4TSICE_B25_6MHz_24cyc_Duty7p5pct_1s | pulses=3640/18200 (20.0%) | wall=0.337 s | nominal=0.200 s | hv=8.00 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_B25_6MHz_24cyc_Duty7p5pct_1s | pulses=7280/18200 (40.0%) | wall=0.544 s | nominal=0.400 s | hv=8.00 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_B25_6MHz_24cyc_Duty7p5pct_1s | pulses=10920/18200 (60.0%) | wall=0.735 s | nominal=0.601 s | hv=8.00 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_B25_6MHz_24cyc_Duty7p5pct_1s | pulses=14560/18200 (80.0%) | wall=0.942 s | nominal=0.801 s | hv=8.00 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_B25_6MHz_24cyc_Duty7p5pct_1s | pulses=18200/18200 (100.0%) | wall=1.134 s | nominal=1.001 s | hv=8.00 V | simMode=0 | freeze=0
+[END] SetUpP9_4TSICE_B25_6MHz_24cyc_Duty7p5pct_1s completed | pulses=18200/18200 | wall=1.146 s | nominal=1.001 s | maxHv=8.00 V
+[STOP] Executing SeqControl 'stop' next (VSX Freeze should latch).
+[MODE] SetUpP9_4TSICE_B25_6MHz_24cyc_Duty7p5pct_1s | simulateMode=0, VDAS=1, TPC(1).hv=9.00 V (max 35.0 V)
+[START] SetUpP9_4TSICE_B25_6MHz_24cyc_Duty7p5pct_1s started | target=18200 pulses (20 batches x 910) | PRI=55 us | nominal=1.001 s
+runAcq sequence rate Hz = 9.02
+Overall software sequence rate Hz = 1.53
+Cleaning up memory allocated.
+[POST] id=SetUpP9_4TSICE_B25_6MHz_24cyc_Duty7p5pct_1s | hwFault=1 | vsExit=1 | endReached=0 | batches=0 | freezeObs=0 | simChg=0 | hv=9.00/35.00 (max 35.0 V) | maxHvObs=9.00 V
+[FAULT_COND] faultCondition=hardwareFault | isNone=0
+[FAULT] numFaults=1
+[FAULT_FIRST] id=tpc | reports=Bus Error bits: 0x013E2000 |
+[FAULT_VF] hasFaults=1 | numFaults=1 | numCached=1
+[FAULT_LAST] id=tpc | reports=Bus Error bits: 0x013E2000 |
+[FAULT_IDX_0] id=tpc | reports=Bus Error bits: 0x013E2000 |
+[TPC_BUS] isVoltageOff=0 | filteredBusV=1.50 V
+[HW_EVT] errOccurred=0 | numErr=0 | warnOccurred=0 | numWarn=0
+[POST_PROBE] conn1 connected=1 | selected=0 | probeId=0 (0x0)

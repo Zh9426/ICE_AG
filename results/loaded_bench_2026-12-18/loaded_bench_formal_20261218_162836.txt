@@ -1,0 +1,76 @@
+[READY] benchRoot=D:\VantageNXT-2.3.2-p2\XJD\ICE_P1_bench_2026-12-17
+[LOG] diary -> C:\Users\Administrator\Desktop\loaded_bench_formal_20261218_162836.txt
+[HELPER] ice_dump_post_run -> D:\VantageNXT-2.3.2-p2\XJD\ICE_P1_bench_2026-12-17\diagnostics\ice_dump_post_run.m
+[PROBE] Connector 1 | connected=1 | selected=0 | probeId=0 (0x0) | name=InvalidProbeID
+[PROBE_HINT] connected: 1=probe attached, 0=open, -1=no disconnect sensing on UTA/adapter.
+VSX status: ID of probe specified by script doesn't match ID of connected probe (InvalidProbeID),
+but Trans.name in script is set to 'custom' or Trans.id is set to minus one so ID mismatch is being ignored.
+VsUpdate status: Setting Receive(1).startDepth to 1 to achieve TX-Rcv timing alignment.
+WARNING! "timeToNextAcq" duration too short by 10357 usec for event #385.
+WARNING! "timeToNextAcq" duration too short by 16870 usec for event #161.
+WARNING! "timeToNextAcq" duration too short by 8322 usec for event #353.
+WARNING! "timeToNextAcq" duration too short by 608 usec for event #385.
+WARNING! "timeToNextAcq" duration too short by 3845 usec for event #433.
+WARNING! "timeToNextAcq" duration too short by 1497 usec for event #305.
+WARNING! "timeToNextAcq" duration too short by 3673 usec for event #113.
+runAcq frame rate Hz = 14.66
+Overall software frame rate Hz = 14.73
+Cleaning up memory allocated.
+Name of .mat file to process: 
+VSX exiting; no .mat file specified.
+[INIT] Verasonics environment ready (D:\VantageNXT-2.3.2-p2)
+[MODE] SetUpP9_4TSICE_B1_6MHz_24cyc_Duty2pct_1s saved: simulateMode=1, TPC(1).hv=1.6 V (max 35.0 V), pulses=5000 (5 x 1000, loopCnt=4), nominal=1.000 s
+[SAVE] D:\VantageNXT-2.3.2-p2\MatFiles\SetUpP9_4TSICE_B1_6MHz_24cyc_Duty2pct_1s.mat
+[NEXT] Run VSX to load this preset in Simulator (do NOT toggle Simulate off unless authorized for hardware).
+VSX status: ID of probe specified by script doesn't match ID of connected probe (InvalidProbeID),
+but Trans.name in script is set to 'custom' or Trans.id is set to minus one so ID mismatch is being ignored.
+VsUpdate status: Setting Receive(1).startDepth to 1 to achieve TX-Rcv timing alignment.
+[MODE] SetUpP9_4TSICE_B1_6MHz_24cyc_Duty2pct_1s | simulateMode=0, VDAS=1, TPC(1).hv=1.60 V (max 35.0 V)
+[START] SetUpP9_4TSICE_B1_6MHz_24cyc_Duty2pct_1s started | target=5000 pulses (5 batches x 1000) | PRI=200 us | nominal=1.000 s
+[PROGRESS] SetUpP9_4TSICE_B1_6MHz_24cyc_Duty2pct_1s | pulses=1000/5000 (20.0%) | wall=0.211 s | nominal=0.200 s | hv=1.60 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_B1_6MHz_24cyc_Duty2pct_1s | pulses=2000/5000 (40.0%) | wall=0.418 s | nominal=0.400 s | hv=1.60 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_B1_6MHz_24cyc_Duty2pct_1s | pulses=3000/5000 (60.0%) | wall=0.609 s | nominal=0.600 s | hv=1.60 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_B1_6MHz_24cyc_Duty2pct_1s | pulses=4000/5000 (80.0%) | wall=0.818 s | nominal=0.800 s | hv=1.60 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_B1_6MHz_24cyc_Duty2pct_1s | pulses=5000/5000 (100.0%) | wall=1.007 s | nominal=1.000 s | hv=1.60 V | simMode=0 | freeze=0
+[END] SetUpP9_4TSICE_B1_6MHz_24cyc_Duty2pct_1s completed | pulses=5000/5000 | wall=1.018 s | nominal=1.000 s | maxHv=1.60 V
+[STOP] Executing SeqControl 'stop' next (VSX Freeze should latch).
+[MODE] SetUpP9_4TSICE_B1_6MHz_24cyc_Duty2pct_1s | simulateMode=0, VDAS=1, TPC(1).hv=16.00 V (max 35.0 V)
+[START] SetUpP9_4TSICE_B1_6MHz_24cyc_Duty2pct_1s started | target=5000 pulses (5 batches x 1000) | PRI=200 us | nominal=1.000 s
+[PROGRESS] SetUpP9_4TSICE_B1_6MHz_24cyc_Duty2pct_1s | pulses=1000/5000 (20.0%) | wall=0.216 s | nominal=0.200 s | hv=16.00 V | simMode=0 | freeze=0
+WARNING! "timeToNextAcq" duration too short by 1030 usec for event #4.
+[PROGRESS] SetUpP9_4TSICE_B1_6MHz_24cyc_Duty2pct_1s | pulses=2000/5000 (40.0%) | wall=0.406 s | nominal=0.400 s | hv=16.00 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_B1_6MHz_24cyc_Duty2pct_1s | pulses=3000/5000 (60.0%) | wall=0.612 s | nominal=0.600 s | hv=16.00 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_B1_6MHz_24cyc_Duty2pct_1s | pulses=4000/5000 (80.0%) | wall=0.806 s | nominal=0.800 s | hv=16.00 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_B1_6MHz_24cyc_Duty2pct_1s | pulses=5000/5000 (100.0%) | wall=1.012 s | nominal=1.000 s | hv=16.00 V | simMode=0 | freeze=0
+[END] SetUpP9_4TSICE_B1_6MHz_24cyc_Duty2pct_1s completed | pulses=5000/5000 | wall=1.021 s | nominal=1.000 s | maxHv=16.00 V
+[STOP] Executing SeqControl 'stop' next (VSX Freeze should latch).
+[MODE] SetUpP9_4TSICE_B1_6MHz_24cyc_Duty2pct_1s | simulateMode=0, VDAS=1, TPC(1).hv=25.00 V (max 35.0 V)
+[START] SetUpP9_4TSICE_B1_6MHz_24cyc_Duty2pct_1s started | target=5000 pulses (5 batches x 1000) | PRI=200 us | nominal=1.000 s
+[PROGRESS] SetUpP9_4TSICE_B1_6MHz_24cyc_Duty2pct_1s | pulses=1000/5000 (20.0%) | wall=0.203 s | nominal=0.200 s | hv=25.00 V | simMode=0 | freeze=0
+WARNING! "timeToNextAcq" duration too short by 870 usec for event #4.
+[PROGRESS] SetUpP9_4TSICE_B1_6MHz_24cyc_Duty2pct_1s | pulses=2000/5000 (40.0%) | wall=0.411 s | nominal=0.400 s | hv=25.00 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_B1_6MHz_24cyc_Duty2pct_1s | pulses=3000/5000 (60.0%) | wall=0.603 s | nominal=0.600 s | hv=25.00 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_B1_6MHz_24cyc_Duty2pct_1s | pulses=4000/5000 (80.0%) | wall=0.812 s | nominal=0.800 s | hv=25.00 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_B1_6MHz_24cyc_Duty2pct_1s | pulses=5000/5000 (100.0%) | wall=1.003 s | nominal=1.000 s | hv=25.00 V | simMode=0 | freeze=0
+[END] SetUpP9_4TSICE_B1_6MHz_24cyc_Duty2pct_1s completed | pulses=5000/5000 | wall=1.011 s | nominal=1.000 s | maxHv=25.00 V
+[STOP] Executing SeqControl 'stop' next (VSX Freeze should latch).
+[MODE] SetUpP9_4TSICE_B1_6MHz_24cyc_Duty2pct_1s | simulateMode=0, VDAS=1, TPC(1).hv=35.00 V (max 35.0 V)
+[START] SetUpP9_4TSICE_B1_6MHz_24cyc_Duty2pct_1s started | target=5000 pulses (5 batches x 1000) | PRI=200 us | nominal=1.000 s
+[PROGRESS] SetUpP9_4TSICE_B1_6MHz_24cyc_Duty2pct_1s | pulses=1000/5000 (20.0%) | wall=0.214 s | nominal=0.200 s | hv=35.00 V | simMode=0 | freeze=0
+WARNING! "timeToNextAcq" duration too short by 938 usec for event #4.
+[PROGRESS] SetUpP9_4TSICE_B1_6MHz_24cyc_Duty2pct_1s | pulses=2000/5000 (40.0%) | wall=0.404 s | nominal=0.400 s | hv=35.00 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_B1_6MHz_24cyc_Duty2pct_1s | pulses=3000/5000 (60.0%) | wall=0.611 s | nominal=0.600 s | hv=35.00 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_B1_6MHz_24cyc_Duty2pct_1s | pulses=4000/5000 (80.0%) | wall=0.801 s | nominal=0.800 s | hv=35.00 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_B1_6MHz_24cyc_Duty2pct_1s | pulses=5000/5000 (100.0%) | wall=1.010 s | nominal=1.000 s | hv=35.00 V | simMode=0 | freeze=0
+[END] SetUpP9_4TSICE_B1_6MHz_24cyc_Duty2pct_1s completed | pulses=5000/5000 | wall=1.018 s | nominal=1.000 s | maxHv=35.00 V
+[STOP] Executing SeqControl 'stop' next (VSX Freeze should latch).
+runAcq sequence rate Hz = 2.84
+Overall software sequence rate Hz = 0.75
+Cleaning up memory allocated.
+[POST] id=SetUpP9_4TSICE_B1_6MHz_24cyc_Duty2pct_1s | hwFault=0 | vsExit=1 | endReached=1 | batches=5 | freezeObs=0 | simChg=0 | hv=35.00/35.00 (max 35.0 V) | maxHvObs=35.00 V
+[FAULT_COND] faultCondition=none | isNone=1
+[FAULT] numFaults=0
+[FAULT_VF] hasFaults=0 | numFaults=0 | numCached=0
+[TPC_BUS] isVoltageOff=0 | filteredBusV=1.48 V
+[HW_EVT] errOccurred=0 | numErr=0 | warnOccurred=0 | numWarn=0
+[POST_PROBE] conn1 connected=1 | selected=0 | probeId=0 (0x0)

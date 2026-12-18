@@ -1,0 +1,101 @@
+[READY] benchRoot=D:\VantageNXT-2.3.2-p2\XJD\ICE_P1_bench_2026-12-17
+[LOG] diary -> C:\Users\Administrator\Desktop\loaded_bench_formal_20261218_163309.txt
+[HELPER] ice_dump_post_run -> D:\VantageNXT-2.3.2-p2\XJD\ICE_P1_bench_2026-12-17\diagnostics\ice_dump_post_run.m
+[INIT] Verasonics environment ready (D:\VantageNXT-2.3.2-p2)
+[MODE] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s saved: simulateMode=1, TPC(1).hv=1.6 V (max 35.0 V), pulses=8500 (20 x 425, loopCnt=19), nominal=5.015 s
+[SAVE] D:\VantageNXT-2.3.2-p2\MatFiles\SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s.mat
+[NEXT] Run VSX to load this preset in Simulator (do NOT toggle Simulate off unless authorized for hardware).
+VSX status: ID of probe specified by script doesn't match ID of connected probe (InvalidProbeID),
+but Trans.name in script is set to 'custom' or Trans.id is set to minus one so ID mismatch is being ignored.
+VsUpdate status: Setting Receive(1).startDepth to 1 to achieve TX-Rcv timing alignment.
+[MODE] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | simulateMode=0, VDAS=1, TPC(1).hv=1.60 V (max 35.0 V)
+[START] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s started | target=8500 pulses (20 batches x 425) | PRI=590 us | nominal=5.015 s
+[PROGRESS] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | pulses=425/8500 (5.0%) | wall=0.265 s | nominal=0.251 s | hv=1.60 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | pulses=850/8500 (10.0%) | wall=0.507 s | nominal=0.501 s | hv=1.60 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | pulses=1275/8500 (15.0%) | wall=0.764 s | nominal=0.752 s | hv=1.60 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | pulses=1700/8500 (20.0%) | wall=1.006 s | nominal=1.003 s | hv=1.60 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | pulses=2125/8500 (25.0%) | wall=1.256 s | nominal=1.254 s | hv=1.60 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | pulses=2550/8500 (30.0%) | wall=1.511 s | nominal=1.504 s | hv=1.60 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | pulses=2975/8500 (35.0%) | wall=1.751 s | nominal=1.755 s | hv=1.60 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | pulses=3400/8500 (40.0%) | wall=2.006 s | nominal=2.006 s | hv=1.60 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | pulses=3825/8500 (45.0%) | wall=2.261 s | nominal=2.257 s | hv=1.60 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | pulses=4250/8500 (50.0%) | wall=2.501 s | nominal=2.507 s | hv=1.60 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | pulses=4675/8500 (55.0%) | wall=2.756 s | nominal=2.758 s | hv=1.60 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | pulses=5100/8500 (60.0%) | wall=3.000 s | nominal=3.009 s | hv=1.60 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | pulses=5525/8500 (65.0%) | wall=3.266 s | nominal=3.260 s | hv=1.60 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | pulses=5950/8500 (70.0%) | wall=3.505 s | nominal=3.510 s | hv=1.60 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | pulses=6375/8500 (75.0%) | wall=3.759 s | nominal=3.761 s | hv=1.60 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | pulses=6800/8500 (80.0%) | wall=4.014 s | nominal=4.012 s | hv=1.60 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | pulses=7225/8500 (85.0%) | wall=4.252 s | nominal=4.263 s | hv=1.60 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | pulses=7650/8500 (90.0%) | wall=4.504 s | nominal=4.513 s | hv=1.60 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | pulses=8075/8500 (95.0%) | wall=4.757 s | nominal=4.764 s | hv=1.60 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | pulses=8500/8500 (100.0%) | wall=5.013 s | nominal=5.015 s | hv=1.60 V | simMode=0 | freeze=0
+[END] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s completed | pulses=8500/8500 | wall=5.024 s | nominal=5.015 s | maxHv=1.60 V
+[STOP] Executing SeqControl 'stop' next (VSX Freeze should latch).
+[MODE] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | simulateMode=0, VDAS=1, TPC(1).hv=10.00 V (max 35.0 V)
+[START] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s started | target=8500 pulses (20 batches x 425) | PRI=590 us | nominal=5.015 s
+[PROGRESS] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | pulses=425/8500 (5.0%) | wall=0.256 s | nominal=0.251 s | hv=10.00 V | simMode=0 | freeze=0
+WARNING! "timeToNextAcq" duration too short by 369 usec for event #4.
+[PROGRESS] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | pulses=850/8500 (10.0%) | wall=0.512 s | nominal=0.501 s | hv=10.00 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | pulses=1275/8500 (15.0%) | wall=0.752 s | nominal=0.752 s | hv=10.00 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | pulses=1700/8500 (20.0%) | wall=1.007 s | nominal=1.003 s | hv=10.00 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | pulses=2125/8500 (25.0%) | wall=1.264 s | nominal=1.254 s | hv=10.00 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | pulses=2550/8500 (30.0%) | wall=1.504 s | nominal=1.504 s | hv=10.00 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | pulses=2975/8500 (35.0%) | wall=1.759 s | nominal=1.755 s | hv=10.00 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | pulses=3400/8500 (40.0%) | wall=2.016 s | nominal=2.006 s | hv=10.00 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | pulses=3825/8500 (45.0%) | wall=2.256 s | nominal=2.257 s | hv=10.00 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | pulses=4250/8500 (50.0%) | wall=2.511 s | nominal=2.507 s | hv=10.00 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | pulses=4675/8500 (55.0%) | wall=2.766 s | nominal=2.758 s | hv=10.00 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | pulses=5100/8500 (60.0%) | wall=3.004 s | nominal=3.009 s | hv=10.00 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | pulses=5525/8500 (65.0%) | wall=3.260 s | nominal=3.260 s | hv=10.00 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | pulses=5950/8500 (70.0%) | wall=3.516 s | nominal=3.510 s | hv=10.00 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | pulses=6375/8500 (75.0%) | wall=3.756 s | nominal=3.761 s | hv=10.00 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | pulses=6800/8500 (80.0%) | wall=4.012 s | nominal=4.012 s | hv=10.00 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | pulses=7225/8500 (85.0%) | wall=4.267 s | nominal=4.263 s | hv=10.00 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | pulses=7650/8500 (90.0%) | wall=4.508 s | nominal=4.513 s | hv=10.00 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | pulses=8075/8500 (95.0%) | wall=4.764 s | nominal=4.764 s | hv=10.00 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | pulses=8500/8500 (100.0%) | wall=5.020 s | nominal=5.015 s | hv=10.00 V | simMode=0 | freeze=0
+[END] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s completed | pulses=8500/8500 | wall=5.028 s | nominal=5.015 s | maxHv=10.00 V
+[STOP] Executing SeqControl 'stop' next (VSX Freeze should latch).
+[MODE] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | simulateMode=0, VDAS=1, TPC(1).hv=20.00 V (max 35.0 V)
+[START] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s started | target=8500 pulses (20 batches x 425) | PRI=590 us | nominal=5.015 s
+[PROGRESS] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | pulses=425/8500 (5.0%) | wall=0.252 s | nominal=0.251 s | hv=20.00 V | simMode=0 | freeze=0
+WARNING! "timeToNextAcq" duration too short by 530 usec for event #4.
+[PROGRESS] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | pulses=850/8500 (10.0%) | wall=0.507 s | nominal=0.501 s | hv=20.00 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | pulses=1275/8500 (15.0%) | wall=0.762 s | nominal=0.752 s | hv=20.00 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | pulses=1700/8500 (20.0%) | wall=1.018 s | nominal=1.003 s | hv=20.00 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | pulses=2125/8500 (25.0%) | wall=1.258 s | nominal=1.254 s | hv=20.00 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | pulses=2550/8500 (30.0%) | wall=1.513 s | nominal=1.504 s | hv=20.00 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | pulses=2975/8500 (35.0%) | wall=1.769 s | nominal=1.755 s | hv=20.00 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | pulses=3400/8500 (40.0%) | wall=2.007 s | nominal=2.006 s | hv=20.00 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | pulses=3825/8500 (45.0%) | wall=2.264 s | nominal=2.257 s | hv=20.00 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | pulses=4250/8500 (50.0%) | wall=2.504 s | nominal=2.507 s | hv=20.00 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | pulses=4675/8500 (55.0%) | wall=2.760 s | nominal=2.758 s | hv=20.00 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | pulses=5100/8500 (60.0%) | wall=3.014 s | nominal=3.009 s | hv=20.00 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | pulses=5525/8500 (65.0%) | wall=3.254 s | nominal=3.260 s | hv=20.00 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | pulses=5950/8500 (70.0%) | wall=3.510 s | nominal=3.510 s | hv=20.00 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | pulses=6375/8500 (75.0%) | wall=3.765 s | nominal=3.761 s | hv=20.00 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | pulses=6800/8500 (80.0%) | wall=4.017 s | nominal=4.012 s | hv=20.00 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | pulses=7225/8500 (85.0%) | wall=4.258 s | nominal=4.263 s | hv=20.00 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | pulses=7650/8500 (90.0%) | wall=4.512 s | nominal=4.513 s | hv=20.00 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | pulses=8075/8500 (95.0%) | wall=4.769 s | nominal=4.764 s | hv=20.00 V | simMode=0 | freeze=0
+[PROGRESS] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | pulses=8500/8500 (100.0%) | wall=5.008 s | nominal=5.015 s | hv=20.00 V | simMode=0 | freeze=0
+[END] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s completed | pulses=8500/8500 | wall=5.016 s | nominal=5.015 s | maxHv=20.00 V
+[STOP] Executing SeqControl 'stop' next (VSX Freeze should latch).
+[MODE] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | simulateMode=0, VDAS=1, TPC(1).hv=25.00 V (max 35.0 V)
+[START] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s started | target=8500 pulses (20 batches x 425) | PRI=590 us | nominal=5.015 s
+[PROGRESS] SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | pulses=425/8500 (5.0%) | wall=0.254 s | nominal=0.251 s | hv=25.00 V | simMode=0 | freeze=0
+WARNING! "timeToNextAcq" duration too short by 223 usec for event #4.
+runAcq sequence rate Hz = 4.34
+Overall software sequence rate Hz = 0.64
+Cleaning up memory allocated.
+[POST] id=SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s | hwFault=0 | vsExit=1 | endReached=0 | batches=1 | freezeObs=0 | simChg=0 | hv=25.00/35.00 (max 35.0 V) | maxHvObs=25.00 V
+[FAULT_COND] faultCondition=hardwareFault | isNone=0
+[FAULT] numFaults=1
+[FAULT_FIRST] id=tpc | reports=Bus Error bits: 0x013E2000 |
+[FAULT_VF] hasFaults=1 | numFaults=1 | numCached=1
+[FAULT_LAST] id=tpc | reports=Bus Error bits: 0x013E2000 |
+[FAULT_IDX_0] id=tpc | reports=Bus Error bits: 0x013E2000 |
+[TPC_BUS] isVoltageOff=0 | filteredBusV=1.48 V
+[HW_EVT] errOccurred=0 | numErr=0 | warnOccurred=0 | numWarn=0
+[POST_PROBE] conn1 connected=1 | selected=0 | probeId=0 (0x0)
