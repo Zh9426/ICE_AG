@@ -1,3 +1,12 @@
+# 2026-12-18（续 2）：接入只读 TPC 功率/母线电压实时遥测、更新 `draft.m` v4 与最高可用驱动标定规程
+
+- 已完成：
+  1. 新增只读 HAL 遥测函数 [ice_read_tpc_telemetry.m](verasonics/curing_mode/diagnostics/ice_read_tpc_telemetry.m)（通过 `com.vsv.hal.Memory.peekReg(BrdId.tpc, offset)` 与 `PowerController.filteredBusVoltageValue(false)` 读取 `tpcPowerMonitor/Limit` `0x32/0x33`、`oemPowerMonitor/Limit` `0x30/0x31`、`txBusVoltage` `0x76`、`txBusReplenishStageCurrent` `0x78`、温度 `0x10/0x12`、12 V 轨 `0x70/0x71` 及状态/错误位 `0x02/0x0E/0x3E/0x4E`）。
+  2. 升级 [ice_dump_post_run.m](verasonics/curing_mode/diagnostics/ice_dump_post_run.m)（v4，保持 `[POST]` 与 `[FAULT_FIRST]` 优先级，新增 `[TPC_PEAK]` 与 `[TPC_REG]` 全寄存器快照）以及 `verasonics/curing_mode/bench_presets/{short_check,expose_60s}/` 全部 **15 套台架预设** 的外部回调函数（仅替换 `%% **** External preset progress callback functions ****` 起至文末，前 192 行物理发射参数与安全默认 `simulateMode = 1`、`1.6 V`、`% VSX;` 逐字节不变），在 `simulateMode = 0` 下实时打印 `[TPC_INIT]`、`[PROGRESS] busV/tpcPwr/oemPwr/txV/replI` 与 `[TPC_END]`。
+  3. 升级 [loaded_bench_draft_2026-12-17.m](verasonics/curing_mode/diagnostics/loaded_bench_draft_2026-12-17.m) 至 v4（增加 `ice_read_tpc_telemetry` 检查、小步升压指导及 `%% 11A B1_60s` / `%% 11B A1_60s` / `%% 11C B2_60s` 三节 60 s 验证节），新增 [loaded_bench_power_calibration_2026-12-18.md](docs/verasonics/loaded_bench_power_calibration_2026-12-18.md) 并更新 [bench_presets/README.md](verasonics/curing_mode/bench_presets/README.md)；完整镜像同步至 U 盘 `I:\ICE_P1_bench_2026-12-17\`。
+- 实际核验与未执行项：已完成全 15 套预设前 192 行零改动核对、全 `.m` 脚本 Python 定界符/块关键字/安全默认值静态审计、U 盘全 33 文件 SHA-256 逐字节校验（`MISMATCHES=0`）、4 份厂商基线 SHA-256 核对及 `git diff --cached --check`。本机无 MathWorks 授权，**未运行 MATLAB `checkcode` 与实验室真机遥测**；`tpcPowerMonitor/Limit` 等 FPGA 原始整数寄存器的绝对瓦特换算系数、`TpcReg.errorExpansion (0x3E)` bit 13 名称、`B1_5s` 与 `60 s` 稳定极限、单通道复阻抗、声压、温升与固化阈值仍为 `unknown`。跨电脑 `I:\`、`D:\VantageNXT-2.3.2-p2` 路径可能不可用；本机 F 盘手册目录不可访问。
+- 下一步：拷贝 U 盘 `I:\ICE_P1_bench_2026-12-17` 覆盖实验室本地目录，按 `下次实验步骤_功率与最高驱动标定_2026-12-18.md` 以小步升压完成三频负载对比、`B1_5s` 与优胜档 `60 s` 遥测标定，带回日志以定量选出 Profile 1 最高可用打印/固化驱动参数。
+
 # 2026-12-18（续）：归档带载直达复测日志、确认 TPC Bus Error (0x013E2000) 与冷机恢复
 
 - 已完成：

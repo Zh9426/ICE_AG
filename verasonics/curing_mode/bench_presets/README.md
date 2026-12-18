@@ -1,6 +1,8 @@
 # ICE 全 64 元 Profile 1 台架驱动总表（短时首测 + 60 s 照射分组）
 
-本目录基于未修改原基线 `../SetUpP9_4TSICE_All64_HighPower_P1.m`，最初将 **6 组核心参数（基线 A1、通带内频段对比 A22 / A24、高占空比阶梯 B1 / B2 / B3）** 拆分为两个子目录（共 12 套标准驱动），并在 2026-12-17 依据水耦合带载校准需要新增 **3 套细化标定档（`B15_1s`、`B25_1s`、`B1_5s`）** 置于 `short_check/`（现共 15 套，输出各自独立的 `MatFiles/<ScriptName>.mat` 互不覆盖；带载实验配套命令本与记录表见 [loaded_bench_protocol_2026-12-17.md](../../docs/verasonics/loaded_bench_protocol_2026-12-17.md)）：
+本目录基于未修改原基线 `../SetUpP9_4TSICE_All64_HighPower_P1.m`，最初将 **6 组核心参数（基线 A1、通带内频段对比 A22 / A24、高占空比阶梯 B1 / B2 / B3）** 拆分为两个子目录（共 12 套标准驱动），并在 2026-12-17 依据水耦合带载校准需要新增 **3 套细化标定档（`B15_1s`、`B25_1s`、`B1_5s`）** 置于 `short_check/`（现共 15 套，输出各自独立的 `MatFiles/<ScriptName>.mat` 互不覆盖；带载实验命令本与首轮记录表见 [loaded_bench_protocol_2026-12-17.md](../../docs/verasonics/loaded_bench_protocol_2026-12-17.md)，2026-12-18 功率遥测与最高驱动标定规程见 [loaded_bench_power_calibration_2026-12-18.md](../../docs/verasonics/loaded_bench_power_calibration_2026-12-18.md)）：
+
+> **2026-12-18 遥测升级**：全部 15 套预设已更新外部回调函数，在实机（`simulateMode = 0`）运行时通过只读辅助函数 [ice_read_tpc_telemetry.m](../diagnostics/ice_read_tpc_telemetry.m) 自动打印 `[TPC_INIT]`、`[PROGRESS]` 实时 `busV` / `tpcPwr` / `oemPwr` / `replI` 及 `[TPC_END]` 峰值摘要（离线 Simulator 模式保持零开销，全部物理发射参数与安全默认值 `simulateMode = 1`、`1.6 V`、`% VSX;` 不变）。
 
 - `short_check/`：**短时首测与标定组**（A 组 `5 s`、B 组 `1 s` 及 `B1_5s` 过渡档），用于 Simulator 检查、空载时序核对、水耦合初测、临界跳闸标定与测温。
 - `expose_60s/`：**60 s 照射组**（全部 `60 s` 自动 `stop`），仅在对应 `short_check/` 档位确认无 `TPC error` 且探头温升可控后启用。

@@ -45,6 +45,22 @@ function ice_dump_post_run()
     fprintf('[POST] id=%s | hwFault=%d | vsExit=%d | endReached=%d | batches=%d | freezeObs=%d | simChg=%d | hv=%.2f/%.2f (max %.1f V) | maxHvObs=%.2f V\n', ...
         pid, hwFault, vExit, endR, bCnt, frzObs, simChg, hvNow, hvLim, hvMax, maxHv);
 
+    if hasState && isfield(st, 'tpcTelemetryOk') && st.tpcTelemetryOk
+        tpcPct = NaN;
+        if isfield(st, 'tpcPwrLimRaw') && ~isnan(st.tpcPwrLimRaw) && st.tpcPwrLimRaw > 0 && ~isnan(st.maxTpcPwrRaw)
+            tpcPct = 100.0 * st.maxTpcPwrRaw / st.tpcPwrLimRaw;
+        end
+        oemPct = NaN;
+        if isfield(st, 'oemPwrLimRaw') && ~isnan(st.oemPwrLimRaw) && st.oemPwrLimRaw > 0 && ~isnan(st.maxOemPwrRaw)
+            oemPct = 100.0 * st.maxOemPwrRaw / st.oemPwrLimRaw;
+        end
+        fprintf('[TPC_PEAK] samples=%d | busV=[%.2f, %.2f] V (last=%.2f V) | maxTpcPwr=%.0f/%.0f (%.1f%%) | maxOemPwr=%.0f/%.0f (%.1f%%) | maxReplI=%.0f | startTempRaw=(%.0f,%.0f)\n', ...
+            st.busSamples, st.minBusV, st.maxBusV, st.lastBusV, ...
+            st.maxTpcPwrRaw, st.tpcPwrLimRaw, tpcPct, ...
+            st.maxOemPwrRaw, st.oemPwrLimRaw, oemPct, ...
+            st.maxReplCurrRaw, st.startSepicTempRaw, st.startSubTempRaw);
+    end
+
     try
         fc = com.verasonics.hal.hardware.Hardware.getFaultCondition();
         fcStr = localToChar(fc);
@@ -114,6 +130,23 @@ function ice_dump_post_run()
         end
     catch ME
         fprintf('[TPC_BUS] unavailable (%s)\n', localToChar(ME.message));
+    end
+
+    if exist('ice_read_tpc_telemetry', 'file') == 2
+        try
+            tr = ice_read_tpc_telemetry('full');
+            if tr.ok
+                fprintf('[TPC_REG] status=%s profCtrl=%s | tpcPwr=%.0f/%.0f oemPwr=%.0f/%.0f | txV=%.0f setWrap=%.0f p1Set=%.0f p1Lim=%.0f | repl(I=%.0f,d=%.0f) | sys12(I=%.0f,V=%.0f) | temp(sepic=%.0f,sub=%.0f) | err(cause=%s,exp=%s,mux=%s)\n', ...
+                    localHex16(tr.tpcStatusRaw), localHex16(tr.profCtrlRaw), ...
+                    tr.tpcPwrRaw, tr.tpcPwrLimRaw, tr.oemPwrRaw, tr.oemPwrLimRaw, ...
+                    tr.txBusAdcRaw, tr.setWrapRaw, tr.p1SetVRaw, tr.p1LimVRaw, ...
+                    tr.replCurrRaw, tr.replDeltaRaw, tr.sys12ICurrRaw, tr.sys12VInRaw, ...
+                    tr.sepicTempRaw, tr.subTempRaw, ...
+                    localHex16(tr.errCauseRaw), localHex16(tr.errExpRaw), localHex16(tr.hvMuxErrRaw));
+            end
+        catch ME_tr
+            fprintf('[TPC_REG] unavailable (%s)\n', localToChar(ME_tr.message));
+        end
     end
 
     try
@@ -210,4 +243,13 @@ function localDumpFaultObj(tag, fObj)
         repStr = localToChar(fObj);
     end
     fprintf('[%s] id=%s | reports=%s\n', tag, idStr, repStr);
+end
+
+function hexStr = localHex16(val)
+% localHex16  Format a scalar register reading as 16-bit hex, or 'N/A' when NaN.
+    if isempty(val) || isnan(val)
+        hexStr = 'N/A';
+    else
+        hexStr = sprintf('0x%04X', bitand(round(val), 65535));
+    end
 end

@@ -209,12 +209,42 @@ function presetOnStart(varargin)
                    'simModeInitial', simMode, ...
                    'simModeChanged', false, ...
                    'maxHvObserved', hv, ...
-                   'endReached', false);
+                   'endReached', false, ...
+                   'tpcTelemetryOk', false, ...
+                   'busSamples', 0, ...
+                   'minBusV', NaN, ...
+                   'maxBusV', NaN, ...
+                   'lastBusV', NaN, ...
+                   'tpcPwrLimRaw', NaN, ...
+                   'oemPwrLimRaw', NaN, ...
+                   'maxTpcPwrRaw', NaN, ...
+                   'maxOemPwrRaw', NaN, ...
+                   'maxReplCurrRaw', NaN, ...
+                   'startSepicTempRaw', NaN, ...
+                   'startSubTempRaw', NaN);
     assignin('base', 'icePresetState', state);
     fprintf('[MODE] %s | simulateMode=%d, VDAS=%d, TPC(1).hv=%.2f V (max %.1f V)\n', ...
         P.presetId, simMode, vdasFlag, hv, evalin('base', 'TPC(1).maxHighVoltage'));
     fprintf('[START] %s started | target=%d pulses (%d batches x %d) | PRI=%d us | nominal=%.3f s\n', ...
         P.presetId, P.numPulses, P.numBatches, P.batchPulses, P.priUs, P.nominalDurationS);
+    if simMode == 0 && exist('ice_read_tpc_telemetry', 'file') == 2
+        try
+            tel0 = ice_read_tpc_telemetry('full');
+            if tel0.ok
+                state.tpcPwrLimRaw = tel0.tpcPwrLimRaw;
+                state.oemPwrLimRaw = tel0.oemPwrLimRaw;
+                state.startSepicTempRaw = tel0.sepicTempRaw;
+                state.startSubTempRaw = tel0.subTempRaw;
+                assignin('base', 'icePresetState', state);
+                fprintf('[TPC_INIT] busV=%.2f V (vOff=%.0f) | tpcPwr=%.0f/%.0f (%.1f%%) | oemPwr=%.0f/%.0f (%.1f%%) | p1Set=%.0f p1Lim=%.0f | tempRaw(sepic=%.0f,sub=%.0f) | err=(%s,%s)\n', ...
+                    tel0.busV, tel0.vOff, tel0.tpcPwrRaw, tel0.tpcPwrLimRaw, tel0.tpcPwrPct, ...
+                    tel0.oemPwrRaw, tel0.oemPwrLimRaw, tel0.oemPwrPct, ...
+                    tel0.p1SetVRaw, tel0.p1LimVRaw, tel0.sepicTempRaw, tel0.subTempRaw, ...
+                    localHex16Val(tel0.errCauseRaw), localHex16Val(tel0.errExpRaw));
+            end
+        catch
+        end
+    end
 end
 
 function presetOnBatch(varargin)
@@ -244,13 +274,39 @@ function presetOnBatch(varargin)
     if shouldPrint
         state.lastReportWallS = wallS;
     end
+    tpcSuffix = '';
+    if shouldPrint && simMode == 0 && exist('ice_read_tpc_telemetry', 'file') == 2
+        try
+            tel = ice_read_tpc_telemetry('fast');
+            if tel.ok
+                state.tpcTelemetryOk = true;
+                state.busSamples = state.busSamples + 1;
+                state.lastBusV = tel.busV;
+                state.minBusV = localMinVal(state.minBusV, tel.busV);
+                state.maxBusV = localMaxVal(state.maxBusV, tel.busV);
+                state.maxTpcPwrRaw = localMaxVal(state.maxTpcPwrRaw, tel.tpcPwrRaw);
+                state.maxOemPwrRaw = localMaxVal(state.maxOemPwrRaw, tel.oemPwrRaw);
+                state.maxReplCurrRaw = localMaxVal(state.maxReplCurrRaw, tel.replCurrRaw);
+                if ~isnan(state.tpcPwrLimRaw) && state.tpcPwrLimRaw > 0
+                    tpcSuffix = sprintf(' | busV=%.2f V | tpcPwr=%.0f/%.0f (%.1f%%) | oemPwr=%.0f/%.0f | txV=%.0f | replI=%.0f', ...
+                        tel.busV, tel.tpcPwrRaw, state.tpcPwrLimRaw, ...
+                        100.0 * tel.tpcPwrRaw / state.tpcPwrLimRaw, ...
+                        tel.oemPwrRaw, state.oemPwrLimRaw, tel.txBusAdcRaw, tel.replCurrRaw);
+                else
+                    tpcSuffix = sprintf(' | busV=%.2f V | tpcPwr=%.0f | oemPwr=%.0f | txV=%.0f | replI=%.0f', ...
+                        tel.busV, tel.tpcPwrRaw, tel.oemPwrRaw, tel.txBusAdcRaw, tel.replCurrRaw);
+                end
+            end
+        catch
+        end
+    end
     assignin('base', 'icePresetState', state);
     if shouldPrint
         cumPulses = state.batchCount * P.batchPulses;
         pct = 100.0 * cumPulses / P.numPulses;
         nomS = (cumPulses * P.priUs) / 1e6;
-        fprintf('[PROGRESS] %s | pulses=%d/%d (%.1f%%) | wall=%.3f s | nominal=%.3f s | hv=%.2f V | simMode=%d | freeze=%d\n', ...
-            P.presetId, cumPulses, P.numPulses, pct, wallS, nomS, hv, simMode, frz);
+        fprintf('[PROGRESS] %s | pulses=%d/%d (%.1f%%) | wall=%.3f s | nominal=%.3f s | hv=%.2f V | simMode=%d | freeze=%d%s\n', ...
+            P.presetId, cumPulses, P.numPulses, pct, wallS, nomS, hv, simMode, frz, tpcSuffix);
     end
 end
 
@@ -264,5 +320,49 @@ function presetOnEnd(varargin)
     cumPulses = state.batchCount * P.batchPulses;
     fprintf('[END] %s completed | pulses=%d/%d | wall=%.3f s | nominal=%.3f s | maxHv=%.2f V\n', ...
         P.presetId, cumPulses, P.numPulses, wallS, P.nominalDurationS, state.maxHvObserved);
+    simMode = evalin('base', 'Resource.Parameters.simulateMode');
+    if simMode == 0 && exist('ice_read_tpc_telemetry', 'file') == 2
+        try
+            telE = ice_read_tpc_telemetry('full');
+            if telE.ok
+                fprintf('[TPC_END] busV_end=%.2f V (min=%.2f, max=%.2f) | peakTpcPwr=%.0f/%.0f | peakOemPwr=%.0f/%.0f | peakReplI=%.0f | tempRaw(sepic=%.0f->%.0f,sub=%.0f->%.0f)\n', ...
+                    telE.busV, state.minBusV, state.maxBusV, ...
+                    state.maxTpcPwrRaw, state.tpcPwrLimRaw, ...
+                    state.maxOemPwrRaw, state.oemPwrLimRaw, ...
+                    state.maxReplCurrRaw, ...
+                    state.startSepicTempRaw, telE.sepicTempRaw, ...
+                    state.startSubTempRaw, telE.subTempRaw);
+            end
+        catch
+        end
+    end
     fprintf('[STOP] Executing SeqControl ''stop'' next (VSX Freeze should latch).\n');
+end
+
+function out = localMinVal(prev, cur)
+    if isnan(cur)
+        out = prev;
+    elseif isnan(prev)
+        out = cur;
+    else
+        out = min(prev, cur);
+    end
+end
+
+function out = localMaxVal(prev, cur)
+    if isnan(cur)
+        out = prev;
+    elseif isnan(prev)
+        out = cur;
+    else
+        out = max(prev, cur);
+    end
+end
+
+function hexStr = localHex16Val(val)
+    if isempty(val) || isnan(val)
+        hexStr = 'N/A';
+    else
+        hexStr = sprintf('0x%04X', bitand(round(val), 65535));
+    end
 end

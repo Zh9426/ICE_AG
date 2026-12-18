@@ -1,5 +1,14 @@
 # 更新与升级公告
 
+## 2026-12-18（续 2）— TPC 功率/母线电压只读实时遥测升级、`draft.m` v4 与最高驱动标定规程
+
+**已实现。** 为查明 `0x013E2000` 属于平均功率上限还是母线掉压并一次性采集定型最高可用打印驱动所需的全部供电边界数据：
+1. 新增只读遥测辅助函数 [ice_read_tpc_telemetry.m](verasonics/curing_mode/diagnostics/ice_read_tpc_telemetry.m)（调用 `Memory.peekReg(BrdId.tpc, offset)` 与 `PowerController.filteredBusVoltageValue` 读取 `0x30–0x33` 功率监测/上限、`0x76` 母线 ADC、`0x78` 补电电流、`0x10/0x12` 温度及 `0x0E/0x3E` 错误状态）。
+2. 升级 [ice_dump_post_run.m](verasonics/curing_mode/diagnostics/ice_dump_post_run.m)（v4，新增 `[TPC_PEAK]` 与 `[TPC_REG]`）及全部 15 套 [bench_presets/](verasonics/curing_mode/bench_presets/README.md) 外部回调函数，在 `simulateMode = 0` 运行期间输出 `[TPC_INIT]`、`[PROGRESS] busV/tpcPwr/oemPwr/txV/replI` 与 `[TPC_END]`（各预设前 192 行物理发射参数与安全默认 `simulateMode = 1`、`1.6 V`、`% VSX;` 完全不变）。
+3. 升级 [loaded_bench_draft_2026-12-17.m](verasonics/curing_mode/diagnostics/loaded_bench_draft_2026-12-17.m) 至 v4（增加小步升压指导与 `%% 11A–11C` `60 s` 验证节），新增 [loaded_bench_power_calibration_2026-12-18.md](docs/verasonics/loaded_bench_power_calibration_2026-12-18.md)，并镜像同步至 U 盘 `I:\ICE_P1_bench_2026-12-17\`。
+
+**已验证与未实现。** 已完成 15 套预设前 192 行零改动核对、全 `.m` 脚本 Python 静态定界符/块关键字/安全默认值审计、U 盘全 33 文件 SHA-256 校验、四基线 SHA-256 核对与 `git diff --cached --check`。因无本地 MathWorks 授权，尚未跑 MATLAB `checkcode` 与实验室真机遥测；原始功率/温度寄存器绝对换算、`B1_5s` 与 `60 s` 实测上限、声压、温升与固化阈值仍为 `unknown`。
+
 ## 2026-12-18（续）— 带载冷机复测归档与首个真实硬件故障定位（`id=tpc`, `Bus Error bits: 0x013E2000`）
 
 **已验证与归档。** 逐字节归档 2026-12-18 实验室三轮直达带载日志至 [results/loaded_bench_2026-12-18/](results/loaded_bench_2026-12-18/README.md)（`VDAS = 1, simulateMode = 0`，新版 `ice_dump_post_run.m` v3，0 次 MATLAB 崩溃）：

@@ -1,13 +1,12 @@
-%% ICE-Sonocuring 水耦合带载精简直达测试命令本 (2026-12-18 修订 v3)
+%% ICE-Sonocuring 水耦合带载功率遥测与最高驱动标定命令本 (2026-12-18 修订 v4)
 % 用法：在 MATLAB 编辑器中打开本文件，把光标放到对应章节（%% 0 .. %% 13）按 Ctrl+Enter 分段运行。
 % 注意：所有 SetUpP9_4TSICE_*.m 内部均含 clear all，因此第 0 节通过 addpath 与 diary 持久化环境，
 %       后续各节均不依赖工作区变量，可放心逐节重复或跳节执行。
-% 修订(2026-12-18 v3)：ice_dump_post_run 已改用字节码核实方法 Fault.id()/getReports() 并增补 [FAULT_VF]/[TPC_BUS]；
-%                     各站注释已改为“直达稳过 / 直达必触”电压，不再从 1.6 -> 5 -> 10 逐档爬坡。
-% 今日优先两步：%% 0 -> %% 1 -> %% 2(前测B超) -> 第1步 %% 6(B1_1s: 1.6->16->25->35 V) ->
-%               第2步 %% 4(A1_5s: 1.6->10->20 V) 或 %% 9(B25_1s: 1.6->8 V)。
-% 重要提示(2.3.2-p2 约束)：为抓全 [FAULT_FIRST]，每个 MATLAB 会话只故意触发 1 次故障；
-%                          若需抓另一档位的故障原文，请关闭并重开 MATLAB 后跑 %% 0 再测目标节，避免 JNI NPE 与 HAL 崩溃。
+% 修订(2026-12-18 v4)：接入只读 TPC 实时遥测（[TPC_INIT] / [PROGRESS] tpcPwr & busV / [TPC_END] / [TPC_REG]），
+%                     采用“小步升压（单步 <= 5~8 V）+ 看 tpcPwr 接近 85~90% 上限或 busV 掉压即止”，
+%                     规避大跨度拉升的第 1 批电容充电浪涌误跳闸，并新增 %% 11A/11B/11C 60 s 耐受验证节。
+% 重要提示(2.3.2-p2 约束)：若某次测试仍意外触发 hardwareFault，该会话已记录 1 次故障；
+%                          如需继续或再抓故障原文，请关闭并重开 MATLAB 后跑 %% 0 再测，避免 JNI NPE 与 HAL 崩溃。
 
 %% 0. 初始化 Vantage NXT 环境、自动加入脚本路径、开启独立 diary 日志
 % （如实验室 Vantage 安装路径不在 D:\VantageNXT-2.3.2-p2，请先修改下一行）
@@ -61,6 +60,7 @@ diary(logPath);
 diary on;
 fprintf('[READY] benchRoot=%s\n[LOG] diary -> %s\n', benchRoot, logPath);
 fprintf('[HELPER] ice_dump_post_run -> %s\n', which('ice_dump_post_run'));
+fprintf('[HELPER] ice_read_tpc_telemetry -> %s\n', which('ice_read_tpc_telemetry'));
 
 
 %% 1. 探头连接状态与编号自检（实验前执行一次）
@@ -76,6 +76,7 @@ VSX;
 %% [通用工具] 若任意一步提前退回命令行，或想手动再查一次故障与状态，可单独运行本节
 ice_dump_post_run;
 if exist('TPC', 'var') && ~isempty(TPC), disp(TPC(1)); end
+if exist('ice_read_tpc_telemetry', 'file') == 2, disp(ice_read_tpc_telemetry('full')); end
 
 
 %% [可选恢复与HAL日志检索] 若 MATLAB 崩溃或怀疑系统未留存故障报告，可按需运行本节
@@ -108,8 +109,8 @@ for sd = 1:numel(scanDirs)
 end
 
 
-%% 3. 第 1 站：A22_5s (6.5 MHz / 8 cyc / PRI 1000 us / 0.13% / 5 s) — 热身复核
-% 直达 35 V（昨日上午/下午两轮均稳过 35 V，今日可跳过，如需热身则 1.6 跑完后直接 Freeze 拉到 35 V）
+%% 3. 第 1 站：A22_5s (6.5 MHz / 8 cyc / PRI 1000 us / 0.13% / 5 s) — 6.5 MHz 基线与功率标定
+% 小步升压（单步<=10 V）：1.6 -> 15 -> 25 -> 35 V，记录 6.5 MHz 下的 tpcPwr/oemPwr/busV 基线
 SetUpP9_4TSICE_A22_6p5MHz_8cyc_1000us_5s;
 Resource.Parameters.simulateMode = 0;
 save(filename);
@@ -117,8 +118,8 @@ VSX;
 ice_dump_post_run;
 
 
-%% 4. 第 2 站：A1_5s (6.0 MHz / 24 cyc / PRI 590 us / 0.70% / 5 s) — 核心抓错与恢复对照
-% 直达电压：1.6 V 后在 Freeze 态直拉 10 V（若过再直拉 20 V 必触，抓 5 s 累积故障）；仅复核稳过时直拉 5 V（昨日 6-10 V 在 b14-15 退出）
+%% 4. 第 2 站：A1_5s (6.0 MHz / 24 cyc / PRI 590 us / 0.70% / 5 s) — 6.0 MHz 低占空比小步升压
+% 小步升压避开浪涌：1.6 -> 10 -> 15 -> 20 -> 22 -> 25 V（观察 tpcPwr % 是否接近 85~90% 或 busV 掉压）
 SetUpP9_4TSICE_A1_6MHz_24cyc_590us_5s;
 Resource.Parameters.simulateMode = 0;
 save(filename);
@@ -126,8 +127,8 @@ VSX;
 ice_dump_post_run;
 
 
-%% 5. 第 3 站：A24_5s (4.5 MHz / 24 cyc / PRI 1000 us / 0.54% / 5 s) — 低频对照
-% 直达电压：稳过复核直拉 5 V；抓 4.5 MHz 故障原文直拉 8 V（昨日 6-7 V 必触）
+%% 5. 第 3 站：A24_5s (4.5 MHz / 24 cyc / PRI 1000 us / 0.54% / 5 s) — 4.5 MHz 负载对照
+% 仅作 4.5 MHz 电负载对比（建议不硬触跳闸）：1.6 -> 4 -> 5 V，读 tpcPwr 换算低频等效阻抗
 SetUpP9_4TSICE_A24_4p5MHz_24cyc_1000us_5s;
 Resource.Parameters.simulateMode = 0;
 save(filename);
@@ -135,8 +136,8 @@ VSX;
 ice_dump_post_run;
 
 
-%% 6. 第 4 站：B1_1s (6.0 MHz / 24 cyc / PRI 200 us / 2.06% / 1 s) — 今日第 1 步（查冷机恢复）
-% 直达电压：1.6 V 后直拉 16 V -> 若过再直拉 25 V -> 若过直拉 35 V（昨日上午过 35 V / 下午 17 V 退；若 25 V 退则顺便抓首个 [FAULT_FIRST]）
+%% 6. 第 4 站：B1_1s (6.0 MHz / 24 cyc / PRI 200 us / 2.06% / 1 s) — 6.0 MHz 冷/热态参考点
+% 小步升压：1.6 -> 10 -> 18 -> 25 -> 35 V（记录 1 s 满压下 tpcPwr 占比及 busV 是否掉压；也可热机后再跑复核）
 SetUpP9_4TSICE_B1_6MHz_24cyc_Duty2pct_1s;
 Resource.Parameters.simulateMode = 0;
 save(filename);
@@ -144,8 +145,8 @@ VSX;
 ice_dump_post_run;
 
 
-%% 7. 第 5 站：B15_1s (6.0 MHz / 24 cyc / PRI 137 us / 3.00% / 1 s) — 3% 占空比直达点
-% 直达电压：稳过复核直拉 10 V；抓该档故障原文直拉 15 V（昨日临界 10-13 V）
+%% 7. 第 5 站：B15_1s (6.0 MHz / 24 cyc / PRI 137 us / 3.00% / 1 s) — 3% 占空比功率台阶
+% 小步升压：1.6 -> 6 -> 10 -> 12 V（观察 tpcPwr 达 ~85~90% 停手，记录最高安全电压与功率曲线）
 SetUpP9_4TSICE_B15_6MHz_24cyc_Duty3pct_1s;
 Resource.Parameters.simulateMode = 0;
 save(filename);
@@ -153,8 +154,8 @@ VSX;
 ice_dump_post_run;
 
 
-%% 8. 第 6 站：B2_1s (6.0 MHz / 24 cyc / PRI 82 us / 5.01% / 1 s) — 5% 占空比直达点
-% 直达电压：稳过复核直拉 6 V；抓该档故障原文直拉 10 V（昨日临界 7-8 V）
+%% 8. 第 6 站：B2_1s (6.0 MHz / 24 cyc / PRI 82 us / 5.01% / 1 s) — 5% 占空比功率台阶
+% 小步升压：1.6 -> 5 -> 7 V（观察 tpcPwr 达 ~85~90% 停手，验证功率上限随占空比的标定一致性）
 SetUpP9_4TSICE_B2_6MHz_24cyc_Duty5pct_1s;
 Resource.Parameters.simulateMode = 0;
 save(filename);
@@ -180,9 +181,36 @@ VSX;
 ice_dump_post_run;
 
 
-%% 11. 第 9 站（可选）：B1_5s (6.0 MHz / 24 cyc / PRI 200 us / 2.06% / 5 s) — 时长过渡测试
-% 前提：第 6 站 B1_1s 在 35 V 已确认稳定且探头温升可控！升压：1.6 -> 15 -> 25 -> 35 V
+%% 11. 第 9 站（核心 5s 甜点测试）：B1_5s (6.0 MHz / 24 cyc / PRI 200 us / 2.06% / 5 s)
+% 小步升压：1.6 -> 10 -> 15 -> 20 -> 25 -> 30 -> 35 V；紧盯 tpcPwr (%) 与 busV 是否稳态掉压，决定 60 s 选 B1 还是 A1
 SetUpP9_4TSICE_B1_6MHz_24cyc_Duty2pct_5s;
+Resource.Parameters.simulateMode = 0;
+save(filename);
+VSX;
+ice_dump_post_run;
+
+
+%% 11A. 60 s 耐受验证首选：B1_60s (6.0 MHz / 24 cyc / PRI 200 us / 2.06% / 60 s)
+% 前提：%% 11 (B1_5s) 确认稳过且探头温升可控！电压取 B1_5s 稳过天花板的 85~90%，小步升至目标点跑满 60 s
+SetUpP9_4TSICE_B1_6MHz_24cyc_Duty2pct_60s;
+Resource.Parameters.simulateMode = 0;
+save(filename);
+VSX;
+ice_dump_post_run;
+
+
+%% 11B. 60 s 耐受验证备选 1：A1_60s (6.0 MHz / 24 cyc / PRI 590 us / 0.70% / 60 s)
+% 适用：若 B1_5s 在较高电压掉电/近上限，用 A1_60s 在 A1_5s 稳过上限的 85~90%（如 16~18 V）跑满 60 s
+SetUpP9_4TSICE_A1_6MHz_24cyc_590us_60s;
+Resource.Parameters.simulateMode = 0;
+save(filename);
+VSX;
+ice_dump_post_run;
+
+
+%% 11C. 60 s 耐受验证备选 2：B2_60s (6.0 MHz / 24 cyc / PRI 82 us / 5.01% / 60 s)
+% 适用：如需对比高占空比低压方案（5~6 V），确认探头温升可控后跑满 60 s
+SetUpP9_4TSICE_B2_6MHz_24cyc_Duty5pct_60s;
 Resource.Parameters.simulateMode = 0;
 save(filename);
 VSX;
